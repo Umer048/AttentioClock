@@ -9,7 +9,8 @@ class AlarmRingingScreen extends StatefulWidget {
   final String domain;
   final String soundId;
   final String label;
-  final Passage? initialPassage; // Timer out hone par naya passage yahan aayega
+  final String? customSoundPath; // YEH ADD HUA HAI
+  final Passage? initialPassage;
 
   const AlarmRingingScreen({
     super.key,
@@ -17,6 +18,7 @@ class AlarmRingingScreen extends StatefulWidget {
     required this.domain,
     required this.soundId,
     required this.label,
+    this.customSoundPath,
     this.initialPassage,
   });
 
@@ -36,8 +38,8 @@ class _AlarmRingingScreenState extends State<AlarmRingingScreen> {
 
   Future<void> _start() async {
     try {
-      // Sound start karein
-      AudioService.instance.play(widget.soundId);
+      // CUSTOM SOUND PLAY KARNE KE LIYE UPDATE
+      AudioService.instance.play(widget.soundId, widget.customSoundPath);
 
       if (widget.initialPassage != null) {
         setState(() {
@@ -99,6 +101,7 @@ class _AlarmRingingScreenState extends State<AlarmRingingScreen> {
                           passage: passage!,
                           domain: widget.domain,
                           soundId: widget.soundId,
+                          customSoundPath: widget.customSoundPath, // YEH PASS HUA HAI
                           label: widget.label,
                         )
                     ));

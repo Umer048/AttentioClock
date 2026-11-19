@@ -14,7 +14,6 @@ class NotificationService {
   Future<void> init({void Function(NotificationResponse)? onTap}) async {
     if (_initialized) return;
     tz_data.initializeTimeZones();
-
     final tzInfo = await FlutterTimezone.getLocalTimezone();
     tz.setLocalLocation(tz.getLocation(tzInfo.identifier));
 
@@ -22,14 +21,10 @@ class NotificationService {
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
     );
 
-    await _plugin.initialize(
-      settings,
-      onDidReceiveNotificationResponse: onTap,
-    );
+    await _plugin.initialize(settings, onDidReceiveNotificationResponse: onTap);
     _initialized = true;
   }
 
-  // YEH NAYA FUNCTION HAI (App band state se open hone par check karega)
   Future<NotificationAppLaunchDetails?> getLaunchDetails() async {
     await init();
     return _plugin.getNotificationAppLaunchDetails();
@@ -52,22 +47,30 @@ class NotificationService {
     required int minute,
     required String domain,
     required String soundId,
-    required String label
+    required String label,
+    String? customSoundPath, // YEH ADD HUA HAI
   }) async {
     await init();
     await cancel(id);
 
-    final payload = jsonEncode({'id': id, 'domain': domain, 'soundId': soundId, 'label': label});
+    // PAYLOAD MEIN CUSTOM PATH BHEJ RAHE HAIN
+    final payload = jsonEncode({
+      'id': id,
+      'domain': domain,
+      'soundId': soundId,
+      'label': label,
+      'customSoundPath': customSoundPath,
+    });
 
     const notifDetails = NotificationDetails(
       android: AndroidNotificationDetails(
-        'attentio_alarm_channel_v2',
+        'attentio_alarm_channel_v3',
         'Attentio Alarms',
         channelDescription: 'Attentio Clock Alarm Notifications',
         importance: Importance.max,
         priority: Priority.max,
         category: AndroidNotificationCategory.alarm,
-        fullScreenIntent: true, // YEH SCREEN KHOLEGA
+        fullScreenIntent: true,
         playSound: true,
         enableVibration: true,
         visibility: NotificationVisibility.public,
@@ -79,11 +82,8 @@ class NotificationService {
     if (!scheduleDate.isAfter(now)) scheduleDate = scheduleDate.add(const Duration(days: 1));
 
     await _plugin.zonedSchedule(
-      id,
-      'AttentioClock',
-      label.isEmpty ? 'Time to learn!' : label,
-      scheduleDate,
-      notifDetails,
+      id, 'AttentioClock', label.isEmpty ? 'Time to learn!' : label,
+      scheduleDate, notifDetails,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       payload: payload,
       uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,

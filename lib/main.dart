@@ -15,18 +15,13 @@ void main() async {
     }
   });
 
-  // Check if app was launched by clicking notification or via Full Screen Intent
   final launchDetails = await NotificationService.instance.getLaunchDetails();
-
   runApp(const MyApp());
 
   if (launchDetails?.didNotificationLaunchApp ?? false) {
     final payload = launchDetails?.notificationResponse?.payload;
     if (payload != null) {
-      // Delay for a second so navigator is ready
-      Future.delayed(const Duration(milliseconds: 500), () {
-        _openAlarmScreen(payload);
-      });
+      Future.delayed(const Duration(milliseconds: 500), () => _openAlarmScreen(payload));
     }
   }
 }
@@ -39,6 +34,7 @@ void _openAlarmScreen(String payload) {
         alarmId: data['id'],
         domain: data['domain'],
         soundId: data['soundId'],
+        customSoundPath: data['customSoundPath'], // YEH PASS HUA HAI
         label: data['label'],
       ),
     ));

@@ -55,7 +55,8 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
     await storage.saveAlarms(alarms);
 
     await NotificationService.instance.schedule(
-      id: newAlarm.id, hour: time.hour, minute: time.minute, domain: domain, soundId: soundId, label: label,
+      id: newAlarm.id, hour: time.hour, minute: time.minute, domain: domain,
+      soundId: soundId, label: label, customSoundPath: customSoundPath, // PATH BHEJA
     );
 
     if (mounted) Navigator.pop(context);
@@ -77,8 +78,6 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
           children: [
             const Text("Set time", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
             const SizedBox(height: 10),
-
-            // TIME PICKER BOX
             GestureDetector(
               onTap: () async {
                 final t = await showTimePicker(context: context, initialTime: time);
@@ -86,45 +85,25 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
               },
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                decoration: BoxDecoration(
-                    color: Colors.grey.shade100,
-                    borderRadius: BorderRadius.circular(20)
-                ),
+                decoration: BoxDecoration(color: Colors.grey.shade100, borderRadius: BorderRadius.circular(20)),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Column(
-                      children: [
-                        Text(time.hourOfPeriod == 0 ? '12' : time.hourOfPeriod.toString().padLeft(2, '0'), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold)),
-                      ],
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 10),
-                      child: Text(":", style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold)),
-                    ),
-                    Column(
-                      children: [
-                        Text(time.minute.toString().padLeft(2, '0'), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold)),
-                      ],
-                    ),
+                    Text(time.hourOfPeriod == 0 ? '12' : time.hourOfPeriod.toString().padLeft(2, '0'), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold)),
+                    const Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: Text(":", style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold))),
+                    Text(time.minute.toString().padLeft(2, '0'), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold)),
                     const SizedBox(width: 20),
                     Column(
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: time.period == DayPeriod.am ? const Color(0xFFDBEAFE) : Colors.transparent,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
+                          decoration: BoxDecoration(color: time.period == DayPeriod.am ? const Color(0xFFDBEAFE) : Colors.transparent, borderRadius: BorderRadius.circular(4)),
                           child: Text("AM", style: TextStyle(fontWeight: FontWeight.bold, color: time.period == DayPeriod.am ? const Color(0xFF1E3A8A) : Colors.grey)),
                         ),
                         const SizedBox(height: 4),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
-                          decoration: BoxDecoration(
-                            color: time.period == DayPeriod.pm ? const Color(0xFFDBEAFE) : Colors.transparent,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
+                          decoration: BoxDecoration(color: time.period == DayPeriod.pm ? const Color(0xFFDBEAFE) : Colors.transparent, borderRadius: BorderRadius.circular(4)),
                           child: Text("PM", style: TextStyle(fontWeight: FontWeight.bold, color: time.period == DayPeriod.pm ? const Color(0xFF1E3A8A) : Colors.grey)),
                         ),
                       ],
@@ -133,18 +112,12 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                 ),
               ),
             ),
-
             const SizedBox(height: 30),
             const Text("Domain", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
             const SizedBox(height: 10),
-
-            // DOMAIN GRID
             GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisSpacing: 10, mainAxisSpacing: 10,
-              childAspectRatio: 2.5,
+              crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
+              crossAxisSpacing: 10, mainAxisSpacing: 10, childAspectRatio: 2.5,
               children: [
                 _domainBtn('Islamic', Icons.nightlight_round),
                 _domainBtn('Motivation', Icons.bolt),
@@ -152,7 +125,6 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                 _domainBtn('More', Icons.more_horiz),
               ],
             ),
-
             const SizedBox(height: 30),
             const Text("Repeat", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
             const SizedBox(height: 10),
@@ -170,12 +142,9 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                 );
               }),
             ),
-
             const SizedBox(height: 30),
             const Text("Sound", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
             const SizedBox(height: 10),
-
-            // SOUND SELECTOR
             ListTile(
               tileColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: Colors.grey.shade300)),
@@ -183,8 +152,14 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
               title: Text(customSoundName ?? soundId.replaceAll('_', ' ').toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold)),
               trailing: const Icon(Icons.chevron_right),
               onTap: () async {
+                // YAHAN SOUND SELECTION SCREEN OPEN HOTI HAI AUR PATH RECEIVE HOTA HAI
                 final result = await Navigator.push<Map<String, String>>(
-                  context, MaterialPageRoute(builder: (_) => SoundSelectionScreen(currentSound: soundId)),
+                  context,
+                  MaterialPageRoute(builder: (_) => SoundSelectionScreen(
+                    currentSound: soundId,
+                    currentCustomPath: customSoundPath,
+                    currentCustomName: customSoundName,
+                  )),
                 );
                 if (result != null) {
                   setState(() {
@@ -195,7 +170,6 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                 }
               },
             ),
-
             const SizedBox(height: 40),
             SizedBox(
               width: double.infinity, height: 55,

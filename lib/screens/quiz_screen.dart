@@ -11,13 +11,15 @@ class QuizScreen extends StatefulWidget {
   final String domain;
   final String soundId;
   final String label;
+  final String? customSoundPath; // YEH ADD HUA HAI
 
   const QuizScreen({
     super.key,
     required this.passage,
     required this.domain,
     required this.soundId,
-    required this.label
+    required this.label,
+    this.customSoundPath,
   });
 
   @override
@@ -31,13 +33,13 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _submitted = false;
   bool _isCorrect = false;
 
-  // Timer variables
   int _secondsRemaining = 60;
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
+    AudioService.instance.lowerVolume();
     _startTimer();
   }
 
@@ -51,7 +53,6 @@ class _QuizScreenState extends State<QuizScreen> {
       if (_secondsRemaining > 0) {
         setState(() => _secondsRemaining--);
       } else {
-        // 60 Seconds khatam! Naya passage lao aur wapas ringing screen par jao
         _timer?.cancel();
         _loadNewPassageAndRestart();
       }
@@ -60,7 +61,7 @@ class _QuizScreenState extends State<QuizScreen> {
 
   void _checkAnswer(int index) {
     if (_submitted) return;
-    _timer?.cancel(); // Jawab dete hi timer rok dein
+    _timer?.cancel();
 
     final q = widget.passage.questions[_currentQuestionIndex];
     final correct = (index == q.correctIndex);
@@ -72,7 +73,6 @@ class _QuizScreenState extends State<QuizScreen> {
     });
 
     if (correct) {
-      // SAHI JAWAB: Alarm band karein aur Dismissed screen par jayen
       Future.delayed(const Duration(seconds: 1), () {
         AudioService.instance.stop();
         if (mounted) {
@@ -82,39 +82,39 @@ class _QuizScreenState extends State<QuizScreen> {
         }
       });
     } else {
-      // GHALAT JAWAB
       _wrongAttempts++;
 
       Future.delayed(const Duration(seconds: 2), () {
         if (!mounted) return;
 
-        // Agar 3 ghalat jawab ho gaye YA passage ke saare questions khatam ho gaye
         if (_wrongAttempts >= 3 || _currentQuestionIndex >= widget.passage.questions.length - 1) {
           _loadNewPassageAndRestart();
         } else {
-          // Agla question dikhao
           setState(() {
             _currentQuestionIndex++;
             _selectedAnswer = -1;
             _submitted = false;
             _isCorrect = false;
           });
-          _startTimer(); // Agle question ke liye naya timer
+          _startTimer();
         }
       });
     }
   }
 
   void _loadNewPassageAndRestart() async {
+    AudioService.instance.resetVolume();
     final newP = await PassageService().getNextPassage(widget.domain);
+
     if (mounted) {
       Navigator.pushReplacement(context, MaterialPageRoute(
           builder: (_) => AlarmRingingScreen(
-            alarmId: 0, // Ringing screen ke liye id zaroori nahi
+            alarmId: 0,
             domain: widget.domain,
             soundId: widget.soundId,
+            customSoundPath: widget.customSoundPath, // YEH PASS HUA HAI
             label: widget.label,
-            initialPassage: newP, // Naya passage direct pass kar dein
+            initialPassage: newP,
           )
       ));
     }
