@@ -1,122 +1,595 @@
 [
   {
     "id": "isl_1",
-    "title": "The Best of Manners",
-    "body": "The Prophet Muhammad (peace be upon him) said: 'The best among you are those who have the best manners and character.' A reminder that how we treat others each morning shapes the kind of day — and life — we build.",
-    "questions": [{
-      "question": "What quality does the passage say is most important?",
-      "options": ["Wealth", "Good manners and character", "Knowledge", "Speed"],
-      "correctIndex": 1,
-      "explanation": "Good manners and character are highlighted as the best qualities.",
-      "references": ["Sahih Bukhari"]
-    }]
+    "title": "The Concept of Tawakkul",
+    "body": "Tawakkul does not mean abandoning the means and sitting idle. It means exhausting all available means and then placing your trust in Allah. When a shepherd asked the Prophet if he should tie his camel or trust in Allah, he was told: 'Tie your camel first, then put your trust in Allah.' True faith is accompanied by action.",
+    "questions": [
+      {
+        "question": "Based on the passage, which of the following best describes 'Tawakkul'?",
+        "options": [
+          "Sitting in the mosque all day praying",
+          "Taking action first and then relying on God",
+          "Waiting for a miracle without doing anything",
+          "Only relying on God when you fail"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explicitly states that Tawakkul requires exhausting available means (tying the camel) before trusting in Allah.",
+        "references": [ "Tirmidhi" ]
+      },
+      {
+        "question": "What is the underlying theme of the shepherd's story?",
+        "options": [
+          "The importance of animals",
+          "The conflict between faith and action",
+          "The harmony between practical effort and spiritual trust",
+          "The need to avoid traveling alone"
+        ],
+        "correctIndex": 2,
+        "explanation": "The story emphasizes that faith does not replace practical effort; they work together.",
+        "references": [ "Hadith Analysis" ]
+      }
+    ]
   },
   {
     "id": "isl_2",
-    "title": "Seeking Knowledge",
-    "body": "Seeking knowledge is an obligation upon every Muslim. The first word revealed in the Quran was 'Iqra' (Read). Starting your day by learning something new brings you closer to your purpose.",
-    "questions": [{
-      "question": "What was the first word revealed in the Quran?",
-      "options": ["Write", "Read (Iqra)", "Pray", "Listen"],
-      "correctIndex": 1,
-      "explanation": "The first revealed word was 'Iqra', which means Read.",
-      "references": ["Surah Al-Alaq"]
-    }]
+    "title": "The Weight of Words",
+    "body": "The Prophet Muhammad (PBUH) said: 'A man may utter a word, not realizing its gravity, which causes him to be thrown into the Fire farther than the distance between the East and the West.' Conversely, a good word is a form of charity. The tongue is a small organ, but its impact is immense. It can build bridges or burn them down in seconds.",
+    "questions": [
+      {
+        "question": "What can be inferred about the 'tongue' from the passage?",
+        "options": [
+          "It is the strongest muscle in the body",
+          "It is a small organ with disproportionate consequences",
+          "It is only used for eating and drinking",
+          "It should be kept silent at all times"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage contrasts the physical smallness of the tongue with its immense and dangerous impact.",
+        "references": [ "Sahih Bukhari" ]
+      }
+    ]
   },
   {
     "id": "isl_3",
-    "title": "Power of Gratitude",
-    "body": "If you are grateful, I will surely increase you [in favor]. True gratitude isn't just saying 'Alhamdulillah', it is using the blessings you have been given in ways that please the Creator.",
-    "questions": [{
-      "question": "What happens when you are grateful?",
-      "options": ["You get more wealth", "Allah increases you in favor", "Nothing changes", "You become tired"],
-      "correctIndex": 1,
-      "explanation": "The verse clearly states that gratitude leads to an increase in favor.",
-      "references": ["Surah Ibrahim 14:7"]
-    }]
+    "title": "Gratitude in Adversity",
+    "body": "If you are grateful, I will surely increase you [in favor]. (Quran 14:7). Gratitude is not merely a verbal expression of 'Alhamdulillah'. It is a state of the heart that manifests in action. It means using the blessings given to you in the way the Creator intended. True gratitude can exist even in hardship, recognizing that hardship itself may be a blessing in disguise.",
+    "questions": [
+      {
+        "question": "According to the passage, what is the relationship between gratitude and hardship?",
+        "options": [
+          "They are mutually exclusive; one cannot be grateful in hardship",
+          "Gratitude is only for good times",
+          "One can be grateful during hardship by recognizing its hidden blessings",
+          "Hardship is a punishment for lack of gratitude"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage states that true gratitude can exist in hardship by recognizing that hardship itself may be a blessing in disguise.",
+        "references": [ "Surah Ibrahim" ]
+      }
+    ]
   },
   {
     "id": "isl_4",
-    "title": "Control of Anger",
-    "body": "The strong man is not the good wrestler; the strong man is only the one who controls himself when he is angry. A moment of patience in a moment of anger saves you a hundred moments of regret.",
-    "questions": [{
-      "question": "Who is considered the strong man in the passage?",
-      "options": ["A wrestler", "One who controls anger", "One who lifts weights", "A fast runner"],
-      "correctIndex": 1,
-      "explanation": "True strength is defined by emotional control, not physical power.",
-      "references": ["Sahih Bukhari"]
-    }]
+    "title": "Patience at the First Strike",
+    "body": "The Prophet (PBUH) passed by a woman weeping at a grave and advised her to fear Allah and be patient. She did not recognize him and dismissed him harshly. When she later learned who he was, she rushed to apologize. He replied: 'Patience is at the first stroke of a calamity.' Real sabr is tested not after the pain has faded, but in the very moment it strikes.",
+    "questions": [
+      {
+        "question": "According to the passage, when is true patience most meaningful?",
+        "options": [
+          "After the grief has passed",
+          "At the moment the calamity first strikes",
+          "Only when others are watching",
+          "When one has already forgotten the loss"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Prophet said patience is at the first stroke of a calamity, meaning it is measured in the initial moment of shock.",
+        "references": [ "Sahih Bukhari", "Sahih Muslim" ]
+      },
+      {
+        "question": "What can be inferred from the woman's apology?",
+        "options": [
+          "She had intended to insult the Prophet",
+          "Grief can cloud judgment, and sincere regret is valued",
+          "She disagreed with the advice to be patient",
+          "The Prophet refused to accept her apology"
+        ],
+        "correctIndex": 1,
+        "explanation": "Her harsh reply came from grief, and she apologized once she realized who he was; the Prophet responded with wisdom, not anger.",
+        "references": [ "Hadith Analysis" ]
+      }
+    ]
   },
   {
     "id": "isl_5",
-    "title": "The Morning Blessing",
-    "body": "O Allah, by You we enter the morning and by You we enter the evening, by You we live and by You we die. Waking up is a blessing that many were not granted. Make your morning count.",
-    "questions": [{
-      "question": "Waking up in the morning is described as what?",
-      "options": ["A routine", "A blessing", "A difficulty", "A punishment"],
-      "correctIndex": 1,
-      "explanation": "The passage emphasizes that waking up is a blessing denied to many.",
-      "references": ["Sunan Abu Dawud"]
-    }]
+    "title": "The Path of Truthfulness",
+    "body": "The Prophet (PBUH) said: 'Truthfulness leads to righteousness, and righteousness leads to Paradise. A man keeps telling the truth until he is recorded with Allah as a truthful person. Lying leads to wickedness, and wickedness leads to the Fire.' Honesty is therefore not a single act but a habit that gradually shapes a person's whole character.",
+    "questions": [
+      {
+        "question": "What does the passage suggest about honesty?",
+        "options": [
+          "It is a single act performed occasionally",
+          "It is a habit that shapes character over time",
+          "It matters only in religious matters",
+          "It is a natural talent some people lack"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says a man keeps telling the truth until he is recorded as truthful, showing honesty builds through repeated practice.",
+        "references": [ "Sahih Bukhari", "Sahih Muslim" ]
+      }
+    ]
   },
   {
     "id": "isl_6",
-    "title": "Sadaqah (Charity) Every Day",
-    "body": "Every day the sun rises, charity is due on every joint of a person. A kind word is charity, removing a thorn from the path is charity, and smiling at your brother is charity.",
-    "questions": [{
-      "question": "Which of these is considered charity (Sadaqah)?",
-      "options": ["Only giving money", "Smiling at your brother", "Only fasting", "Only praying"],
-      "correctIndex": 1,
-      "explanation": "Even a smile is counted as a form of charity in Islam.",
-      "references": ["Sahih Muslim"]
-    }]
+    "title": "The Command to Read",
+    "body": "The very first word revealed to the Prophet (PBUH) in the cave of Hira was 'Iqra', meaning 'Read'. It is striking that a message sent to a largely unlettered society began not with a ritual or a law, but with learning. The Prophet later said that seeking knowledge is an obligation upon every Muslim. In this view, ignorance is not neutral; it is a gap that faith urges every believer to close.",
+    "questions": [
+      {
+        "question": "Why does the author find the first revelation 'striking'?",
+        "options": [
+          "It was revealed in a cave",
+          "It began with learning rather than ritual or law",
+          "It was addressed only to scholars",
+          "It was written down immediately"
+        ],
+        "correctIndex": 1,
+        "explanation": "The author highlights that the first command was to read, not to perform a ritual or follow a legal code.",
+        "references": [ "Surah Al-Alaq 96:1", "Sunan Ibn Majah" ]
+      },
+      {
+        "question": "What does the passage imply about ignorance?",
+        "options": [
+          "It is harmless",
+          "It is a gap believers are urged to close",
+          "It is a sign of humility",
+          "It only affects the unlettered"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage describes ignorance as a gap that faith urges every believer to close.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
   },
   {
     "id": "isl_7",
-    "title": "Trust in Allah",
-    "body": "Tie your camel, then put your trust in Allah. Islam does not teach passivity. It teaches you to put in your maximum effort and then leave the result to the Almighty.",
-    "questions": [{
-      "question": "What does 'Tie your camel' mean?",
-      "options": ["Do nothing", "Take action first, then trust Allah", "Only trust Allah without action", "Buy a camel"],
-      "correctIndex": 1,
-      "explanation": "It means to take practical steps and then rely on Allah.",
-      "references": ["Tirmidhi"]
-    }]
+    "title": "Honoring the Mother",
+    "body": "A man came to the Prophet (PBUH) and asked, 'Who is most deserving of my good companionship?' The Prophet answered, 'Your mother.' The man asked again, and again received the same answer. Only on the fourth time was the father mentioned. Scholars note that the repetition reflects the unseen sacrifices of motherhood: pregnancy, childbirth, and years of sleepless care.",
+    "questions": [
+      {
+        "question": "Why do scholars say the mother was mentioned three times?",
+        "options": [
+          "Because the man was hard of hearing",
+          "Because fathers are not important",
+          "To reflect the many hidden sacrifices of motherhood",
+          "Because the question was unclear"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says the repetition reflects pregnancy, childbirth, and years of care that often go unseen.",
+        "references": [ "Sahih Bukhari", "Sahih Muslim" ]
+      }
+    ]
   },
   {
     "id": "isl_8",
-    "title": "Silence is Wisdom",
-    "body": "Whoever believes in Allah and the Last Day, let him speak good or remain silent. Words are like arrows; once released, they cannot be taken back.",
-    "questions": [{
-      "question": "What should you do if you cannot speak good?",
-      "options": ["Speak anyway", "Remain silent", "Shout", "Walk away"],
-      "correctIndex": 1,
-      "explanation": "The instruction is clear: speak good or stay silent.",
-      "references": ["Sahih Bukhari"]
-    }]
+    "title": "The Rights of the Neighbor",
+    "body": "The Prophet (PBUH) said: 'Jibril kept advising me about the neighbor until I thought he would make him an heir.' He also taught that whoever believes in Allah and the Last Day should honor his neighbor. In Islamic ethics, a person's faith is not measured only in the mosque; it is also reflected in how safe and respected the people living beside them feel.",
+    "questions": [
+      {
+        "question": "What does the phrase 'make him an heir' suggest?",
+        "options": [
+          "Neighbors must receive inheritance",
+          "The rights of neighbors are emphasized very strongly",
+          "Neighbors should live in the same house",
+          "Inheritance laws are unimportant"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Prophet's remark shows how much emphasis was placed on neighbors' rights, not that they literally inherit.",
+        "references": [ "Sahih Bukhari", "Sahih Muslim" ]
+      },
+      {
+        "question": "According to the passage, how is faith reflected?",
+        "options": [
+          "Only through rituals in the mosque",
+          "Through how neighbors are treated",
+          "Through owning a large home",
+          "Through avoiding social contact"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states faith is also reflected in how safe and respected neighbors feel.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
   },
   {
     "id": "isl_9",
-    "title": "Forgiveness",
-    "body": "The one who does not show mercy to others will not be shown mercy. Forgiving others is not a sign of weakness; it is the ultimate sign of a strong and beautiful soul.",
-    "questions": [{
-      "question": "Forgiving others is a sign of what?",
-      "options": ["Weakness", "Strength and a beautiful soul", "Fear", "Ignorance"],
-      "correctIndex": 1,
-      "explanation": "The passage states forgiveness is the ultimate sign of strength.",
-      "references": ["Sahih Bukhari"]
-    }]
+    "title": "Actions Are By Intentions",
+    "body": "In one of the most foundational hadiths, the Prophet (PBUH) said: 'Actions are judged by intentions, and every person will get what they intended.' Two people can perform the same outward act, such as giving money, yet one may seek praise while the other seeks the pleasure of Allah. The visible deed may look identical, but its value is determined by the hidden purpose behind it.",
+    "questions": [
+      {
+        "question": "What is the central lesson of the passage?",
+        "options": [
+          "Outward actions are all that matter",
+          "Intentions determine the true value of actions",
+          "Giving money is the best deed",
+          "Intentions are irrelevant to results"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that identical deeds differ in value according to their hidden purpose.",
+        "references": [ "Sahih Bukhari", "Sahih Muslim" ]
+      }
+    ]
   },
   {
     "id": "isl_10",
-    "title": "The Intention",
-    "body": "Actions are judged by intentions. If you sleep with the intention to wake up and seek knowledge, even your sleep becomes an act of worship.",
-    "questions": [{
-      "question": "Actions are judged by what?",
-      "options": ["The result", "The intention", "The money spent", "The time taken"],
-      "correctIndex": 1,
-      "explanation": "Intention is the foundation of every act in Islam.",
-      "references": ["Sahih Bukhari"]
-    }]
+    "title": "True Strength",
+    "body": "The Prophet (PBUH) asked his companions who they considered strong. Many pointed to those who excel at wrestling. He said: 'The strong person is not the one who defeats others in wrestling; the strong person is the one who controls himself in anger.' This redefines power from physical dominance to inner discipline, a victory that no crowd applauds but that shapes destiny.",
+    "questions": [
+      {
+        "question": "How does the Prophet redefine strength?",
+        "options": [
+          "As physical dominance over others",
+          "As wealth and influence",
+          "As self-control during anger",
+          "As avoiding all conflict"
+        ],
+        "correctIndex": 2,
+        "explanation": "He defined the strong person as the one who controls himself when angry.",
+        "references": [ "Sahih Bukhari", "Sahih Muslim" ]
+      },
+      {
+        "question": "Why does the author say this victory has no applause?",
+        "options": [
+          "Because it happens privately within a person",
+          "Because it is meaningless",
+          "Because only wrestlers can achieve it",
+          "Because it is forbidden to celebrate"
+        ],
+        "correctIndex": 0,
+        "explanation": "Self-control is an inner struggle that others rarely witness, so it earns no public recognition.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_11",
+    "title": "The Charity of a Smile",
+    "body": "The Prophet (PBUH) said: 'Your smiling in the face of your brother is charity.' Charity, in this teaching, is not limited to wealth. A kind word, removing an obstacle from the road, or a warm expression all count. This broad definition means that even those with little money are never excluded from the reward of giving.",
+    "questions": [
+      {
+        "question": "What is the main point about charity in the passage?",
+        "options": [
+          "It is limited to wealthy people",
+          "It includes small acts of kindness beyond money",
+          "It must always be announced publicly",
+          "It is only for family members"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage broadens charity to include a smile, a kind word, and removing obstacles.",
+        "references": [ "Jami at-Tirmidhi" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_12",
+    "title": "Planting for the Future",
+    "body": "The Prophet (PBUH) said: 'If the Hour is about to be established and one of you has a sapling in his hand, let him plant it.' In another narration he taught that when a Muslim plants a tree and a bird, person, or animal eats from it, it counts as charity for him. These teachings link faith with care for the environment and with work that benefits others long after we are gone.",
+    "questions": [
+      {
+        "question": "What do these teachings connect faith with?",
+        "options": [
+          "Avoiding agriculture",
+          "Environmental care and lasting benefit to others",
+          "Predicting the end of the world",
+          "Collecting wealth"
+        ],
+        "correctIndex": 1,
+        "explanation": "Planting trees is described as ongoing charity, tying faith to caring for creation and benefiting others.",
+        "references": [ "Musnad Ahmad", "Sahih Bukhari" ]
+      },
+      {
+        "question": "What is implied by planting a sapling even when the Hour is near?",
+        "options": [
+          "Good work should continue until the very end",
+          "Trees grow instantly",
+          "The end of the world is impossible",
+          "Planting is only for farmers"
+        ],
+        "correctIndex": 0,
+        "explanation": "The hadith stresses constructive action up to the last moment, regardless of outcome.",
+        "references": [ "Hadith Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_13",
+    "title": "Justice Even Toward Enemies",
+    "body": "The Quran commands: 'Do not let the hatred of a people prevent you from being just. Be just; that is nearer to righteousness.' (5:8). Justice in Islam is not conditional on affection. A judge must rule fairly whether the person before him is a friend, a stranger, or someone he dislikes. Fairness is treated as an act of worship, not merely a legal duty.",
+    "questions": [
+      {
+        "question": "What does the verse say about hatred and justice?",
+        "options": [
+          "Hatred is a valid reason to be unfair",
+          "Hatred should never prevent a person from being just",
+          "Justice is only for friends",
+          "Justice is optional"
+        ],
+        "correctIndex": 1,
+        "explanation": "The verse explicitly warns that hatred of a people must not stop one from being just.",
+        "references": [ "Surah Al-Ma'idah 5:8" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_14",
+    "title": "The Value of Time",
+    "body": "In Surah Al-Asr, Allah swears by time itself and declares that humanity is in loss, except those who believe, do good deeds, and advise one another to truth and patience. The Prophet (PBUH) also said: 'Two blessings are widely misused: health and free time.' We tend to recognize their worth only after they are gone, when illness arrives or schedules become overwhelming.",
+    "questions": [
+      {
+        "question": "According to the passage, when do people usually appreciate health and free time?",
+        "options": [
+          "While they have them",
+          "Only after losing them",
+          "Never",
+          "Only during religious festivals"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says we recognize their worth only after they are gone.",
+        "references": [ "Surah Al-Asr 103", "Sahih Bukhari" ]
+      },
+      {
+        "question": "Who is exempt from 'loss' in Surah Al-Asr?",
+        "options": [
+          "Those who accumulate wealth",
+          "Those who believe, do good, and advise one another to truth and patience",
+          "Those who avoid people",
+          "Those who sleep less"
+        ],
+        "correctIndex": 1,
+        "explanation": "The surah lists faith, good deeds, and mutual advice to truth and patience as the exceptions.",
+        "references": [ "Surah Al-Asr 103" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_15",
+    "title": "The Door of Repentance",
+    "body": "The Prophet (PBUH) said: 'Every son of Adam sins, and the best of sinners are those who repent.' Islam does not demand perfection; it demands return. A person who stumbles and turns back to Allah with sincerity is not seen as a failure but as someone who understands human weakness and divine mercy. Despair, not sin, is portrayed as the real danger.",
+    "questions": [
+      {
+        "question": "What does Islam demand according to the passage?",
+        "options": [
+          "Perfection without error",
+          "Return and sincere repentance",
+          "Complete isolation from society",
+          "Never discussing past mistakes"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that Islam does not demand perfection but return.",
+        "references": [ "Jami at-Tirmidhi", "Sunan Ibn Majah" ]
+      },
+      {
+        "question": "What is portrayed as the real danger?",
+        "options": [
+          "Making mistakes",
+          "Despair",
+          "Asking forgiveness",
+          "Human weakness"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage ends by saying despair, not sin, is the real danger.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_16",
+    "title": "Loving for Others",
+    "body": "The Prophet (PBUH) said: 'None of you truly believes until he loves for his brother what he loves for himself.' This standard turns faith into a social ethic. Envy, hoarding, and indifference are incompatible with it. A believer is invited to rejoice in another's success and to wish others the same good they wish for their own family.",
+    "questions": [
+      {
+        "question": "Which of the following is incompatible with this teaching?",
+        "options": [
+          "Rejoicing in another's success",
+          "Envy and indifference",
+          "Wishing good for others",
+          "Sharing one's blessings"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage names envy, hoarding, and indifference as incompatible with loving for others what one loves for oneself.",
+        "references": [ "Sahih Bukhari", "Sahih Muslim" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_17",
+    "title": "Moderation in Eating",
+    "body": "The Prophet (PBUH) said: 'The son of Adam fills no vessel worse than his stomach. It is sufficient for him to take a few bites to keep his back straight. If he must fill it, then one third for food, one third for drink, and one third for air.' This guidance reflects the Islamic emphasis on balance, showing that spirituality and physical wellbeing are connected.",
+    "questions": [
+      {
+        "question": "What principle does the hadith promote?",
+        "options": [
+          "Fasting every day",
+          "Balance and moderation in consumption",
+          "Eating only once a week",
+          "Avoiding all drinks"
+        ],
+        "correctIndex": 1,
+        "explanation": "Dividing the stomach into thirds illustrates moderation and balance.",
+        "references": [ "Jami at-Tirmidhi" ]
+      },
+      {
+        "question": "What connection does the passage draw?",
+        "options": [
+          "Between wealth and health",
+          "Between spirituality and physical wellbeing",
+          "Between travel and diet",
+          "Between sleep and prayer"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage concludes that spirituality and physical wellbeing are connected.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_18",
+    "title": "The Harm of Backbiting",
+    "body": "The Quran compares backbiting to eating the flesh of one's dead brother, a deliberately disturbing image: 'Would any of you like to eat the flesh of his dead brother? You would detest it.' (49:12). The Prophet (PBUH) defined backbiting as mentioning your brother in a way he would dislike, even if what you say is true. If it is false, it becomes slander, which is worse.",
+    "questions": [
+      {
+        "question": "Why does the Quran use such a disturbing image?",
+        "options": [
+          "To describe a dietary rule",
+          "To show how repulsive and harmful backbiting is",
+          "To discuss burial customs",
+          "To encourage silence at meals"
+        ],
+        "correctIndex": 1,
+        "explanation": "The image is meant to evoke disgust so that people recognize the seriousness of backbiting.",
+        "references": [ "Surah Al-Hujurat 49:12" ]
+      },
+      {
+        "question": "According to the Prophet's definition, is backbiting acceptable if the statement is true?",
+        "options": [
+          "Yes, truth makes it acceptable",
+          "No, it is still backbiting",
+          "Only if said in private",
+          "Only if said about enemies"
+        ],
+        "correctIndex": 1,
+        "explanation": "He defined it as mentioning your brother in a way he dislikes, even when true; false claims become slander.",
+        "references": [ "Sahih Muslim" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_19",
+    "title": "Allah Is Near",
+    "body": "The Quran says: 'When My servants ask you about Me, indeed I am near. I respond to the call of the caller when he calls upon Me.' (2:186). Notably, the verse does not tell the Prophet what to say; Allah answers directly. No intermediary is required, and no special language or location is needed. Supplication is a conversation open to every person at every moment.",
+    "questions": [
+      {
+        "question": "What is notable about the structure of this verse?",
+        "options": [
+          "It gives a long list of rules",
+          "Allah answers directly without telling the Prophet what to say",
+          "It is addressed only to scholars",
+          "It requires a special language"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage observes that Allah answers directly, emphasizing closeness without intermediaries.",
+        "references": [ "Surah Al-Baqarah 2:186" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_20",
+    "title": "Prayer as an Anchor",
+    "body": "The Quran states: 'Indeed, prayer prevents immorality and wrongdoing.' (29:45). Five times a day, a believer pauses from work and worldly concerns to stand before the Creator. This rhythm acts like an anchor, pulling the heart back whenever it drifts. Prayer is not only an obligation but a regular reset of priorities.",
+    "questions": [
+      {
+        "question": "How does the passage describe the daily prayers?",
+        "options": [
+          "As a burden that wastes time",
+          "As an anchor that resets priorities",
+          "As an optional habit",
+          "As a social event only"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage compares the five daily prayers to an anchor and a regular reset of priorities.",
+        "references": [ "Surah Al-Ankabut 29:45" ]
+      },
+      {
+        "question": "What does the metaphor of an anchor imply?",
+        "options": [
+          "Stability against drifting",
+          "Heavy restrictions",
+          "Speed and progress",
+          "Isolation from others"
+        ],
+        "correctIndex": 0,
+        "explanation": "An anchor keeps a ship from drifting, just as prayer keeps the heart from straying.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_21",
+    "title": "The Danger of Pride",
+    "body": "The Prophet (PBUH) said: 'Whoever has an atom's weight of pride in his heart will not enter Paradise.' A man asked whether liking to wear nice clothes and shoes counted as pride. The Prophet replied that Allah is beautiful and loves beauty, and that pride is rejecting the truth and looking down on people. Thus, caring for one's appearance is not arrogance; despising others is.",
+    "questions": [
+      {
+        "question": "According to the Prophet, what is pride?",
+        "options": [
+          "Wearing nice clothes",
+          "Rejecting the truth and looking down on people",
+          "Taking care of one's appearance",
+          "Owning valuable things"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Prophet defined pride as rejecting the truth and despising people, not liking nice clothes.",
+        "references": [ "Sahih Muslim" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_22",
+    "title": "Excellence in Worship",
+    "body": "In the famous hadith of Jibril, the angel asked the Prophet (PBUH) about ihsan. He replied: 'It is to worship Allah as though you see Him, and if you do not see Him, then know that He sees you.' Ihsan means excellence and sincerity. It transforms ordinary actions, such as working honestly or helping a stranger, into worship when they are done with awareness of Allah.",
+    "questions": [
+      {
+        "question": "What does 'ihsan' mean in the passage?",
+        "options": [
+          "Performing rituals quickly",
+          "Excellence and sincerity with awareness of Allah",
+          "Avoiding all worldly work",
+          "Teaching others publicly"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ihsan is described as excellence and sincerity, worshipping with the awareness that Allah sees you.",
+        "references": [ "Sahih Muslim" ]
+      },
+      {
+        "question": "How can ordinary actions become worship?",
+        "options": [
+          "By doing them with awareness of Allah",
+          "By doing them very slowly",
+          "By doing them in secret only",
+          "By avoiding other people"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says honest work or helping a stranger becomes worship when done with awareness of Allah.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "isl_23",
+    "title": "Giving Does Not Diminish",
+    "body": "The Prophet (PBUH) said: 'Charity does not decrease wealth. Allah increases a servant in honor when he forgives, and whoever humbles himself for Allah, Allah elevates him.' This hadith challenges the instinct that giving makes us poorer. The believer's accounting is different: what is given for Allah's sake is not lost, but preserved and multiplied in ways that numbers alone cannot capture.",
+    "questions": [
+      {
+        "question": "What instinct does the hadith challenge?",
+        "options": [
+          "That forgiveness is weakness",
+          "That giving makes us poorer",
+          "That humility is useless",
+          "That wealth is always bad"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the hadith challenges the instinct that giving reduces our wealth.",
+        "references": [ "Sahih Muslim" ]
+      },
+      {
+        "question": "What reward is linked to forgiveness in the hadith?",
+        "options": [
+          "Increase in honor",
+          "Increase in land",
+          "Reduction of duties",
+          "Exemption from prayer"
+        ],
+        "correctIndex": 0,
+        "explanation": "The hadith says Allah increases a servant in honor when he forgives.",
+        "references": [ "Sahih Muslim" ]
+      }
+    ]
   }
 ]

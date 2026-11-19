@@ -1,26 +1,602 @@
 [
   {
     "id": "spo_1",
-    "title": "The Power of Discipline",
-    "body": "Discipline is the bridge between goals and accomplishment. In sports, talent might win you games, but it is the daily, unseen discipline in training that wins you championships.",
-    "questions": [{
-      "question": "What bridges goals and accomplishment?",
-      "options": ["Talent", "Luck", "Discipline", "Money"],
-      "correctIndex": 2,
-      "explanation": "Discipline is explicitly stated as the bridge.",
-      "references": ["Jim Rohn"]
-    }]
+    "title": "The Growth Mindset",
+    "body": "In sports, athletes with a 'fixed mindset' believe their talents are innate and cannot change. Therefore, they avoid challenges to protect their ego. Conversely, athletes with a 'growth mindset' view failures as opportunities to learn. They embrace challenges because they believe skill can be developed through dedication. The greatest athletes are rarely the most naturally gifted; they are the ones who continuously adapt and learn.",
+    "questions": [
+      {
+        "question": "Why do athletes with a 'fixed mindset' avoid challenges?",
+        "options": [
+          "Because they are lazy",
+          "To protect their ego from potential failure",
+          "Because they already know everything",
+          "Because they prefer team sports over individual sports"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that fixed mindset athletes avoid challenges to protect their ego.",
+        "references": [ "Carol Dweck" ]
+      }
+    ]
   },
   {
     "id": "spo_2",
-    "title": "Failure is Fuel",
-    "body": "I've missed more than 9,000 shots in my career. I've lost almost 300 games. Twenty-six times, I've been trusted to take the game-winning shot and missed. I've failed over and over and over again in my life. And that is why I succeed.",
-    "questions": [{
-      "question": "Why does the speaker say they succeed?",
-      "options": ["Because they are lucky", "Because they never fail", "Because they failed over and over again", "Because of their height"],
-      "correctIndex": 2,
-      "explanation": "Success often comes from learning through repeated failures.",
-      "references": ["Michael Jordan"]
-    }]
+    "title": "The Role of a Captain",
+    "body": "A captain is not necessarily the best player on the team. Their primary role is to bridge the gap between the coaching staff and the players. They must manage egos, motivate during slumps, and make split-second decisions under pressure. The best captains are often the most emotionally intelligent individuals, capable of reading the room and acting accordingly, rather than just relying on physical prowess.",
+    "questions": [
+      {
+        "question": "Based on the passage, which quality is most crucial for a captain?",
+        "options": [
+          "Being the highest scorer on the team",
+          "Physical strength and speed",
+          "Emotional intelligence and communication skills",
+          "The ability to ignore the coach"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage emphasizes that the best captains are the most emotionally intelligent individuals.",
+        "references": [ "Sports Leadership" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_3",
+    "title": "Seeing the Win Before It Happens",
+    "body": "Many elite athletes use visualization, also called mental rehearsal, before competing. A gymnast may replay her routine in her mind, imagining each movement, the feel of the apparatus, and the sound of the crowd. Research suggests that vivid mental practice activates some of the same brain regions used during real movement. It does not replace physical training, but it can sharpen technique, build confidence, and reduce nervousness.",
+    "questions": [
+      {
+        "question": "What is the role of visualization according to the passage?",
+        "options": [
+          "It completely replaces physical training",
+          "It supplements training by sharpening technique and building confidence",
+          "It is only useful after a competition",
+          "It is used only by gymnasts"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states it does not replace physical training but can sharpen technique, build confidence, and reduce nervousness.",
+        "references": [ "Sport Psychology" ]
+      },
+      {
+        "question": "Why might visualization be effective?",
+        "options": [
+          "It tires the muscles",
+          "It activates brain regions also used in real movement",
+          "It removes the need for a coach",
+          "It guarantees victory"
+        ],
+        "correctIndex": 1,
+        "explanation": "Research cited in the passage says vivid mental practice engages some of the same brain regions as real movement.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_4",
+    "title": "The Aggregation of Marginal Gains",
+    "body": "When Dave Brailsford took over British Cycling's performance programme, he promoted the idea of 'marginal gains': the belief that if you break a big goal into small parts and improve each by just one percent, the combined improvement will be significant. The approach covered everything from bike design and training schedules to pillow quality and handwashing. British cyclists went on to dominate at the Olympics and the Tour de France in the following years.",
+    "questions": [
+      {
+        "question": "What is the core idea of marginal gains?",
+        "options": [
+          "Focusing on one big change only",
+          "Improving many small parts by a little to achieve a large overall gain",
+          "Training only the strongest riders",
+          "Ignoring minor details"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage describes breaking a goal into parts and improving each by about one percent.",
+        "references": [ "Dave Brailsford", "British Cycling" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_5",
+    "title": "A Goal Not Scored",
+    "body": "In a 2000 Premier League match between West Ham and Everton, the Everton goalkeeper went down injured while play continued. West Ham's Paolo Di Canio, with an open goal in front of him, caught the ball in his hands instead of shooting so that the player could receive treatment. The crowd applauded, and he was later honored with a FIFA Fair Play Award. The moment is often cited to show that sportsmanship can matter more than a single goal.",
+    "questions": [
+      {
+        "question": "What did Di Canio do when he had an open goal?",
+        "options": [
+          "He scored immediately",
+          "He caught the ball so the injured goalkeeper could be treated",
+          "He passed to a teammate",
+          "He argued with the referee"
+        ],
+        "correctIndex": 1,
+        "explanation": "He caught the ball with his hands instead of shooting.",
+        "references": [ "FIFA Fair Play Award" ]
+      },
+      {
+        "question": "What value does the passage emphasize?",
+        "options": [
+          "Winning at all costs",
+          "Sportsmanship",
+          "Speed",
+          "Strategy"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage uses the incident to show sportsmanship can matter more than a goal.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_6",
+    "title": "Breaking the Four-Minute Barrier",
+    "body": "For years, many believed that no human could run a mile in under four minutes. On 6 May 1954, Roger Bannister ran it in 3 minutes 59.4 seconds, shattering that belief. Remarkably, Australian runner John Landy broke the barrier within about two months, and many others followed soon after. The physical limit had not changed; what changed was what runners believed was possible.",
+    "questions": [
+      {
+        "question": "What does the passage suggest changed after Bannister's run?",
+        "options": [
+          "Human physiology improved overnight",
+          "Runners' beliefs about what was possible",
+          "The length of a mile",
+          "The rules of athletics"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the physical limit had not changed; only the belief did.",
+        "references": [ "Roger Bannister", "Athletics History" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_7",
+    "title": "Practice That Actually Improves You",
+    "body": "Psychologist Anders Ericsson studied expert performers and found that how you practice matters more than how long. He called the most effective approach 'deliberate practice': working on specific weaknesses, with clear goals, immediate feedback, and full concentration. Simply repeating what you already do well feels comfortable but yields little progress. The popular '10,000-hour rule' oversimplifies his findings, since quality of practice is as important as quantity.",
+    "questions": [
+      {
+        "question": "What is the key feature of deliberate practice?",
+        "options": [
+          "Repeating what you already do well",
+          "Targeting weaknesses with focus and feedback",
+          "Practicing without any goals",
+          "Practicing only when motivated"
+        ],
+        "correctIndex": 1,
+        "explanation": "Deliberate practice involves specific weaknesses, clear goals, feedback, and concentration.",
+        "references": [ "Anders Ericsson" ]
+      },
+      {
+        "question": "Why does the passage criticize the '10,000-hour rule'?",
+        "options": [
+          "It suggests too few hours",
+          "It oversimplifies by ignoring the quality of practice",
+          "It applies only to chess",
+          "It has been proven completely false"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says quality of practice is as important as quantity.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_8",
+    "title": "When Pressure Causes Errors",
+    "body": "Athletes sometimes 'choke', performing worse under pressure than their skill level would predict. One explanation is that anxiety causes them to over-think movements that are normally automatic, such as a golfer consciously analyzing every part of a swing. This is sometimes called 'paralysis by analysis'. Many coaches teach simple cues and pre-performance routines to keep attention on one thing and let well-trained skills run naturally.",
+    "questions": [
+      {
+        "question": "Why might athletes choke under pressure, according to the passage?",
+        "options": [
+          "They lose all their skill",
+          "They over-think normally automatic movements",
+          "They stop caring about the result",
+          "They practice too little"
+        ],
+        "correctIndex": 1,
+        "explanation": "Anxiety leads them to consciously analyze movements that should be automatic.",
+        "references": [ "Sport Psychology" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_9",
+    "title": "The Home Advantage",
+    "body": "Across many sports, teams tend to win more often at home than away. Possible explanations include familiarity with the venue, reduced travel fatigue, supportive crowds, and even subtle influences on referees. Researchers continue to debate the relative importance of each factor. Interestingly, studies of matches played without spectators have often found a smaller advantage, though not always a complete disappearance.",
+    "questions": [
+      {
+        "question": "What did studies of matches without spectators often find?",
+        "options": [
+          "No change in results",
+          "A smaller home advantage",
+          "A larger home advantage",
+          "Away teams always win"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the advantage was often smaller, but not always gone.",
+        "references": [ "Sports Science Research" ]
+      },
+      {
+        "question": "Which of the following is NOT listed as a possible explanation?",
+        "options": [
+          "Familiarity with the venue",
+          "Supportive crowds",
+          "Higher player salaries",
+          "Reduced travel fatigue"
+        ],
+        "correctIndex": 2,
+        "explanation": "Player salaries are not mentioned among the possible causes.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_10",
+    "title": "Rest Is Part of Training",
+    "body": "Muscles do not grow stronger during a workout; they grow stronger while recovering from it. Training creates small stresses, and the body adapts during rest, sleep, and proper nutrition. Athletes who skip recovery risk 'overtraining', which can cause fatigue, declining performance, and a higher chance of injury. Smart athletes plan rest days with the same care as training sessions.",
+    "questions": [
+      {
+        "question": "When do muscles actually grow stronger?",
+        "options": [
+          "During the workout itself",
+          "While recovering from the workout",
+          "Only during competition",
+          "While stretching"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says muscles adapt during recovery, rest, and sleep.",
+        "references": [ "Exercise Physiology" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_11",
+    "title": "Why Teams Can Be Less Than the Sum of Their Parts",
+    "body": "In the late 19th century, French engineer Max Ringelmann asked people to pull on a rope alone and in groups. He found that individual effort tended to decrease as group size increased. This tendency, known as social loafing, occurs when people feel their personal contribution is less noticeable. Good coaches counter it by assigning clear roles and giving feedback on individual contributions within the team.",
+    "questions": [
+      {
+        "question": "What did Ringelmann's rope-pulling experiments reveal?",
+        "options": [
+          "Groups always outperform individuals per person",
+          "Individual effort tended to decrease as the group grew",
+          "Rope pulling is unrelated to teamwork",
+          "Strength is not affected by group size"
+        ],
+        "correctIndex": 1,
+        "explanation": "Per-person effort fell as the number of people grew, a pattern called social loafing.",
+        "references": [ "Max Ringelmann" ]
+      },
+      {
+        "question": "How can coaches counter social loafing?",
+        "options": [
+          "By assigning clear roles and giving individual feedback",
+          "By increasing the team size",
+          "By reducing practice time",
+          "By hiding individual statistics"
+        ],
+        "correctIndex": 0,
+        "explanation": "Clear roles and feedback make each person's contribution visible.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_12",
+    "title": "The Warm-Up Ritual",
+    "body": "A proper warm-up gradually raises heart rate, increases blood flow to the muscles, and improves joint mobility. Many coaches recommend dynamic movements such as leg swings and light jogging before intense activity, rather than long static stretches on cold muscles. A warm-up also serves a mental purpose: it helps athletes shift their focus from daily distractions to the task ahead.",
+    "questions": [
+      {
+        "question": "Which type of movement do many coaches recommend before intense activity?",
+        "options": [
+          "Long static stretches on cold muscles",
+          "Dynamic movements like leg swings and light jogging",
+          "Complete rest",
+          "Heavy lifting immediately"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage names dynamic movements as the preferred warm-up.",
+        "references": [ "Sports Medicine" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_13",
+    "title": "From Polio to Olympic Gold",
+    "body": "As a child, Wilma Rudolph contracted polio and was told she might never walk normally. She wore a leg brace for years and worked through persistent therapy, supported by her family. At the 1960 Rome Olympics, she won three gold medals in track and field, in the 100 metres, the 200 metres, and the 4x100 metres relay. Her story has become a lasting symbol of determination against the odds.",
+    "questions": [
+      {
+        "question": "How many gold medals did Wilma Rudolph win at the 1960 Olympics?",
+        "options": [
+          "One",
+          "Two",
+          "Three",
+          "Four"
+        ],
+        "correctIndex": 2,
+        "explanation": "She won gold in the 100 m, 200 m, and 4x100 m relay.",
+        "references": [ "Olympic History" ]
+      },
+      {
+        "question": "What does her story symbolize?",
+        "options": [
+          "The importance of luck",
+          "Determination against the odds",
+          "The advantage of early specialization",
+          "The role of equipment"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage calls it a lasting symbol of determination against the odds.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_14",
+    "title": "The King of Squash",
+    "body": "Pakistan's Jahangir Khan dominated squash in the 1980s. Between 1981 and 1986 he went unbeaten for more than five years, winning 555 consecutive matches, a streak recognized by Guinness World Records. He had overcome childhood health problems and trained with extraordinary discipline. His career shows how consistency, built on daily habits, can produce achievements that seem almost impossible.",
+    "questions": [
+      {
+        "question": "What does Jahangir Khan's record primarily demonstrate?",
+        "options": [
+          "The power of consistency and discipline",
+          "The importance of equipment",
+          "That squash is easy",
+          "That health problems cannot be overcome"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage credits daily habits and consistency for his long unbeaten streak.",
+        "references": [ "Guinness World Records" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_15",
+    "title": "A Comeback in 1992",
+    "body": "Pakistan began the 1992 Cricket World Cup poorly, losing early and surviving a close call against Australia. However, the team steadily improved, secured a place in the semi-finals, and then won the tournament by defeating England in the final at the Melbourne Cricket Ground. Captain Imran Khan encouraged his players to play fearlessly and to back each other, and the team's turnaround remains one of cricket's best-known comebacks.",
+    "questions": [
+      {
+        "question": "How did Pakistan's 1992 tournament unfold?",
+        "options": [
+          "They dominated from the start",
+          "They started poorly but improved and won the final",
+          "They were eliminated in the group stage",
+          "They lost the final"
+        ],
+        "correctIndex": 1,
+        "explanation": "They began badly, then improved, reached the semi-finals, and beat England in the final.",
+        "references": [ "Cricket World Cup 1992" ]
+      },
+      {
+        "question": "What did the captain encourage his players to do?",
+        "options": [
+          "Play cautiously",
+          "Play fearlessly and back each other",
+          "Avoid risks",
+          "Focus only on individual records"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says he urged fearless play and mutual support.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_16",
+    "title": "Pakistan's Golden Throw",
+    "body": "At the 2024 Paris Olympics, Pakistani javelin thrower Arshad Nadeem won the gold medal with a throw of 92.97 metres, setting a new Olympic record. It was Pakistan's first Olympic gold medal in 40 years and the first individual gold in the country's history. His rise from modest beginnings, with limited facilities and support, inspired a generation of young athletes.",
+    "questions": [
+      {
+        "question": "What was notable about Arshad Nadeem's gold medal?",
+        "options": [
+          "It was Pakistan's tenth gold in the event",
+          "It was Pakistan's first individual Olympic gold, with a new Olympic record",
+          "It was won in swimming",
+          "It was won without a record"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes the record throw and that it was the first individual gold for Pakistan.",
+        "references": [ "Paris 2024 Olympics" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_17",
+    "title": "What Great Coaches Do",
+    "body": "A coach does more than teach technique. Effective coaches observe carefully, give specific and timely feedback, and tailor their approach to each athlete's personality. Some players respond to firm direction, while others thrive on encouragement. Above all, great coaches build trust, because athletes are more willing to take risks and accept criticism from someone they believe is invested in their growth.",
+    "questions": [
+      {
+        "question": "Why is trust important between coach and athlete?",
+        "options": [
+          "It reduces the need for training",
+          "Athletes take risks and accept criticism more readily",
+          "It guarantees victory",
+          "It replaces feedback"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says athletes are more willing to take risks and accept criticism from a coach they trust.",
+        "references": [ "Coaching Science" ]
+      },
+      {
+        "question": "What does the passage say about different athletes?",
+        "options": [
+          "All respond to the same style",
+          "Some respond to firm direction, others to encouragement",
+          "None need feedback",
+          "Only beginners need support"
+        ],
+        "correctIndex": 1,
+        "explanation": "Coaches tailor their style because athletes differ in what motivates them.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_18",
+    "title": "Process Goals Versus Outcome Goals",
+    "body": "An outcome goal, such as winning a medal, depends partly on factors outside an athlete's control, including opponents and luck. A process goal, such as maintaining proper form or sticking to a pacing plan, is fully controllable. Sport psychologists often encourage athletes to focus mainly on process goals during competition, because executing the process well gives the best chance of achieving the outcome.",
+    "questions": [
+      {
+        "question": "Why do psychologists encourage process goals during competition?",
+        "options": [
+          "They are fully within the athlete's control",
+          "They guarantee a medal",
+          "They remove all pressure from sport",
+          "They ignore opponents entirely"
+        ],
+        "correctIndex": 0,
+        "explanation": "Process goals are controllable, unlike outcomes that depend on opponents and luck.",
+        "references": [ "Sport Psychology" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_19",
+    "title": "Playing Clean",
+    "body": "Doping undermines the fundamental premise of sport: that competitors are measured on a level field. Anti-doping organizations test athletes in and out of competition to protect clean athletes and preserve public trust. Beyond rules and penalties, many argue that integrity is what gives victory its meaning; a medal won by cheating is hollow because the achievement itself is false.",
+    "questions": [
+      {
+        "question": "What principle does doping undermine?",
+        "options": [
+          "Fair competition on a level field",
+          "The popularity of sports",
+          "Team spirit only",
+          "Equipment standards"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says doping destroys the premise that competitors are measured on a level field.",
+        "references": [ "World Anti-Doping Agency" ]
+      },
+      {
+        "question": "Why is a medal won by cheating called 'hollow'?",
+        "options": [
+          "It is physically lighter",
+          "The achievement itself is false",
+          "It is not shiny",
+          "It is ignored by media"
+        ],
+        "correctIndex": 1,
+        "explanation": "Cheating makes the achievement meaningless because it was not earned honestly.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_20",
+    "title": "Sleep: The Athlete's Secret Weapon",
+    "body": "Elite athletes often treat sleep as a core part of training. During deep sleep, the body releases hormones that support tissue repair, while the brain consolidates motor skills practiced during the day. Studies have linked inadequate sleep with slower reaction times, poorer decision-making, and higher injury risk. Some teams now track players' sleep patterns alongside their workloads.",
+    "questions": [
+      {
+        "question": "What is one effect of inadequate sleep mentioned in the passage?",
+        "options": [
+          "Faster reaction times",
+          "Slower reaction times and higher injury risk",
+          "Improved strength",
+          "Better decision-making"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage links poor sleep to slower reactions, worse decisions, and injury risk.",
+        "references": [ "Sleep Research" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_21",
+    "title": "The Power of Routine",
+    "body": "Watch a basketball player at the free-throw line: often, they bounce the ball a set number of times, take a breath, and then shoot. These pre-performance routines help athletes block out distractions and enter a consistent mental state. A routine gives the mind something familiar to focus on, which is especially valuable when the stakes and the noise are both high.",
+    "questions": [
+      {
+        "question": "What is the purpose of a pre-performance routine?",
+        "options": [
+          "To waste time",
+          "To block out distractions and create a consistent mental state",
+          "To annoy opponents",
+          "To avoid practice"
+        ],
+        "correctIndex": 1,
+        "explanation": "Routines give a familiar focus, reducing the effect of distractions.",
+        "references": [ "Sport Psychology" ]
+      },
+      {
+        "question": "When are routines especially valuable?",
+        "options": [
+          "When stakes and noise are both high",
+          "When nobody is watching",
+          "During rest days",
+          "When equipment is new"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says they help most under high stakes and noise.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_22",
+    "title": "Learning From Defeat",
+    "body": "Every competitor loses at some point, and how they respond often shapes their future. Some athletes dwell on the loss and let it damage their confidence, while others analyze what went wrong, adjust their preparation, and return stronger. Coaches often encourage a short period of reflection after a defeat, followed by a clear plan for improvement, so that disappointment becomes fuel rather than a weight.",
+    "questions": [
+      {
+        "question": "What do resilient athletes do after a loss?",
+        "options": [
+          "Dwell on it for months",
+          "Analyze what went wrong and adjust their preparation",
+          "Quit the sport",
+          "Blame others"
+        ],
+        "correctIndex": 1,
+        "explanation": "They analyze, adjust, and return stronger rather than being weighed down by the loss.",
+        "references": [ "Resilience in Sport" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_23",
+    "title": "Faster, Higher, Stronger, Together",
+    "body": "The Olympic motto, 'Citius, Altius, Fortius', is Latin for 'Faster, Higher, Stronger'. It was proposed by Pierre de Coubertin, founder of the modern Olympic Games. In 2021, the International Olympic Committee added the word 'Communiter', meaning 'Together', recognizing that solidarity and unity are inseparable from athletic excellence. The updated motto reflects a view that sport achieves its highest purpose when it brings people together.",
+    "questions": [
+      {
+        "question": "What word was added to the Olympic motto in 2021?",
+        "options": [
+          "Together",
+          "Courage",
+          "Honor",
+          "Victory"
+        ],
+        "correctIndex": 0,
+        "explanation": "'Communiter' was added, meaning 'Together'.",
+        "references": [ "International Olympic Committee" ]
+      },
+      {
+        "question": "What does the addition of this word reflect?",
+        "options": [
+          "A focus on individual records",
+          "The view that solidarity is part of athletic excellence",
+          "A change in Olympic rules",
+          "A reduction in competition"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the motto now recognizes solidarity and unity as inseparable from excellence.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_24",
+    "title": "Fuelling the Body",
+    "body": "An athlete's performance depends not only on training but also on nutrition. Carbohydrates provide quick energy for intense effort, protein supports muscle repair, and fats contribute to longer-lasting energy. Hydration is equally important, since even mild dehydration can reduce concentration and endurance. Because needs vary with sport, body size, and training load, many athletes consult nutrition professionals to tailor their plans.",
+    "questions": [
+      {
+        "question": "According to the passage, what is the role of protein?",
+        "options": [
+          "Providing quick energy",
+          "Supporting muscle repair",
+          "Preventing dehydration",
+          "Replacing sleep"
+        ],
+        "correctIndex": 1,
+        "explanation": "Protein is described as supporting muscle repair.",
+        "references": [ "Sports Nutrition" ]
+      },
+      {
+        "question": "Why do many athletes consult nutrition professionals?",
+        "options": [
+          "Because all athletes need identical diets",
+          "Because needs vary with sport, body size, and training load",
+          "Because nutrition does not matter",
+          "Because professionals replace coaches"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that nutritional needs differ, so plans are tailored.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
   }
 ]

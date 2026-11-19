@@ -1,26 +1,602 @@
 [
   {
     "id": "mot_1",
-    "title": "Start Before You're Ready",
-    "body": "You don't have to be great to start, but you have to start to be great. The morning is a fresh canvas. Do not wait for the perfect moment; take the moment and make it perfect.",
-    "questions": [{
-      "question": "What is the main message of the passage?",
-      "options": ["Wait for perfection", "Start before you are ready", "Avoid mornings", "Only do easy tasks"],
-      "correctIndex": 1,
-      "explanation": "The passage encourages starting immediately rather than waiting.",
-      "references": ["Zig Ziglar"]
-    }]
+    "title": "The Illusion of Motivation",
+    "body": "Motivation is fleeting; discipline is enduring. We often wait for the 'right mood' to begin a task. However, psychologists argue that action precedes motivation, not the other way around. The most successful individuals are not those who are constantly motivated, but those who have built systems and habits that carry them forward when motivation fades. Start small, and let the momentum build.",
+    "questions": [
+      {
+        "question": "What is the central argument of the passage regarding action and motivation?",
+        "options": [
+          "Motivation must always come before action",
+          "Action often creates motivation, rather than waiting for it",
+          "Discipline is only for people who lack motivation",
+          "Successful people are always highly motivated"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text states 'action precedes motivation, not the other way around', highlighting that starting is what builds momentum.",
+        "references": [ "Behavioral Psychology" ]
+      }
+    ]
   },
   {
     "id": "mot_2",
-    "title": "The 1% Rule",
-    "body": "Success is the sum of small efforts, repeated day in and day out. If you get just 1% better every single day, by the end of the year, you will be 37 times better than who you are today.",
-    "questions": [{
-      "question": "What happens if you get 1% better daily?",
-      "options": ["You become 2x better", "You become 37x better in a year", "Nothing changes", "You get tired"],
-      "correctIndex": 1,
-      "explanation": "The compound effect of small daily improvements is massive.",
-      "references": ["James Clear"]
-    }]
+    "title": "The Paradox of Choice",
+    "body": "Modern society offers an unprecedented amount of choices. While freedom of choice is essential, psychologists have identified the 'Paradox of Choice'. Too many options can lead to paralysis, anxiety, and dissatisfaction. When we have 50 options, we are less likely to be happy with our final choice because we constantly wonder if another option was better. Limit your choices to focus your energy.",
+    "questions": [
+      {
+        "question": "What is the likely effect of having too many choices according to the passage?",
+        "options": [
+          "Increased happiness and satisfaction",
+          "Faster decision making",
+          "Anxiety and regret about missed alternatives",
+          "A stronger desire to explore all options"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage explains that too many options lead to paralysis and wondering if another option was better.",
+        "references": [ "Barry Schwartz" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_3",
+    "title": "Fixed vs. Growth Mindset",
+    "body": "Psychologist Carol Dweck distinguishes between a fixed mindset, the belief that abilities are set in stone, and a growth mindset, the belief that abilities can be developed through effort and learning. People with a fixed mindset tend to avoid challenges for fear of looking incompetent, while those with a growth mindset treat setbacks as information. The difference is not intelligence but interpretation: failure either defines you or teaches you.",
+    "questions": [
+      {
+        "question": "How do people with a growth mindset typically view setbacks?",
+        "options": [
+          "As proof that they lack talent",
+          "As information they can learn from",
+          "As reasons to avoid similar tasks",
+          "As unfair events beyond their control"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says growth-minded people treat setbacks as information, not as a verdict on their ability.",
+        "references": [ "Carol Dweck" ]
+      },
+      {
+        "question": "According to the passage, what mainly separates the two mindsets?",
+        "options": [
+          "Level of intelligence",
+          "Amount of free time",
+          "Interpretation of failure and ability",
+          "Quality of education"
+        ],
+        "correctIndex": 2,
+        "explanation": "The author states the difference is not intelligence but interpretation.",
+        "references": [ "Mindset Theory" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_4",
+    "title": "The Cost of Distraction",
+    "body": "Computer scientist Cal Newport uses the term 'deep work' for focused, uninterrupted effort on cognitively demanding tasks. Every time we check a notification, our attention does not switch back instantly; a residue of the previous task lingers and reduces the quality of our thinking. In an age of constant pings, the ability to concentrate deeply is becoming both rarer and more valuable.",
+    "questions": [
+      {
+        "question": "Why is deep work becoming more valuable, according to the passage?",
+        "options": [
+          "Because technology has made work easier",
+          "Because the ability to concentrate is becoming rarer",
+          "Because notifications improve thinking",
+          "Because shallow tasks are disappearing"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage argues that in an age of constant interruptions, deep concentration is both rarer and more valuable.",
+        "references": [ "Cal Newport" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_5",
+    "title": "The Power of Tiny Improvements",
+    "body": "If you improve by just one percent each day for a year, you end up roughly thirty-seven times better by the end of it. The reverse is also true: small daily declines compound into serious problems. Because the results of a single day seem trivial, people underestimate habits. Yet success is usually the product of daily routines, not one-time transformations.",
+    "questions": [
+      {
+        "question": "Why do people underestimate the power of habits?",
+        "options": [
+          "Habits only matter for athletes",
+          "The results of a single day seem trivial",
+          "Habits cannot be measured",
+          "Small declines never add up"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the effect of one day looks small, so people overlook how it compounds.",
+        "references": [ "James Clear, Atomic Habits" ]
+      },
+      {
+        "question": "What does the phrase 'the reverse is also true' refer to?",
+        "options": [
+          "Large changes happen overnight",
+          "Small daily declines compound into big problems",
+          "Improvement is impossible after a year",
+          "Habits do not affect results"
+        ],
+        "correctIndex": 1,
+        "explanation": "It refers to the idea that tiny negative habits also compound over time.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_6",
+    "title": "Why Unfinished Tasks Haunt Us",
+    "body": "In the 1920s, psychologist Bluma Zeigarnik noticed that waiters remembered unpaid orders far better than completed ones. This 'Zeigarnik effect' suggests that unfinished tasks stay active in our minds, creating mental tension. Interestingly, later research found that simply making a specific plan for when and how to finish a task can reduce this nagging, even before the task is done.",
+    "questions": [
+      {
+        "question": "What can reduce the mental tension of an unfinished task?",
+        "options": [
+          "Ignoring the task completely",
+          "Making a specific plan to complete it",
+          "Starting several new tasks",
+          "Waiting until motivation appears"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says planning when and how to finish a task can reduce the nagging feeling.",
+        "references": [ "Bluma Zeigarnik" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_7",
+    "title": "The Hedonic Treadmill",
+    "body": "Researchers have observed that people quickly adapt to improvements in their circumstances, such as a raise, a new car, or a bigger house. After the initial excitement fades, happiness tends to return to its baseline. This 'hedonic adaptation' explains why chasing the next acquisition rarely delivers lasting satisfaction, and why practicing gratitude for what we already have can be more effective.",
+    "questions": [
+      {
+        "question": "What does hedonic adaptation explain?",
+        "options": [
+          "Why money always brings lasting happiness",
+          "Why new acquisitions rarely deliver lasting satisfaction",
+          "Why people avoid change",
+          "Why gratitude is ineffective"
+        ],
+        "correctIndex": 1,
+        "explanation": "People adapt to improvements, so happiness returns to baseline and new purchases stop feeling special.",
+        "references": [ "Brickman & Campbell" ]
+      },
+      {
+        "question": "What does the passage suggest as a more effective alternative?",
+        "options": [
+          "Buying more expensive items",
+          "Practicing gratitude",
+          "Avoiding all luxuries",
+          "Changing jobs frequently"
+        ],
+        "correctIndex": 1,
+        "explanation": "The final sentence recommends gratitude for what we already have.",
+        "references": [ "Positive Psychology" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_8",
+    "title": "Work Expands to Fill the Time",
+    "body": "Parkinson's Law states that work expands to fill the time available for its completion. If you give yourself a week to write a report that needs two days, it will somehow take the whole week. Setting shorter, realistic deadlines creates urgency and focus. Constraints, paradoxically, often make us more creative and efficient rather than less.",
+    "questions": [
+      {
+        "question": "What is the practical lesson of Parkinson's Law?",
+        "options": [
+          "Always give yourself more time",
+          "Shorter, realistic deadlines can improve focus",
+          "Deadlines reduce creativity",
+          "Reports should never be written quickly"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage recommends shorter deadlines to create urgency and focus.",
+        "references": [ "C. Northcote Parkinson" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_9",
+    "title": "Urgent Versus Important",
+    "body": "Dwight D. Eisenhower is credited with the idea that what is important is seldom urgent, and what is urgent is seldom important. The Eisenhower Matrix sorts tasks into four groups: urgent and important, important but not urgent, urgent but not important, and neither. Most people spend their days reacting to urgent demands, while the tasks that shape long-term success, such as learning, health, and relationships, quietly wait.",
+    "questions": [
+      {
+        "question": "According to the passage, what do people tend to neglect?",
+        "options": [
+          "Urgent emails",
+          "Important but non-urgent tasks like learning and health",
+          "Tasks that are neither urgent nor important",
+          "Tasks assigned by others"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says people react to urgent demands while long-term priorities wait.",
+        "references": [ "Eisenhower Matrix" ]
+      },
+      {
+        "question": "How many categories does the Eisenhower Matrix contain?",
+        "options": [
+          "Two",
+          "Three",
+          "Four",
+          "Six"
+        ],
+        "correctIndex": 2,
+        "explanation": "The matrix sorts tasks into four groups based on urgency and importance.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_10",
+    "title": "The Impostor Within",
+    "body": "In 1978, psychologists Pauline Clance and Suzanne Imes described 'impostor phenomenon': the persistent feeling of being a fraud despite clear evidence of competence. Sufferers attribute their success to luck or timing and live in fear of being 'found out'. Paradoxically, it often affects high achievers most. Recognizing that this feeling is common is the first step toward loosening its grip.",
+    "questions": [
+      {
+        "question": "Who is often most affected by impostor phenomenon?",
+        "options": [
+          "People with no achievements",
+          "High achievers",
+          "Only beginners",
+          "People who avoid work"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says paradoxically it often affects high achievers most.",
+        "references": [ "Clance & Imes, 1978" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_11",
+    "title": "The Sunk Cost Trap",
+    "body": "Imagine sitting through a terrible film simply because you paid for the ticket. This is the sunk cost fallacy: continuing a course of action because of past investment rather than future value. Money, time, and effort already spent cannot be recovered, so they should not drive tomorrow's decisions. The wise question is not 'How much have I put in?' but 'What is the best choice from here?'",
+    "questions": [
+      {
+        "question": "What is the wise question to ask according to the passage?",
+        "options": [
+          "How much have I already spent?",
+          "What is the best choice from here?",
+          "What will others think?",
+          "Who is responsible for the loss?"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says decisions should focus on future value, not past investment.",
+        "references": [ "Behavioral Economics" ]
+      },
+      {
+        "question": "Why should sunk costs not drive decisions?",
+        "options": [
+          "They are always small",
+          "They cannot be recovered",
+          "They are illegal to consider",
+          "They only apply to money"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that money, time, and effort already spent cannot be recovered.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_12",
+    "title": "The Spotlight Effect",
+    "body": "In a well-known experiment by psychologist Thomas Gilovich, students were asked to wear an embarrassing T-shirt into a room of peers. The wearers estimated that about half of the people would notice it, but in reality far fewer did. This 'spotlight effect' shows we overestimate how much others observe us. Most people are too preoccupied with their own concerns to dwell on our mistakes.",
+    "questions": [
+      {
+        "question": "What does the spotlight effect show?",
+        "options": [
+          "People notice every mistake we make",
+          "We overestimate how much others notice us",
+          "Embarrassing clothes are always noticed",
+          "Others judge us harshly"
+        ],
+        "correctIndex": 1,
+        "explanation": "Participants overestimated how many people noticed their T-shirt.",
+        "references": [ "Thomas Gilovich" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_13",
+    "title": "If-Then Planning",
+    "body": "Psychologist Peter Gollwitzer found that people are far more likely to follow through on goals when they create 'implementation intentions', plans written in an if-then format. 'I will exercise more' is vague, but 'If it is 7 a.m. on Monday, then I will go for a 20-minute walk' links an action to a specific cue. By deciding in advance, we spare ourselves from negotiating with our own willpower in the moment.",
+    "questions": [
+      {
+        "question": "Why are if-then plans effective?",
+        "options": [
+          "They increase the number of goals",
+          "They link actions to specific cues and remove in-the-moment negotiation",
+          "They make goals easier to forget",
+          "They rely entirely on motivation"
+        ],
+        "correctIndex": 1,
+        "explanation": "The plan ties an action to a cue, so the decision is already made when the moment arrives.",
+        "references": [ "Peter Gollwitzer" ]
+      },
+      {
+        "question": "Which is an example of an implementation intention?",
+        "options": [
+          "I should be healthier",
+          "I hope to read more someday",
+          "If I finish dinner, then I will read for 15 minutes",
+          "I will try harder next year"
+        ],
+        "correctIndex": 2,
+        "explanation": "It uses the if-then format with a specific cue and action.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_14",
+    "title": "Knowing What You Don't Know",
+    "body": "In 1999, David Dunning and Justin Kruger reported that people with limited skill in an area often overestimate their ability, partly because they lack the expertise to recognize their own mistakes. Meanwhile, genuine experts sometimes underestimate themselves, assuming tasks that are easy for them are easy for everyone. The lesson is intellectual humility: seeking feedback and staying curious are signs of competence, not weakness.",
+    "questions": [
+      {
+        "question": "Why do people with limited skill often overestimate themselves?",
+        "options": [
+          "They work harder than experts",
+          "They lack the expertise to recognize their own mistakes",
+          "They receive too much feedback",
+          "They are naturally more confident"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains they cannot spot their own errors because they lack the relevant expertise.",
+        "references": [ "Dunning & Kruger, 1999" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_15",
+    "title": "Be Kind to Yourself",
+    "body": "Researcher Kristin Neff defines self-compassion as treating yourself with the same kindness you would offer a good friend. Many people fear that self-compassion will make them lazy, believing harsh self-criticism is what drives improvement. Studies suggest the opposite: people who are kinder to themselves after failure tend to recover faster and are more willing to try again.",
+    "questions": [
+      {
+        "question": "What do studies suggest about self-compassion?",
+        "options": [
+          "It makes people lazy",
+          "It helps people recover faster and try again",
+          "It prevents learning from mistakes",
+          "It is the same as self-pity"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says self-compassionate people recover faster and are more willing to retry.",
+        "references": [ "Kristin Neff" ]
+      },
+      {
+        "question": "What common fear about self-compassion does the passage mention?",
+        "options": [
+          "That it is too expensive",
+          "That it will remove motivation to improve",
+          "That it takes too long to learn",
+          "That it only works for athletes"
+        ],
+        "correctIndex": 1,
+        "explanation": "Many believe harsh self-criticism drives improvement, so they fear kindness will make them lazy.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_16",
+    "title": "In the Flow",
+    "body": "Mihaly Csikszentmihalyi coined the term 'flow' for a state of complete absorption in an activity, where time seems to disappear. Flow tends to occur when the challenge of a task closely matches our skill level. If the task is too easy, we become bored; if it is too hard, we become anxious. Finding that sweet spot is the key to engaging and rewarding work.",
+    "questions": [
+      {
+        "question": "When does flow tend to occur?",
+        "options": [
+          "When a task is far too easy",
+          "When the challenge matches our skill level",
+          "When we are under extreme pressure",
+          "When we multitask"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says flow arises when challenge and skill are closely matched.",
+        "references": [ "Mihaly Csikszentmihalyi" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_17",
+    "title": "The Myth of Multitasking",
+    "body": "Most people believe they can do several things at once, but the brain largely switches between tasks rather than performing them simultaneously. Each switch carries a cost: it takes time to refocus, and mistakes become more likely. Studies show that people who frequently juggle tasks often perform worse than those who finish one thing before starting the next.",
+    "questions": [
+      {
+        "question": "What does the brain actually do when 'multitasking'?",
+        "options": [
+          "Performs tasks at the same time perfectly",
+          "Switches between tasks, with a cost each time",
+          "Shuts down unused areas",
+          "Improves memory"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the brain largely switches between tasks, and every switch has a cost.",
+        "references": [ "Cognitive Science" ]
+      },
+      {
+        "question": "What is a likely outcome of frequent task switching?",
+        "options": [
+          "Fewer mistakes",
+          "More mistakes and slower refocusing",
+          "Greater creativity always",
+          "Faster completion of all tasks"
+        ],
+        "correctIndex": 1,
+        "explanation": "Switching makes mistakes more likely and takes time to refocus.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_18",
+    "title": "The Patience Experiment",
+    "body": "In Walter Mischel's famous marshmallow studies, children were offered one treat now or two if they waited. Early reports linked longer waiting with better life outcomes, but later research suggested that family background and environment played a major role as well. The takeaway is more nuanced than 'willpower determines destiny': self-control matters, but so do circumstances and the strategies we learn for managing temptation.",
+    "questions": [
+      {
+        "question": "What did later research suggest about the marshmallow studies?",
+        "options": [
+          "Willpower alone determines success",
+          "Family background and environment also play a major role",
+          "The studies were entirely meaningless",
+          "Children cannot learn self-control"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes later research found background and environment to be significant factors.",
+        "references": [ "Walter Mischel" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_19",
+    "title": "Failing Forward",
+    "body": "Thomas Edison is often said to have tried thousands of materials before perfecting a practical light bulb. Whether or not the exact number is accurate, the principle holds: progress rarely comes in a straight line. Each failed attempt eliminates a wrong path and sharpens understanding. People who succeed are often not those who avoid failure, but those who learn quickly from it.",
+    "questions": [
+      {
+        "question": "What principle does the Edison example illustrate?",
+        "options": [
+          "Success requires avoiding all failure",
+          "Progress is rarely a straight line, and failures teach",
+          "Inventors never fail",
+          "Persistence matters less than talent"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says each failure eliminates a wrong path and builds understanding.",
+        "references": [ "Biography of Edison" ]
+      },
+      {
+        "question": "What separates successful people according to the passage?",
+        "options": [
+          "They never fail",
+          "They learn quickly from failure",
+          "They avoid risks",
+          "They work alone"
+        ],
+        "correctIndex": 1,
+        "explanation": "The final sentence says they learn quickly from failure rather than avoiding it.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_20",
+    "title": "Sleep Is Not Optional",
+    "body": "Many ambitious people treat sleep as a luxury to be traded for extra work hours. Yet research shows that insufficient sleep impairs attention, memory, and emotional regulation. During deep sleep, the brain consolidates what we have learned during the day. Cutting sleep to gain productivity is therefore like skipping maintenance on a machine: it works for a while, and then it breaks down.",
+    "questions": [
+      {
+        "question": "What is the author's comparison for cutting sleep?",
+        "options": [
+          "Upgrading a computer",
+          "Skipping maintenance on a machine",
+          "Running a marathon",
+          "Saving money"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage compares it to skipping machine maintenance, which works until breakdown.",
+        "references": [ "Sleep Science" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_21",
+    "title": "The Vital Few",
+    "body": "Economist Vilfredo Pareto observed that roughly eighty percent of Italy's land was owned by twenty percent of the population. This pattern, now called the Pareto principle, appears in many fields: a small share of efforts often produces most of the results. The ratio is not exact, but the insight is useful. Identifying the vital few activities that matter most allows you to invest your limited energy where it counts.",
+    "questions": [
+      {
+        "question": "What is the practical insight of the Pareto principle?",
+        "options": [
+          "All efforts produce equal results",
+          "A small share of efforts often produces most results",
+          "Eighty percent is an exact universal rule",
+          "Land ownership determines success"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says a few key activities often generate most of the results.",
+        "references": [ "Vilfredo Pareto" ]
+      },
+      {
+        "question": "How does the passage treat the 80/20 ratio?",
+        "options": [
+          "As an exact law",
+          "As a rough guide, not an exact rule",
+          "As a myth with no value",
+          "As applicable only to Italy"
+        ],
+        "correctIndex": 1,
+        "explanation": "The author says the ratio is not exact but the insight is useful.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_22",
+    "title": "Design Your Environment",
+    "body": "We often blame a lack of willpower when we fail to build good habits, but our surroundings play a bigger role than we admit. A book left on the pillow gets read more than one hidden on a shelf; snacks kept out of sight get eaten less. By making good behaviors easy and visible, and bad ones difficult, you can rely less on self-control and more on smart design.",
+    "questions": [
+      {
+        "question": "What strategy does the passage recommend?",
+        "options": [
+          "Relying on willpower alone",
+          "Designing surroundings so good behaviors are easy and visible",
+          "Removing all temptations from life permanently",
+          "Setting vague goals"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage suggests shaping the environment to support good habits.",
+        "references": [ "Habit Formation" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_23",
+    "title": "The Comparison Trap",
+    "body": "In 1954, psychologist Leon Festinger proposed social comparison theory: people evaluate themselves by comparing with others. Social media magnifies this tendency, since we compare our everyday reality with other people's carefully edited highlights. The result is often dissatisfaction that has nothing to do with our actual progress. A healthier benchmark is your own past self: are you better than you were yesterday?",
+    "questions": [
+      {
+        "question": "Why does social media worsen social comparison?",
+        "options": [
+          "It shows only people's private struggles",
+          "We compare our reality with others' edited highlights",
+          "It limits our ability to see friends",
+          "It removes all competition"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says we compare our everyday life with other people's curated best moments.",
+        "references": [ "Leon Festinger" ]
+      },
+      {
+        "question": "What benchmark does the author recommend?",
+        "options": [
+          "Your most successful friend",
+          "Your own past self",
+          "Public opinion",
+          "Celebrity lifestyles"
+        ],
+        "correctIndex": 1,
+        "explanation": "The final sentence suggests measuring yourself against who you were yesterday.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
+  },
+  {
+    "id": "mot_24",
+    "title": "Passion and Perseverance",
+    "body": "Psychologist Angela Duckworth uses the term 'grit' to describe sustained passion and perseverance toward long-term goals. Grit is not about intensity for a day, but stamina over years. Importantly, grit does not mean stubbornly clinging to a failing plan; it means staying committed to a purpose while remaining flexible about the methods. Talent matters, but without effort, it remains merely potential.",
+    "questions": [
+      {
+        "question": "How does the passage describe grit?",
+        "options": [
+          "Short bursts of intense effort",
+          "Sustained passion and perseverance over the long term",
+          "Stubbornness about every method",
+          "Natural talent"
+        ],
+        "correctIndex": 1,
+        "explanation": "Grit is stamina toward long-term goals, not a one-day burst.",
+        "references": [ "Angela Duckworth" ]
+      },
+      {
+        "question": "What does grit NOT mean, according to the passage?",
+        "options": [
+          "Staying committed to a purpose",
+          "Being flexible about methods",
+          "Stubbornly clinging to a failing plan",
+          "Working hard for years"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage clarifies that grit is not stubbornly holding onto a failing plan.",
+        "references": [ "Passage Analysis" ]
+      }
+    ]
   }
 ]

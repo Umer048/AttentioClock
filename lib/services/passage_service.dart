@@ -1,61 +1,56 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/passage.dart';
 
 class PassageService {
   Future<Passage> getNextPassage(String domain) async {
-    // List of domains to try. If "More" is selected, it shuffles all domains.
-    List<String> domainsToTry = [];
+    String actualDomain = domain;
 
     if (domain.toLowerCase() == 'more') {
-      domainsToTry = ['islamic', 'motivation', 'sports'];
-      domainsToTry.shuffle();
-    } else {
-      domainsToTry = [domain.toLowerCase()];
+      final domains = ['Islamic', 'Motivation', 'Sports'];
+      actualDomain = domains[Random().nextInt(domains.length)];
     }
 
-    for (String d in domainsToTry) {
-      try {
-        final path = 'assets/data/$d/passages.json';
-        final jsonString = await rootBundle.loadString(path);
-        final jsonList = jsonDecode(jsonString) as List;
+    final path = 'assets/data/${actualDomain.toLowerCase()}/passages.json';
 
-        if (jsonList.isEmpty) continue; // Agar file khali hai toh agla try karein
+    try {
+      final jsonString = await rootBundle.loadString(path);
+      final jsonList = jsonDecode(jsonString) as List;
+      final passages = jsonList.map((j) => Passage.fromJson(j)).toList();
 
-        final passages = jsonList.map((j) => Passage.fromJson(j)).toList();
+      if (passages.isEmpty) throw Exception("No passages found");
 
-        final prefs = await SharedPreferences.getInstance();
-        final key = 'passage_index_$d';
-        int index = prefs.getInt(key) ?? 0;
+      final prefs = await SharedPreferences.getInstance();
+      final key = 'passage_seen_indices_$actualDomain';
 
-        if (index >= passages.length) index = 0;
+      List<String> seenIndices = prefs.getStringList(key) ?? [];
 
-        await prefs.setInt(key, index + 1);
-        return passages[index];
-
-      } catch (e) {
-        debugPrint("Could not load domain $d: $e");
-        // Agar is domain mein error aaya, toh loop agla domain try karega
+      if (seenIndices.length >= passages.length) {
+        seenIndices.clear();
       }
-    }
 
-    // AGAR SAARI FILES FAIL HO JAYEIN (Emergency Fallback)
-    // Toh app crash na ho, isliye yeh default passage return karega
-    return Passage(
-      id: 'fallback_1',
-      title: 'Welcome to AttentioClock',
-      body: 'Your passage could not be loaded. Please make sure the JSON files are correctly placed in assets/data/.',
-      questions: [
-        PassageQuestion(
-          question: 'Are you ready to start your day?',
-          options: ['Yes, I am', 'No'],
-          correctIndex: 0,
-          explanation: 'Have a great day ahead!',
-          references: [],
-        )
-      ],
-    );
+      List<int> availableIndices = [];
+      for (int i = 0; i < passages.length; i++) {
+        if (!seenIndices.contains(i.toString())) {
+          availableIndices.add(i);
+        }
+      }
+
+      int selectedIndex = availableIndices[Random().nextInt(availableIndices.length)];
+      seenIndices.add(selectedIndex.toString());
+      await prefs.setStringList(key, seenIndices);
+
+      return passages[selectedIndex];
+
+    } catch (e) {
+
+      const fallbackPath = 'assets/data/islamic/passages.json';
+
+      final jsonString = await rootBundle.loadString(fallbackPath);
+      final jsonList = jsonDecode(jsonString) as List;
+      return Passage.fromJson(jsonList[0]);
+    }
   }
 }
