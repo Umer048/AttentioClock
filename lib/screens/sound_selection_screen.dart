@@ -3,18 +3,14 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
+import '../main.dart';
 
 class SoundSelectionScreen extends StatefulWidget {
   final String currentSound;
   final String? currentCustomPath;
   final String? currentCustomName;
 
-  const SoundSelectionScreen({
-    super.key,
-    required this.currentSound,
-    this.currentCustomPath,
-    this.currentCustomName,
-  });
+  const SoundSelectionScreen({super.key, required this.currentSound, this.currentCustomPath, this.currentCustomName});
 
   @override
   State<SoundSelectionScreen> createState() => _SoundSelectionScreenState();
@@ -42,10 +38,7 @@ class _SoundSelectionScreenState extends State<SoundSelectionScreen> {
   }
 
   @override
-  void dispose() {
-    player.dispose();
-    super.dispose();
-  }
+  void dispose() { player.dispose(); super.dispose(); }
 
   void _play(String id, [String? path]) async {
     await player.stop();
@@ -75,108 +68,79 @@ class _SoundSelectionScreenState extends State<SoundSelectionScreen> {
         _play('custom', dest);
       }
     } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not upload sound: $e')),
-        );
-      }
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not upload sound: $e')));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Alarm sound", style: TextStyle(fontWeight: FontWeight.bold)),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.black),
-      ),
+      appBar: AppBar(title: const Text("Alarm Sound")),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const Text("Preset tones", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
+          const Text("Preset tones", style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 16)),
           const SizedBox(height: 10),
           ...sounds.entries.map((e) {
             final isSel = selectedId == e.key;
             return GestureDetector(
-              onTap: () {
-                setState(() => selectedId = e.key);
-                _play(e.key);
-              },
-              child: Container(
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+              onTap: () { setState(() => selectedId = e.key); _play(e.key); },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 200),
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
                 decoration: BoxDecoration(
-                  color: isSel ? const Color(0xFFDBEAFE) : Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: isSel ? Colors.blue.shade300 : Colors.grey.shade300),
+                  color: isSel ? AppColors.gold : AppColors.surface,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: isSel ? AppColors.gold : AppColors.gold.withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.music_note, color: isSel ? Colors.blue : Colors.black54),
+                    Icon(Icons.music_note, color: isSel ? AppColors.background : AppColors.gold),
                     const SizedBox(width: 12),
-                    Expanded(child: Text(e.value, style: TextStyle(fontWeight: isSel ? FontWeight.bold : FontWeight.normal))),
-                    Icon(isSel ? Icons.check : Icons.play_arrow, color: isSel ? Colors.blue : Colors.black54),
+                    Expanded(child: Text(e.value, style: TextStyle(color: isSel ? AppColors.background : AppColors.gold, fontWeight: isSel ? FontWeight.bold : FontWeight.normal))),
+                    Icon(isSel ? Icons.check_circle : Icons.play_arrow, color: isSel ? AppColors.background : AppColors.gold),
                   ],
                 ),
               ),
             );
           }),
-
           const SizedBox(height: 30),
-          const Text("Your own sound", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
+          const Text("Your own sound", style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 16)),
           const SizedBox(height: 10),
-
           if (customPath != null)
             GestureDetector(
-              onTap: () {
-                setState(() => selectedId = 'custom');
-                _play('custom', customPath);
-              },
+              onTap: () { setState(() => selectedId = 'custom'); _play('custom', customPath); },
               child: Container(
-                margin: const EdgeInsets.only(bottom: 10),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
                 decoration: BoxDecoration(
-                  color: selectedId == 'custom' ? const Color(0xFFDBEAFE) : Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: selectedId == 'custom' ? Colors.blue.shade300 : Colors.grey.shade300),
+                  color: selectedId == 'custom' ? AppColors.gold : AppColors.surface,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: selectedId == 'custom' ? AppColors.gold : AppColors.gold.withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.music_note, color: selectedId == 'custom' ? Colors.blue : Colors.black54),
+                    Icon(Icons.music_note, color: selectedId == 'custom' ? AppColors.background : AppColors.gold),
                     const SizedBox(width: 12),
-                    Expanded(child: Text(customName ?? 'Custom sound', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: selectedId == 'custom' ? FontWeight.bold : FontWeight.normal))),
-                    Icon(selectedId == 'custom' ? Icons.check : Icons.play_arrow, color: selectedId == 'custom' ? Colors.blue : Colors.black54),
+                    Expanded(child: Text(customName ?? 'Custom sound', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: selectedId == 'custom' ? AppColors.background : AppColors.gold, fontWeight: selectedId == 'custom' ? FontWeight.bold : FontWeight.normal))),
+                    Icon(selectedId == 'custom' ? Icons.check_circle : Icons.play_arrow, color: selectedId == 'custom' ? AppColors.background : AppColors.gold),
                   ],
                 ),
               ),
             ),
-
           OutlinedButton.icon(
             onPressed: _uploadSound,
-            icon: const Icon(Icons.upload_file),
-            label: const Text("Upload from device"),
+            icon: const Icon(Icons.upload_file, color: AppColors.gold),
+            label: const Text("Upload from device", style: TextStyle(color: AppColors.gold)),
             style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              padding: const EdgeInsets.symmetric(vertical: 18),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              side: const BorderSide(color: AppColors.gold),
             ),
           ),
-
           const SizedBox(height: 40),
-          ElevatedButton(
-            onPressed: () => Navigator.pop(context, {
-              'id': selectedId,
-              'path': customPath ?? '',
-              'name': customName ?? ''
-            }),
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.black,
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            ),
-            child: const Text("Select Sound", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-          )
+          SizedBox(height: 60, child: ElevatedButton(onPressed: () => Navigator.pop(context, {'id': selectedId, 'path': customPath ?? '', 'name': customName ?? ''}), child: const Text("SELECT SOUND"))),
         ],
       ),
     );

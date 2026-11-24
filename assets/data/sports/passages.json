@@ -1,601 +1,1343 @@
 [
   {
     "id": "spo_1",
-    "title": "The Growth Mindset",
-    "body": "In sports, athletes with a 'fixed mindset' believe their talents are innate and cannot change. Therefore, they avoid challenges to protect their ego. Conversely, athletes with a 'growth mindset' view failures as opportunities to learn. They embrace challenges because they believe skill can be developed through dedication. The greatest athletes are rarely the most naturally gifted; they are the ones who continuously adapt and learn.",
+    "title": "The False Comfort of High-Volume Drills",
+    "body": "During a six-week preseason block, a university sprint coach tracked two training groups with identical baseline 100-meter times. Group A repeated full-speed starts and flat sprints until fatigue visibly degraded stride mechanics, whereas Group B capped each sprint set at the exact point where ground-contact time rose by four percent, spending the saved minutes on hurdle-step rhythm and posture resets. At week six, Group A showed no improvement in start reaction or late-race speed, while Group B shaved 0.14 seconds off their average times. The coach concluded that practicing fatigued mechanics reinforces inefficient motor patterns rather than building resilience, provided athletes still receive enough total load to stimulate adaptation.",
     "questions": [
       {
-        "question": "Why do athletes with a 'fixed mindset' avoid challenges?",
+        "question": "Why did Group A fail to improve despite practicing until fatigue?",
         "options": [
-          "Because they are lazy",
-          "To protect their ego from potential failure",
-          "Because they already know everything",
-          "Because they prefer team sports over individual sports"
+          "They ran fewer total sprints than Group B",
+          "Fatigue degraded their stride mechanics, reinforcing inefficient motor patterns",
+          "They skipped hurdle-step rhythm drills entirely",
+          "Their baseline times were already at the physiological limit"
         ],
         "correctIndex": 1,
-        "explanation": "The passage states that fixed mindset athletes avoid challenges to protect their ego.",
-        "references": [ "Carol Dweck" ]
+        "explanation": "The passage notes that fatigue degraded Group A's stride mechanics and argues that practicing fatigued mechanics reinforces inefficient motor patterns.",
+        "references": [ "Motor Learning", "Sprint Biomechanics" ]
+      },
+      {
+        "question": "What condition does the coach attach to stopping sets when ground-contact time rises by four percent?",
+        "options": [
+          "Athletes must avoid posture resets during recovery",
+          "Athletes must still receive enough total load to stimulate adaptation",
+          "Ground-contact time must drop below baseline before the next rep",
+          "The program must last longer than six weeks"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states this approach works 'provided athletes still receive enough total load to stimulate adaptation.'",
+        "references": [ "Passage Analysis" ]
       }
     ]
   },
   {
     "id": "spo_2",
-    "title": "The Role of a Captain",
-    "body": "A captain is not necessarily the best player on the team. Their primary role is to bridge the gap between the coaching staff and the players. They must manage egos, motivate during slumps, and make split-second decisions under pressure. The best captains are often the most emotionally intelligent individuals, capable of reading the room and acting accordingly, rather than just relying on physical prowess.",
+    "title": "Silent Leadership in High-Stakes Huddles",
+    "body": "In competitive volleyball, teams often look to the loudest player during timeouts to reset momentum. However, a behavioral study of twelve club teams found that vocal pep talks during consecutive lost points actually increased unforced errors in the following rally when the speaker assigned blame. Conversely, captains who asked a single diagnostic question—such as whether passers were drifting too deep or setting too close to the net—helped teammates recalibrate without spiking tension. Silence or brief, non-judgmental cues outperformed lengthy speeches whenever fatigue was already high.",
     "questions": [
       {
-        "question": "Based on the passage, which quality is most crucial for a captain?",
+        "question": "According to the passage, when do vocal pep talks increase unforced errors?",
         "options": [
-          "Being the highest scorer on the team",
-          "Physical strength and speed",
-          "Emotional intelligence and communication skills",
-          "The ability to ignore the coach"
+          "Whenever a team is leading by several points",
+          "When delivered during consecutive lost points while assigning blame",
+          "Whenever a captain asks a diagnostic question",
+          "Only during matches with no time limits"
         ],
-        "correctIndex": 2,
-        "explanation": "The passage emphasizes that the best captains are the most emotionally intelligent individuals.",
-        "references": [ "Sports Leadership" ]
+        "correctIndex": 1,
+        "explanation": "The passage states that vocal pep talks after consecutive lost points increased unforced errors when the speaker assigned blame.",
+        "references": [ "Team Dynamics", "Sport Psychology" ]
       }
     ]
   },
   {
     "id": "spo_3",
-    "title": "Seeing the Win Before It Happens",
-    "body": "Many elite athletes use visualization, also called mental rehearsal, before competing. A gymnast may replay her routine in her mind, imagining each movement, the feel of the apparatus, and the sound of the crowd. Research suggests that vivid mental practice activates some of the same brain regions used during real movement. It does not replace physical training, but it can sharpen technique, build confidence, and reduce nervousness.",
+    "title": "The Limits of Mental Rehearsal Under Noise",
+    "body": "Archery coaches frequently pair quiet visualization with physical shooting to steady aim before major tournaments. Yet when researchers tested archers in a simulated stadium filled with crowd roar and loudspeaker announcements, those who had only visualized in a silent room saw their accuracy drop sharply compared to archers who practiced imagery while listening to recorded crowd noise. Mental rehearsal appears most protective when the imagined environment mirrors the sensory pressures of competition, rather than an idealized quiet studio.",
     "questions": [
       {
-        "question": "What is the role of visualization according to the passage?",
+        "question": "What did the simulated stadium test reveal about visualization?",
         "options": [
-          "It completely replaces physical training",
-          "It supplements training by sharpening technique and building confidence",
-          "It is only useful after a competition",
-          "It is used only by gymnasts"
+          "Silent visualization is superior in every competitive setting",
+          "Imagery practiced with realistic noise better protected accuracy under crowd pressure",
+          "Loudspeaker announcements prevent archers from using mental rehearsal",
+          "Physical shooting is unnecessary if imagery matches the stadium"
         ],
         "correctIndex": 1,
-        "explanation": "The passage states it does not replace physical training but can sharpen technique, build confidence, and reduce nervousness.",
-        "references": [ "Sport Psychology" ]
-      },
-      {
-        "question": "Why might visualization be effective?",
-        "options": [
-          "It tires the muscles",
-          "It activates brain regions also used in real movement",
-          "It removes the need for a coach",
-          "It guarantees victory"
-        ],
-        "correctIndex": 1,
-        "explanation": "Research cited in the passage says vivid mental practice engages some of the same brain regions as real movement.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "Archers who practiced imagery with recorded crowd noise experienced less accuracy loss in the noisy simulation than those who visualized only in silence.",
+        "references": [ "Perceptual-Cognitive Training" ]
       }
     ]
   },
   {
     "id": "spo_4",
-    "title": "The Aggregation of Marginal Gains",
-    "body": "When Dave Brailsford took over British Cycling's performance programme, he promoted the idea of 'marginal gains': the belief that if you break a big goal into small parts and improve each by just one percent, the combined improvement will be significant. The approach covered everything from bike design and training schedules to pillow quality and handwashing. British cyclists went on to dominate at the Olympics and the Tour de France in the following years.",
+    "title": "When One-Percent Tweaks Backfire",
+    "body": "Adjusting small variables can compound into major gains, but only when those variables do not compete with one another. A rowing crew experimented with shaving grams off boat fittings, altering oar-lock angles, and changing dietary timing all in the same week. While the lighter fittings helped slightly, the abrupt oar-lock change forced rowers to alter their catch angle, causing back soreness that cut training volume in half. Compounding gains require sequencing changes so an adjustment in one area does not disrupt a skill already stabilized in another.",
     "questions": [
       {
-        "question": "What is the core idea of marginal gains?",
+        "question": "Why did the rowing crew's simultaneous changes backfire?",
         "options": [
-          "Focusing on one big change only",
-          "Improving many small parts by a little to achieve a large overall gain",
-          "Training only the strongest riders",
-          "Ignoring minor details"
+          "Shaving grams off boat fittings made the boat unstable in wind",
+          "Dietary timing prevented rowers from lifting weights",
+          "An abrupt oar-lock change altered catch mechanics and caused soreness that cut training volume",
+          "Small adjustments never work in team boats"
         ],
-        "correctIndex": 1,
-        "explanation": "The passage describes breaking a goal into parts and improving each by about one percent.",
-        "references": [ "Dave Brailsford", "British Cycling" ]
+        "correctIndex": 2,
+        "explanation": "The passage explains that the oar-lock change forced a catch-angle shift and led to back soreness that halved training volume.",
+        "references": [ "Rowing Biomechanics", "Training Load Management" ]
       }
     ]
   },
   {
     "id": "spo_5",
-    "title": "A Goal Not Scored",
-    "body": "In a 2000 Premier League match between West Ham and Everton, the Everton goalkeeper went down injured while play continued. West Ham's Paolo Di Canio, with an open goal in front of him, caught the ball in his hands instead of shooting so that the player could receive treatment. The crowd applauded, and he was later honored with a FIFA Fair Play Award. The moment is often cited to show that sportsmanship can matter more than a single goal.",
+    "title": "Strategic Concessions vs. Sportsmanship",
+    "body": "Kicking the ball out of play when an opponent is injured is widely celebrated as fair play, yet analysts note that motives in live matches can be mixed. A team trailing late in a match may stop play quickly when an opponent goes down only because the clock or momentum is already slipping away, whereas a team protecting a narrow lead in stoppage time faces a steeper tactical cost for halting play. True sportsmanship is easiest to verify when a player forfeits an immediate scoring advantage despite having every incentive to press on.",
     "questions": [
       {
-        "question": "What did Di Canio do when he had an open goal?",
+        "question": "Why does the passage say true sportsmanship is easiest to verify when giving up an immediate scoring chance?",
         "options": [
-          "He scored immediately",
-          "He caught the ball so the injured goalkeeper could be treated",
-          "He passed to a teammate",
-          "He argued with the referee"
+          "Because referees only award fair play during scoring attacks",
+          "Because the player acts against an immediate tactical incentive rather than merely benefitting from a pause",
+          "Because trailing teams never stop play for injuries",
+          "Because stoppage time eliminates tactical costs"
         ],
         "correctIndex": 1,
-        "explanation": "He caught the ball with his hands instead of shooting.",
-        "references": [ "FIFA Fair Play Award" ]
-      },
-      {
-        "question": "What value does the passage emphasize?",
-        "options": [
-          "Winning at all costs",
-          "Sportsmanship",
-          "Speed",
-          "Strategy"
-        ],
-        "correctIndex": 1,
-        "explanation": "The passage uses the incident to show sportsmanship can matter more than a goal.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage contrasts situations where stopping play costs little or helps a trailing side with sacrificing an immediate scoring chance despite incentives to continue.",
+        "references": [ "Sports Ethics" ]
       }
     ]
   },
   {
     "id": "spo_6",
-    "title": "Breaking the Four-Minute Barrier",
-    "body": "For years, many believed that no human could run a mile in under four minutes. On 6 May 1954, Roger Bannister ran it in 3 minutes 59.4 seconds, shattering that belief. Remarkably, Australian runner John Landy broke the barrier within about two months, and many others followed soon after. The physical limit had not changed; what changed was what runners believed was possible.",
+    "title": "Pacing Myths in Middle-Distance Running",
+    "body": "For decades, many 800-meter runners believed that banking time in a fast opening lap was the safest way to survive a grueling second lap. Physiological tracking later showed that runners who went out far faster than their threshold pace accumulated lactate early, causing a severe slowdown in the final 150 meters that erased their early cushion. Even splits—or a slightly controlled first lap—often produce faster overall times, even though running conservatively early can feel frustrating when rivals surge ahead.",
     "questions": [
       {
-        "question": "What does the passage suggest changed after Bannister's run?",
+        "question": "Why did runners who banked time on the first lap often lose their advantage late in the race?",
         "options": [
-          "Human physiology improved overnight",
-          "Runners' beliefs about what was possible",
-          "The length of a mile",
-          "The rules of athletics"
+          "They ran extra distance in the outer lanes",
+          "Early over-pacing caused lactate buildup and a sharp late slowdown",
+          "Their rivals conserved energy by walking the first lap",
+          "Even splits are impossible over 800 meters"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says the physical limit had not changed; only the belief did.",
-        "references": [ "Roger Bannister", "Athletics History" ]
+        "explanation": "The passage states that going out much faster than threshold pace built lactate early and led to a severe slowdown in the final 150 meters.",
+        "references": [ "Exercise Physiology", "Race Strategy" ]
       }
     ]
   },
   {
     "id": "spo_7",
-    "title": "Practice That Actually Improves You",
-    "body": "Psychologist Anders Ericsson studied expert performers and found that how you practice matters more than how long. He called the most effective approach 'deliberate practice': working on specific weaknesses, with clear goals, immediate feedback, and full concentration. Simply repeating what you already do well feels comfortable but yields little progress. The popular '10,000-hour rule' oversimplifies his findings, since quality of practice is as important as quantity.",
+    "title": "Why Comfort Masks Plateaus in Practice",
+    "body": "In racket sports, players often spend hours hitting cross-court forehands from predictable feeds because rhythm feels smooth and rewarding. Yet match video reveals that most errors occur on off-balance backhands returned at awkward heights. Shifting practice toward uncomfortable, high-error situations slows short-term rally success and can lower confidence during drills, which is why many players resist it. Progress accelerates when practice targets the specific breakdown point rather than chasing smooth repetition.",
     "questions": [
       {
-        "question": "What is the key feature of deliberate practice?",
+        "question": "Why do players often resist practicing uncomfortable, high-error drills?",
         "options": [
-          "Repeating what you already do well",
-          "Targeting weaknesses with focus and feedback",
-          "Practicing without any goals",
-          "Practicing only when motivated"
+          "Predictable feeds require no physical effort",
+          "High-error practice lowers short-term drill success and can temporarily dent confidence",
+          "Cross-court forehands never fail in matches",
+          "Coaches forbid practicing off-balance shots"
         ],
         "correctIndex": 1,
-        "explanation": "Deliberate practice involves specific weaknesses, clear goals, feedback, and concentration.",
-        "references": [ "Anders Ericsson" ]
-      },
-      {
-        "question": "Why does the passage criticize the '10,000-hour rule'?",
-        "options": [
-          "It suggests too few hours",
-          "It oversimplifies by ignoring the quality of practice",
-          "It applies only to chess",
-          "It has been proven completely false"
-        ],
-        "correctIndex": 1,
-        "explanation": "The passage says quality of practice is as important as quantity.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage notes that uncomfortable drills slow short-term rally success and can lower confidence during practice.",
+        "references": [ "Skill Acquisition" ]
       }
     ]
   },
   {
     "id": "spo_8",
-    "title": "When Pressure Causes Errors",
-    "body": "Athletes sometimes 'choke', performing worse under pressure than their skill level would predict. One explanation is that anxiety causes them to over-think movements that are normally automatic, such as a golfer consciously analyzing every part of a swing. This is sometimes called 'paralysis by analysis'. Many coaches teach simple cues and pre-performance routines to keep attention on one thing and let well-trained skills run naturally.",
+    "title": "Over-Cueing Under Match Stress",
+    "body": "A tennis coach noticed that a player's serve toss drifted whenever match points approached. Trying to help, the coach gave four separate checkpoints to monitor mid-toss—grip pressure, elbow angle, hip rotation, and ball release height. Instead of stabilizing the serve, the four cues overloaded working memory during high-stakes points, causing double faults. Replacing multiple instructions with a single rhythmic trigger—such as humming a steady beat until contact—restored consistency.",
     "questions": [
       {
-        "question": "Why might athletes choke under pressure, according to the passage?",
+        "question": "What went wrong when the coach gave four checkpoints for the serve toss?",
         "options": [
-          "They lose all their skill",
-          "They over-think normally automatic movements",
-          "They stop caring about the result",
-          "They practice too little"
+          "The player forgot how to hold the racket",
+          "Four cues overloaded working memory under high-stakes pressure",
+          "The ball release height became too low for the rules",
+          "Rhythmic triggers are ineffective for serving"
         ],
         "correctIndex": 1,
-        "explanation": "Anxiety leads them to consciously analyze movements that should be automatic.",
-        "references": [ "Sport Psychology" ]
+        "explanation": "The passage states that the four checkpoints overloaded working memory during high-stakes points.",
+        "references": [ "Attention and Motor Control" ]
       }
     ]
   },
   {
     "id": "spo_9",
-    "title": "The Home Advantage",
-    "body": "Across many sports, teams tend to win more often at home than away. Possible explanations include familiarity with the venue, reduced travel fatigue, supportive crowds, and even subtle influences on referees. Researchers continue to debate the relative importance of each factor. Interestingly, studies of matches played without spectators have often found a smaller advantage, though not always a complete disappearance.",
+    "title": "Disentangling Crowd Noise From Travel Fatigue",
+    "body": "When a basketball league played a condensed tournament at a single neutral arena with no home fans, home-designated teams still won slightly more often in early rounds, though the margin shrank compared to normal seasons. Analysts pointed out that 'home' status in that bubble still carried familiar locker rooms and schedules, while removing cross-country flights eliminated jet lag for everyone. Thus, home advantage is not a single switch; different components turn on or off depending on travel and crowd conditions.",
     "questions": [
       {
-        "question": "What did studies of matches without spectators often find?",
+        "question": "What conclusion does the passage draw from the neutral-arena bubble data?",
         "options": [
-          "No change in results",
-          "A smaller home advantage",
-          "A larger home advantage",
-          "Away teams always win"
+          "Travel fatigue is the only factor behind home advantage",
+          "Home advantage consists of multiple components that vary depending on travel and crowd conditions",
+          "Crowds have no influence on game outcomes",
+          "Familiar locker rooms guarantee victories in every round"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says the advantage was often smaller, but not always gone.",
-        "references": [ "Sports Science Research" ]
-      },
-      {
-        "question": "Which of the following is NOT listed as a possible explanation?",
-        "options": [
-          "Familiarity with the venue",
-          "Supportive crowds",
-          "Higher player salaries",
-          "Reduced travel fatigue"
-        ],
-        "correctIndex": 2,
-        "explanation": "Player salaries are not mentioned among the possible causes.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage states that home advantage is not a single switch and that different components change depending on travel and crowd conditions.",
+        "references": [ "Sports Analytics" ]
       }
     ]
   },
   {
     "id": "spo_10",
-    "title": "Rest Is Part of Training",
-    "body": "Muscles do not grow stronger during a workout; they grow stronger while recovering from it. Training creates small stresses, and the body adapts during rest, sleep, and proper nutrition. Athletes who skip recovery risk 'overtraining', which can cause fatigue, declining performance, and a higher chance of injury. Smart athletes plan rest days with the same care as training sessions.",
+    "title": "The Trap of Chasing Soreness",
+    "body": "Many beginners judge the effectiveness of a strength session by how stiff their muscles feel two days later. Exercise physiologists caution that muscle soreness—especially from unfamiliar eccentric movements—is an unreliable gauge of long-term strength gains and can spike sharply after a layoff even when stimulus is modest. Conversely, a well-calibrated session may produce mild tightness without debilitating soreness while still driving steady progression across months.",
     "questions": [
       {
-        "question": "When do muscles actually grow stronger?",
+        "question": "Why is muscle soreness an unreliable indicator of workout effectiveness according to the passage?",
         "options": [
-          "During the workout itself",
-          "While recovering from the workout",
-          "Only during competition",
-          "While stretching"
+          "Soreness only happens during cardio workouts",
+          "Unfamiliar eccentric moves or layoffs can cause heavy soreness without matching long-term strength gains",
+          "Strong muscles never feel stiff after exercise",
+          "Progression requires severe soreness after every session"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says muscles adapt during recovery, rest, and sleep.",
-        "references": [ "Exercise Physiology" ]
+        "explanation": "The passage explains that soreness from unfamiliar eccentric moves or layoffs does not reliably track long-term strength gains.",
+        "references": [ "Strength and Conditioning" ]
       }
     ]
   },
   {
     "id": "spo_11",
-    "title": "Why Teams Can Be Less Than the Sum of Their Parts",
-    "body": "In the late 19th century, French engineer Max Ringelmann asked people to pull on a rope alone and in groups. He found that individual effort tended to decrease as group size increased. This tendency, known as social loafing, occurs when people feel their personal contribution is less noticeable. Good coaches counter it by assigning clear roles and giving feedback on individual contributions within the team.",
+    "title": "Relay Hand-Offs and Shared Accountability",
+    "body": "In a 4x400-meter relay squad, coaches observed that time-trial split times dropped during individual solo runs but rose during group practice relays when baton exchange zones were loosely assigned. Once each runner was given a specific exchange mark and timed independently on their incoming and outgoing zones, relay execution tightened noticeably. Shared team goals alone did not prevent effort or focus from slipping until individual accountability was built into the hand-off.",
     "questions": [
       {
-        "question": "What did Ringelmann's rope-pulling experiments reveal?",
+        "question": "What improved the relay squad's execution in the passage?",
         "options": [
-          "Groups always outperform individuals per person",
-          "Individual effort tended to decrease as the group grew",
-          "Rope pulling is unrelated to teamwork",
-          "Strength is not affected by group size"
+          "Eliminating baton exchange zones",
+          "Assigning specific exchange marks and timing individual zone performance",
+          "Replacing group relays with solo 800-meter runs",
+          "Removing individual split times"
         ],
         "correctIndex": 1,
-        "explanation": "Per-person effort fell as the number of people grew, a pattern called social loafing.",
-        "references": [ "Max Ringelmann" ]
-      },
-      {
-        "question": "How can coaches counter social loafing?",
-        "options": [
-          "By assigning clear roles and giving individual feedback",
-          "By increasing the team size",
-          "By reducing practice time",
-          "By hiding individual statistics"
-        ],
-        "correctIndex": 0,
-        "explanation": "Clear roles and feedback make each person's contribution visible.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "Execution tightened after each runner received a specific exchange mark and was timed independently on their zones.",
+        "references": [ "Track and Field", "Team Accountability" ]
       }
     ]
   },
   {
     "id": "spo_12",
-    "title": "The Warm-Up Ritual",
-    "body": "A proper warm-up gradually raises heart rate, increases blood flow to the muscles, and improves joint mobility. Many coaches recommend dynamic movements such as leg swings and light jogging before intense activity, rather than long static stretches on cold muscles. A warm-up also serves a mental purpose: it helps athletes shift their focus from daily distractions to the task ahead.",
+    "title": "Matching Warm-Up Intensity to Event Demands",
+    "body": "A ten-minute light jog prepares a distance runner for steady aerobic work, but a powerlifter or short-sprint hurdler needs progressive neural activation and joint range before maximal force output. If a sprinter stops at low-intensity jogging and skips progressive build-up strides, central nervous system readiness lags behind cardiovascular warmth. Warm-ups work best when they ramp gradually toward the specific speed, force, and range required by the event.",
     "questions": [
       {
-        "question": "Which type of movement do many coaches recommend before intense activity?",
+        "question": "Why might a light jog alone be insufficient for a short-sprint hurdler?",
         "options": [
-          "Long static stretches on cold muscles",
-          "Dynamic movements like leg swings and light jogging",
-          "Complete rest",
-          "Heavy lifting immediately"
+          "Jogging lowers body temperature below resting levels",
+          "Low-intensity jogging alone may leave neural readiness short of maximal force and speed demands",
+          "Hurdlers do not need cardiovascular warmth",
+          "Progressive build-up strides reduce joint mobility"
         ],
         "correctIndex": 1,
-        "explanation": "The passage names dynamic movements as the preferred warm-up.",
-        "references": [ "Sports Medicine" ]
+        "explanation": "The passage notes that stopping at low-intensity jogging without progressive build-up strides can leave neural readiness behind event demands.",
+        "references": [ "Athletic Preparation" ]
       }
     ]
   },
   {
     "id": "spo_13",
-    "title": "From Polio to Olympic Gold",
-    "body": "As a child, Wilma Rudolph contracted polio and was told she might never walk normally. She wore a leg brace for years and worked through persistent therapy, supported by her family. At the 1960 Rome Olympics, she won three gold medals in track and field, in the 100 metres, the 200 metres, and the 4x100 metres relay. Her story has become a lasting symbol of determination against the odds.",
+    "title": "Rebuilding Mechanics After Long Rehab",
+    "body": "After months of immobilization following a severe leg injury, an athlete may regain basic strength yet subconsciously favor the uninjured side during landing. Rehabilitation specialists warn that clearing a strength test does not automatically restore symmetrical force absorption under fatigue. Gradual load progression combined with video or force-plate feedback helps athletes trust the repaired limb without rushing into explosive cutting before symmetry is established.",
     "questions": [
       {
-        "question": "How many gold medals did Wilma Rudolph win at the 1960 Olympics?",
+        "question": "What warning do rehabilitation specialists give about passing a basic strength test?",
         "options": [
-          "One",
-          "Two",
-          "Three",
-          "Four"
-        ],
-        "correctIndex": 2,
-        "explanation": "She won gold in the 100 m, 200 m, and 4x100 m relay.",
-        "references": [ "Olympic History" ]
-      },
-      {
-        "question": "What does her story symbolize?",
-        "options": [
-          "The importance of luck",
-          "Determination against the odds",
-          "The advantage of early specialization",
-          "The role of equipment"
+          "Strength tests always overestimate injury risk",
+          "Passing a strength test does not guarantee symmetrical force absorption under fatigue",
+          "Athletes should avoid video feedback after rehab",
+          "Explosive cutting should start before symmetry returns"
         ],
         "correctIndex": 1,
-        "explanation": "The passage calls it a lasting symbol of determination against the odds.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage states that clearing a strength test does not automatically restore symmetrical force absorption under fatigue.",
+        "references": [ "Sports Rehabilitation" ]
       }
     ]
   },
   {
     "id": "spo_14",
-    "title": "The King of Squash",
-    "body": "Pakistan's Jahangir Khan dominated squash in the 1980s. Between 1981 and 1986 he went unbeaten for more than five years, winning 555 consecutive matches, a streak recognized by Guinness World Records. He had overcome childhood health problems and trained with extraordinary discipline. His career shows how consistency, built on daily habits, can produce achievements that seem almost impossible.",
+    "title": "Sustaining Streaks Without Complacency",
+    "body": "Long winning streaks create external pressure that can subtly alter how a champion prepares. Some contenders grow cautious, playing not to lose rather than executing the aggressive patterns that built their lead, while others treat every opponent as a fresh tactical puzzle regardless of past wins. Longevity in high-intensity sports often depends on renewing curiosity about matchups rather than relying solely on prior dominance.",
     "questions": [
       {
-        "question": "What does Jahangir Khan's record primarily demonstrate?",
+        "question": "How can long winning streaks negatively affect some contenders?",
         "options": [
-          "The power of consistency and discipline",
-          "The importance of equipment",
-          "That squash is easy",
-          "That health problems cannot be overcome"
+          "They force athletes to retire early",
+          "They can tempt athletes to play cautiously to protect a streak rather than execute winning patterns",
+          "They eliminate tactical differences between opponents",
+          "They remove all external expectations"
         ],
-        "correctIndex": 0,
-        "explanation": "The passage credits daily habits and consistency for his long unbeaten streak.",
-        "references": [ "Guinness World Records" ]
+        "correctIndex": 1,
+        "explanation": "The passage warns that some contenders play not to lose instead of executing the patterns that built their lead.",
+        "references": [ "Competitive Mindset" ]
       }
     ]
   },
   {
     "id": "spo_15",
-    "title": "A Comeback in 1992",
-    "body": "Pakistan began the 1992 Cricket World Cup poorly, losing early and surviving a close call against Australia. However, the team steadily improved, secured a place in the semi-finals, and then won the tournament by defeating England in the final at the Melbourne Cricket Ground. Captain Imran Khan encouraged his players to play fearlessly and to back each other, and the team's turnaround remains one of cricket's best-known comebacks.",
+    "title": "Tactical Adaptability Mid-Tournament",
+    "body": "A team that relies on a single dominant lineup or tactic can look unstoppable early in a tournament until opponents study its patterns and counter its primary strength. Teams that advance deep into elimination rounds often adjust role distribution—giving bench players specific defensive assignments or altering batting and rotation orders—without abandoning their core identity. Flexibility under scouting pressure separates brief surges from sustained tournament runs.",
     "questions": [
       {
-        "question": "How did Pakistan's 1992 tournament unfold?",
+        "question": "Why can an early-tournament dominant tactic struggle later in an event?",
         "options": [
-          "They dominated from the start",
-          "They started poorly but improved and won the final",
-          "They were eliminated in the group stage",
-          "They lost the final"
+          "Elimination rounds ban a team's primary strength",
+          "Opponents can scout the pattern and develop countermeasures",
+          "Bench players cannot contribute in elimination rounds",
+          "Teams must abandon their core identity to win"
         ],
         "correctIndex": 1,
-        "explanation": "They began badly, then improved, reached the semi-finals, and beat England in the final.",
-        "references": [ "Cricket World Cup 1992" ]
-      },
-      {
-        "question": "What did the captain encourage his players to do?",
-        "options": [
-          "Play cautiously",
-          "Play fearlessly and back each other",
-          "Avoid risks",
-          "Focus only on individual records"
-        ],
-        "correctIndex": 1,
-        "explanation": "The passage says he urged fearless play and mutual support.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage notes that opponents can study patterns and counter a single dominant tactic as a tournament progresses.",
+        "references": [ "Tournament Strategy" ]
       }
     ]
   },
   {
     "id": "spo_16",
-    "title": "Pakistan's Golden Throw",
-    "body": "At the 2024 Paris Olympics, Pakistani javelin thrower Arshad Nadeem won the gold medal with a throw of 92.97 metres, setting a new Olympic record. It was Pakistan's first Olympic gold medal in 40 years and the first individual gold in the country's history. His rise from modest beginnings, with limited facilities and support, inspired a generation of young athletes.",
+    "title": "Resource Constraints and Creative Problem-Solving",
+    "body": "Athletes training without specialized facilities often improvise—using uneven terrain for balance, hill sprints for resistance, or timed self-recording for technical review. While lack of resources creates real disadvantages in access to medical and coaching support, constraints sometimes push athletes to master fundamentals rather than relying on advanced gear. Ingenuity bridges part of the gap, though systemic support remains vital for broad talent development.",
     "questions": [
       {
-        "question": "What was notable about Arshad Nadeem's gold medal?",
+        "question": "How does the passage balance improvisation against lack of resources?",
         "options": [
-          "It was Pakistan's tenth gold in the event",
-          "It was Pakistan's first individual Olympic gold, with a new Olympic record",
-          "It was won in swimming",
-          "It was won without a record"
+          "Improvisation completely removes all disadvantages of limited access",
+          "Limited resources create real disadvantages, yet constraints can encourage fundamentals while broader support remains vital",
+          "Advanced gear is useless compared to hill sprints",
+          "Athletes without facilities never improve technical form"
         ],
         "correctIndex": 1,
-        "explanation": "The passage notes the record throw and that it was the first individual gold for Pakistan.",
-        "references": [ "Paris 2024 Olympics" ]
+        "explanation": "The passage acknowledges real disadvantages in support while noting that constraints can sharpen fundamentals and systemic support still matters.",
+        "references": [ "Athlete Development" ]
       }
     ]
   },
   {
     "id": "spo_17",
-    "title": "What Great Coaches Do",
-    "body": "A coach does more than teach technique. Effective coaches observe carefully, give specific and timely feedback, and tailor their approach to each athlete's personality. Some players respond to firm direction, while others thrive on encouragement. Above all, great coaches build trust, because athletes are more willing to take risks and accept criticism from someone they believe is invested in their growth.",
+    "title": "When Praise Hurts Skill Calibration",
+    "body": "Generic praise such as 'Great shot!' after every decent attempt can confuse learners about which specific adjustment worked. If a golfer hits a solid approach shot after correcting ball position and tempo, vague encouragement does not clarify which change mattered, whereas targeted feedback—such as noting that the takeaway stayed on plane—links action to result. Effective coaching names the mechanism, not just the outcome.",
     "questions": [
       {
-        "question": "Why is trust important between coach and athlete?",
+        "question": "What limitation does generic praise have for a learning athlete?",
         "options": [
-          "It reduces the need for training",
-          "Athletes take risks and accept criticism more readily",
-          "It guarantees victory",
-          "It replaces feedback"
+          "It always lowers motivation",
+          "It does not clarify which specific adjustment produced the improved result",
+          "It prevents athletes from hitting good shots",
+          "It replaces the need for physical practice"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says athletes are more willing to take risks and accept criticism from a coach they trust.",
-        "references": [ "Coaching Science" ]
-      },
-      {
-        "question": "What does the passage say about different athletes?",
-        "options": [
-          "All respond to the same style",
-          "Some respond to firm direction, others to encouragement",
-          "None need feedback",
-          "Only beginners need support"
-        ],
-        "correctIndex": 1,
-        "explanation": "Coaches tailor their style because athletes differ in what motivates them.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage explains that vague praise fails to show which specific adjustment mattered when multiple elements are in play.",
+        "references": [ "Feedback in Coaching" ]
       }
     ]
   },
   {
     "id": "spo_18",
-    "title": "Process Goals Versus Outcome Goals",
-    "body": "An outcome goal, such as winning a medal, depends partly on factors outside an athlete's control, including opponents and luck. A process goal, such as maintaining proper form or sticking to a pacing plan, is fully controllable. Sport psychologists often encourage athletes to focus mainly on process goals during competition, because executing the process well gives the best chance of achieving the outcome.",
+    "title": "Scoreboard Watching vs. Task Execution",
+    "body": "In time-limited or point-capped sports, checking the scoreboard frequently during tight stretches can pull attention toward hypothetical end-states—such as protecting a two-point lead with three minutes left—rather than executing the current play. Athletes who anchor attention to immediate task cues, like footwork spacing or shot selection, tend to make cleaner decisions than those preoccupied with projected final scores.",
     "questions": [
       {
-        "question": "Why do psychologists encourage process goals during competition?",
+        "question": "How can frequent scoreboard watching affect decision-making in tight late moments?",
         "options": [
-          "They are fully within the athlete's control",
-          "They guarantee a medal",
-          "They remove all pressure from sport",
-          "They ignore opponents entirely"
+          "It automatically increases physical stamina",
+          "It can shift attention toward projected outcomes rather than immediate task execution",
+          "It eliminates time pressure in point-capped sports",
+          "It guarantees better shot selection"
         ],
-        "correctIndex": 0,
-        "explanation": "Process goals are controllable, unlike outcomes that depend on opponents and luck.",
-        "references": [ "Sport Psychology" ]
+        "correctIndex": 1,
+        "explanation": "The passage states that frequent scoreboard checking can pull attention toward hypothetical end-states instead of immediate task cues.",
+        "references": [ "Decision-Making Under Pressure" ]
       }
     ]
   },
   {
     "id": "spo_19",
-    "title": "Playing Clean",
-    "body": "Doping undermines the fundamental premise of sport: that competitors are measured on a level field. Anti-doping organizations test athletes in and out of competition to protect clean athletes and preserve public trust. Beyond rules and penalties, many argue that integrity is what gives victory its meaning; a medal won by cheating is hollow because the achievement itself is false.",
+    "title": "Gray Areas in Rule Enforcement",
+    "body": "Some rule violations are unmistakable, such as crossing a boundary line or exceeding a time limit, whereas others depend on subjective judgment calls like obstruction or unsporting conduct. When officials apply subjective criteria inconsistently across a match, players may test boundaries more aggressively to see what is tolerated. Clearer definitions reduce ambiguity, yet human judgment remains unavoidable in fast, overlapping physical interactions.",
     "questions": [
       {
-        "question": "What principle does doping undermine?",
+        "question": "What happens when subjective rule criteria are applied inconsistently during a match?",
         "options": [
-          "Fair competition on a level field",
-          "The popularity of sports",
-          "Team spirit only",
-          "Equipment standards"
-        ],
-        "correctIndex": 0,
-        "explanation": "The passage says doping destroys the premise that competitors are measured on a level field.",
-        "references": [ "World Anti-Doping Agency" ]
-      },
-      {
-        "question": "Why is a medal won by cheating called 'hollow'?",
-        "options": [
-          "It is physically lighter",
-          "The achievement itself is false",
-          "It is not shiny",
-          "It is ignored by media"
+          "Players stop competing aggressively",
+          "Players may push boundaries more aggressively to test what is tolerated",
+          "All subjective calls become objective measurements",
+          "Matches automatically end in a tie"
         ],
         "correctIndex": 1,
-        "explanation": "Cheating makes the achievement meaningless because it was not earned honestly.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage says inconsistent application of subjective criteria can prompt players to test boundaries to see what goes unpenalized.",
+        "references": [ "Officiating and Rules" ]
       }
     ]
   },
   {
     "id": "spo_20",
-    "title": "Sleep: The Athlete's Secret Weapon",
-    "body": "Elite athletes often treat sleep as a core part of training. During deep sleep, the body releases hormones that support tissue repair, while the brain consolidates motor skills practiced during the day. Studies have linked inadequate sleep with slower reaction times, poorer decision-making, and higher injury risk. Some teams now track players' sleep patterns alongside their workloads.",
+    "title": "Sleep Debt After Late Travel",
+    "body": "Crossing multiple time zones before a competition can leave an athlete awake when local night arrives and groggy when competition begins. Simply sleeping in for one extra morning rarely resets circadian timing if light exposure and meal times remain misaligned with the new schedule. Adjusting light exposure earlier in the day and aligning sleep windows gradually helps synchronize internal rhythms with local demands.",
     "questions": [
       {
-        "question": "What is one effect of inadequate sleep mentioned in the passage?",
+        "question": "Why does sleeping in for a single morning often fail after crossing time zones?",
         "options": [
-          "Faster reaction times",
-          "Slower reaction times and higher injury risk",
-          "Improved strength",
-          "Better decision-making"
+          "Extra sleep causes muscle atrophy",
+          "One late morning rarely resets circadian timing if light exposure and routines stay misaligned",
+          "Time zones cannot be adapted to in advance",
+          "Meal timing has no connection to circadian rhythm"
         ],
         "correctIndex": 1,
-        "explanation": "The passage links poor sleep to slower reactions, worse decisions, and injury risk.",
-        "references": [ "Sleep Research" ]
+        "explanation": "The passage notes that one extra morning of sleep rarely resets circadian timing when light and routine cues remain misaligned.",
+        "references": [ "Chronobiology in Sport" ]
       }
     ]
   },
   {
     "id": "spo_21",
-    "title": "The Power of Routine",
-    "body": "Watch a basketball player at the free-throw line: often, they bounce the ball a set number of times, take a breath, and then shoot. These pre-performance routines help athletes block out distractions and enter a consistent mental state. A routine gives the mind something familiar to focus on, which is especially valuable when the stakes and the noise are both high.",
+    "title": "Rigid Rituals vs. Flexible Routines",
+    "body": "Pre-game routines help steady focus, yet turning a routine into a rigid superstition can create distress when minor disruptions occur. A kicker who panics because a locker-room song was skipped or a warm-up sequence was shortened by five minutes loses composure before the game even starts. Flexible routines keep core mental anchors intact while allowing calm adaptation when schedules shift.",
     "questions": [
       {
-        "question": "What is the purpose of a pre-performance routine?",
+        "question": "When can a pre-game routine become counterproductive according to the passage?",
         "options": [
-          "To waste time",
-          "To block out distractions and create a consistent mental state",
-          "To annoy opponents",
-          "To avoid practice"
+          "Whenever it is used before a match",
+          "When treated as a rigid superstition so minor schedule changes trigger distress",
+          "Whenever an athlete takes a breath before acting",
+          "When it helps block out stadium noise"
         ],
         "correctIndex": 1,
-        "explanation": "Routines give a familiar focus, reducing the effect of distractions.",
-        "references": [ "Sport Psychology" ]
-      },
-      {
-        "question": "When are routines especially valuable?",
-        "options": [
-          "When stakes and noise are both high",
-          "When nobody is watching",
-          "During rest days",
-          "When equipment is new"
-        ],
-        "correctIndex": 0,
-        "explanation": "The passage says they help most under high stakes and noise.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage warns that treating a routine as a rigid superstition causes distress when minor disruptions happen.",
+        "references": [ "Mental Preparation" ]
       }
     ]
   },
   {
     "id": "spo_22",
-    "title": "Learning From Defeat",
-    "body": "Every competitor loses at some point, and how they respond often shapes their future. Some athletes dwell on the loss and let it damage their confidence, while others analyze what went wrong, adjust their preparation, and return stronger. Coaches often encourage a short period of reflection after a defeat, followed by a clear plan for improvement, so that disappointment becomes fuel rather than a weight.",
+    "title": "Post-Match Review Timing",
+    "body": "Analyzing mistakes immediately after a painful loss while emotions are raw often leads to defensive rationalizing or overly harsh self-blame. Many coaches delay detailed video review by at least twenty-four hours so players can separate emotional disappointment from objective pattern recognition. Reviewing film with a calm mindset makes it easier to spot recurring technical flaws rather than reacting to a single frustrating moment.",
     "questions": [
       {
-        "question": "What do resilient athletes do after a loss?",
+        "question": "Why do many coaches wait at least twenty-four hours after a tough loss before doing detailed video review?",
         "options": [
-          "Dwell on it for months",
-          "Analyze what went wrong and adjust their preparation",
-          "Quit the sport",
-          "Blame others"
+          "Video footage takes a full day to process",
+          "Waiting allows raw emotions to cool so players can spot patterns objectively rather than react defensively or overly harshly",
+          "Players should never watch film after losing",
+          "Single moments are more important than recurring flaws"
         ],
         "correctIndex": 1,
-        "explanation": "They analyze, adjust, and return stronger rather than being weighed down by the loss.",
-        "references": [ "Resilience in Sport" ]
+        "explanation": "The passage states that delaying review lets raw emotion settle so analysis is objective rather than defensive or overly self-critical.",
+        "references": [ "Performance Analysis" ]
       }
     ]
   },
   {
     "id": "spo_23",
-    "title": "Faster, Higher, Stronger, Together",
-    "body": "The Olympic motto, 'Citius, Altius, Fortius', is Latin for 'Faster, Higher, Stronger'. It was proposed by Pierre de Coubertin, founder of the modern Olympic Games. In 2021, the International Olympic Committee added the word 'Communiter', meaning 'Together', recognizing that solidarity and unity are inseparable from athletic excellence. The updated motto reflects a view that sport achieves its highest purpose when it brings people together.",
+    "title": "Inclusion and Changing Standards in Sport",
+    "body": "Throughout sports history, expansions in who can participate—whether across regions, genders, or adaptive classifications—have reshaped both competition depth and public norms. Critics sometimes argue that broader pools dilute traditional records, while proponents contend that wider participation tests human potential across a much larger population. Evolving rules and categories continually force institutions to balance fairness, safety, and openness.",
     "questions": [
       {
-        "question": "What word was added to the Olympic motto in 2021?",
+        "question": "What tension does the passage highlight around expanding participation in sport?",
         "options": [
-          "Together",
-          "Courage",
-          "Honor",
-          "Victory"
-        ],
-        "correctIndex": 0,
-        "explanation": "'Communiter' was added, meaning 'Together'.",
-        "references": [ "International Olympic Committee" ]
-      },
-      {
-        "question": "What does the addition of this word reflect?",
-        "options": [
-          "A focus on individual records",
-          "The view that solidarity is part of athletic excellence",
-          "A change in Olympic rules",
-          "A reduction in competition"
+          "Expansion always lowers ticket sales",
+          "Balancing fairness, safety, and openness while weighing broader talent pools against traditional record comparisons",
+          "Broader participation reduces athletic competition",
+          "Adaptive classifications eliminate the need for rules"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says the motto now recognizes solidarity and unity as inseparable from excellence.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage notes debates over record comparisons and broader talent pools, alongside balancing fairness, safety, and openness.",
+        "references": [ "Sociology of Sport" ]
       }
     ]
   },
   {
     "id": "spo_24",
-    "title": "Fuelling the Body",
-    "body": "An athlete's performance depends not only on training but also on nutrition. Carbohydrates provide quick energy for intense effort, protein supports muscle repair, and fats contribute to longer-lasting energy. Hydration is equally important, since even mild dehydration can reduce concentration and endurance. Because needs vary with sport, body size, and training load, many athletes consult nutrition professionals to tailor their plans.",
+    "title": "Timing Nutrition Around Long Sessions",
+    "body": "During multi-hour endurance efforts in warm weather, waiting until severe thirst or exhaustion sets in makes catching up on fluids and carbohydrates difficult because stomach emptying can slow under high exertion. Taking small, regular sips and easily digestible carbohydrates earlier in the session helps maintain steady energy and fluid balance. What works for a forty-minute workout often falls short when effort stretches past ninety minutes.",
     "questions": [
       {
-        "question": "According to the passage, what is the role of protein?",
+        "question": "Why is waiting until severe thirst sets in problematic during long warm-weather endurance efforts?",
         "options": [
-          "Providing quick energy",
-          "Supporting muscle repair",
-          "Preventing dehydration",
-          "Replacing sleep"
+          "Carbohydrates stop providing energy after forty minutes",
+          "Catching up becomes harder because stomach emptying can slow during heavy exertion",
+          "Water is harmful during warm-weather exercise",
+          "Short workouts require more fluids than long ones"
         ],
         "correctIndex": 1,
-        "explanation": "Protein is described as supporting muscle repair.",
-        "references": [ "Sports Nutrition" ]
-      },
+        "explanation": "The passage explains that catching up late is difficult when stomach emptying slows under high exertion.",
+        "references": [ "Endurance Nutrition" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_25",
+    "title": "The Illusion of 'Clutch' Reputation",
+    "body": "Commentators frequently label certain players 'clutch' after a dramatic late-game shot, yet statistical reviews often find that late-game shooting percentages for many celebrated finishers resemble their season averages once sample size and shot difficulty are accounted for. A memorable buzzer-beater stays vivid in memory far longer than five missed late attempts earlier in the season. Perceived clutch ability can reflect selective memory as much as a unique physiological switch.",
+    "questions": [
       {
-        "question": "Why do many athletes consult nutrition professionals?",
+        "question": "What does the passage suggest about a player's 'clutch' reputation?",
         "options": [
-          "Because all athletes need identical diets",
-          "Because needs vary with sport, body size, and training load",
-          "Because nutrition does not matter",
-          "Because professionals replace coaches"
+          "It is proven whenever a player makes one game-winner",
+          "It can be exaggerated by selective memory of vivid successes over missed late attempts",
+          "Shot difficulty never changes late in a game",
+          "Season averages are identical to late-game averages for all players"
         ],
         "correctIndex": 1,
-        "explanation": "The passage notes that nutritional needs differ, so plans are tailored.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage notes that vivid late successes are remembered longer than missed attempts and can be shaped by selective memory.",
+        "references": [ "Sports Statistics", "Cognitive Bias" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_26",
+    "title": "Tapering Before a Peak Event",
+    "body": "Cutting training volume by forty to sixty percent during the final ten to fourteen days before a major race—known as tapering—allows accumulated fatigue to clear while preserving fitness, provided intensity is not completely abandoned. Athletes who drop both volume and brisk effort for two weeks sometimes feel sluggish rather than sharp on race day. Maintaining brief, controlled speed touches keeps neuromuscular crispness intact while fatigue dissipates.",
+    "questions": [
+      {
+        "question": "What happens if an athlete cuts both training volume and brisk effort completely during a taper?",
+        "options": [
+          "They may feel sluggish rather than sharp on race day",
+          "They lose all aerobic endurance in three days",
+          "Fatigue increases during the final two weeks",
+          "Race distance automatically shortens"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage states that dropping both volume and brisk effort can leave athletes feeling sluggish instead of sharp.",
+        "references": [ "Peaking and Tapering" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_27",
+    "title": "Equipment Changes and Skill Transfer",
+    "body": "Switching to lighter rackets, stiffer shoes, or higher-rebound balls can immediately alter ball speed or jump height, yet immediate gains do not guarantee better control. A player whose timing relies on heavier equipment may mistime early contacts until rhythm adapts to the new feel. Evaluating new gear requires testing it under realistic movement patterns rather than judging solely by a single maximal strike.",
+    "questions": [
+      {
+        "question": "Why might immediate boosts from new equipment not translate to better control right away?",
+        "options": [
+          "Equipment changes never alter speed or height",
+          "An athlete's timing may be calibrated to prior feel and require adaptation under realistic movement",
+          "New gear always reduces jump height",
+          "Single maximal strikes predict all match situations"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that timing adapted to previous gear may be off until the athlete adjusts under realistic movement.",
+        "references": [ "Biomechanics and Equipment" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_28",
+    "title": "Why Youth Early Specialization Carries Trade-Offs",
+    "body": "Focusing year-round on a single sport from a young age can build early sport-specific familiarity, but it also concentrates repetitive stress on the same joints and narrows movement variety. Youth athletes who sample multiple sports often develop broader coordination and lower early burnout rates, even if their peak specialization occurs slightly later. Whether early focus helps or harms depends heavily on workload balance and long-term goals.",
+    "questions": [
+      {
+        "question": "According to the passage, what is one trade-off of year-round single-sport specialization in youth?",
+        "options": [
+          "It prevents athletes from learning any sport-specific skills",
+          "It concentrates repetitive joint stress and narrows movement variety",
+          "It guarantees Olympic selection before age fifteen",
+          "It eliminates the need for coaching"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that early single-sport focus concentrates repetitive stress on the same joints and narrows movement variety.",
+        "references": [ "Youth Sport Development" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_29",
+    "title": "Reading Deception Without Overcommitting",
+    "body": "In sports like football, basketball, and fencing, skilled attackers use feints to draw defenders out of position. A defender who lunges at every head fake or shoulder dip leaves space behind them, while a defender who ignores every cue risks reacting too late to a genuine move. Experienced defenders watch lower-body center-of-mass shifts and stay balanced so they can recover if fooled.",
+    "questions": [
+      {
+        "question": "What is the risk for a defender who ignores every feint?",
+        "options": [
+          "They will always foul the attacker",
+          "They risk reacting too late when an attacker makes a genuine move",
+          "They lose balance on every play",
+          "They cannot watch the attacker's lower body"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that ignoring every cue risks reacting too late to a genuine move.",
+        "references": [ "Anticipation in Sport" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_30",
+    "title": "The Hidden Cost of Constant Substitution",
+    "body": "Rotating players frequently can keep legs fresh in high-pace games, but constant substitutions can also interrupt rhythm and prevent lineups from building shared timing. When substitutions occur without clear roles or consistent pairings, players may hesitate about spacing and defensive switches. Effective rotation balances fresh energy against continuity on the field or court.",
+    "questions": [
+      {
+        "question": "What potential drawback of frequent substitutions does the passage identify?",
+        "options": [
+          "Players become overly fatigued on the bench",
+          "It can disrupt rhythm, shared timing, and clarity on spacing or switches",
+          "Substitutes are unable to run at high pace",
+          "Lineups never need fresh energy"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that frequent substitutions can interrupt rhythm, shared timing, and clarity on spacing and switches.",
+        "references": [ "Game Management" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_31",
+    "title": "Heat Acclimation Takes Days, Not Hours",
+    "body": "Competing in hot, humid conditions places extra strain on cardiovascular cooling because blood flow is divided between working muscles and the skin. A single hot session does not produce full heat acclimation; adaptations such as earlier sweating and expanded plasma volume typically build over one to two weeks of controlled exposure. Rushing heavy sessions in extreme heat before adapting raises heat-illness risk.",
+    "questions": [
+      {
+        "question": "Why does a single workout in the heat not fully prepare an athlete for hot conditions?",
+        "options": [
+          "Sweating stops completely in high humidity",
+          "Key physiological adaptations like earlier sweating and plasma volume shifts build over one to two weeks",
+          "Heat exposure never changes cardiovascular strain",
+          "Athletes cannot sweat during exercise"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that adaptations such as earlier sweating and expanded plasma volume develop over one to two weeks rather than a single session.",
+        "references": [ "Environmental Physiology" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_32",
+    "title": "When Analytics Miss Context",
+    "body": "Tracking metrics such as shot distance, pass completion, or sprint count can uncover patterns invisible to the naked eye, yet numbers without context can mislead. A high pass-completion percentage might reflect safe sideways passes under no pressure rather than progressive play, and a low shot count could happen because a team controlled possession patiently for high-percentage looks. Analytics inform judgment best when paired with tactical context.",
+    "questions": [
+      {
+        "question": "How might a high pass-completion rate be misleading according to the passage?",
+        "options": [
+          "It always proves a team will lose",
+          "It could come from low-risk sideways passes rather than progressive play",
+          "It measures sprint distance instead of passing",
+          "Pass completion is never recorded in sports"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that high pass completion can stem from safe sideways passes without pressure rather than advancing play.",
+        "references": [ "Performance Analytics" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_33",
+    "title": "Managing Refusal to Quit vs. Ignoring Pain",
+    "body": "Determination is vital when pushing through normal discomfort, but sharp or worsening joint and bone pain signals potential structural damage rather than mere toughness. Athletes who treat every warning sign as a test of courage risk turning a minor strain or stress reaction into a months-long absence. Distinguishing productive discomfort from harmful pain protects long-term availability.",
+    "questions": [
+      {
+        "question": "Why does the passage distinguish normal discomfort from sharp or worsening pain?",
+        "options": [
+          "Sharp pain always means an athlete is undertrained",
+          "Sharp or worsening pain can signal structural injury, risking a longer absence if ignored as toughness",
+          "Normal discomfort is always dangerous",
+          "Athletes never feel discomfort during hard training"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage warns that sharp or worsening pain can indicate structural damage and turn minor issues into long absences if treated merely as a test of courage.",
+        "references": [ "Injury Prevention" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_34",
+    "title": "Communication Under Crowd Deafness",
+    "body": "In loud stadiums, verbal calls across a field or court often fail before they are heard. Disciplined teams pair short vocal cues with pre-agreed visual signals—such as hand gestures, eye contact, or positional triggers—so everyone knows whether to switch, press, or drop back. Planning non-verbal signals in practice prevents confusion when noise drowns out speech.",
+    "questions": [
+      {
+        "question": "Why do disciplined teams practice visual signals alongside verbal calls?",
+        "options": [
+          "Verbal calls are illegal in noisy stadiums",
+          "Loud crowd noise can drown out speech, making pre-agreed visual or positional cues essential",
+          "Visual signals replace all need for team coordination",
+          "Players cannot see each other during loud moments"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that crowd noise can drown out speech, so pre-agreed visual or positional cues keep everyone aligned.",
+        "references": [ "Team Communication" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_35",
+    "title": "First-Move Advantage and Counter-Strategy",
+    "body": "In turn-based or set-piece sports, going first or dictating the opening exchange lets a competitor set the tempo and force reactions. However, a predictable opener invites a rehearsed counter-move from a prepared opponent. Competitors who vary their opening patterns—or use a set opener only when matchups favor it—keep opponents guessing instead of letting them script a response.",
+    "questions": [
+      {
+        "question": "What risk does a competitor face when using the exact same opening move repeatedly?",
+        "options": [
+          "Going first becomes impossible",
+          "Prepared opponents can anticipate it and rehearse a counter-move",
+          "Tempo always slows down",
+          "Set-piece rules change mid-match"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that a predictable opener allows a prepared opponent to anticipate it and prepare a counter-strategy.",
+        "references": [ "Tactical Planning" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_36",
+    "title": "The Cost of Over-Reliance on a Star",
+    "body": "Routing almost every decisive play through a single star player can work brilliantly when that player is fresh and unguarded. Yet if defenses double-team the star or the star fouls out or tires late, teammates unaccustomed to making high-pressure decisions may struggle to step up. Developing secondary playmakers distributes risk and makes an offense harder to shut down.",
+    "questions": [
+      {
+        "question": "How can over-relying on one star player hurt a team late in a game?",
+        "options": [
+          "The star player is barred from taking late shots",
+          "Defenses can double-team the star or fatigue/fouls can remove them while teammates lack high-pressure reps",
+          "Secondary playmakers lose all ability to pass",
+          "Opponents must match the team's lineup"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage highlights double-teaming, fatigue, or fouling out, leaving teammates less practiced at high-pressure decisions.",
+        "references": [ "Offensive Systems" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_37",
+    "title": "Breathing Rhythm During Sustained Effort",
+    "body": "When effort climbs, many athletes shift to shallow, rapid chest breathing that leaves less time for full exhalation and can heighten feelings of panic. Deliberately extending the exhale during brief recovery windows helps clear air and steady rhythm. While breathing techniques do not raise oxygen uptake beyond physiological limits, controlled breathing helps regulate perceived exertion and composure.",
+    "questions": [
+      {
+        "question": "What does the passage say controlled breathing actually accomplishes during high effort?",
+        "options": [
+          "It raises oxygen uptake beyond physiological limits",
+          "It helps regulate perceived exertion and composure rather than magically expanding physiological limits",
+          "It eliminates the need for aerobic conditioning",
+          "It stops the heart rate from rising"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explicitly states it does not raise oxygen uptake past physiological limits, but helps regulate perceived exertion and composure.",
+        "references": [ "Breath and Exertion" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_38",
+    "title": "Why Rules Differ Across Levels of Play",
+    "body": "Youth, amateur, and professional versions of the same sport often adjust ball size, clock length, substitution limits, or protective gear. These differences exist because physical maturity, conditioning, and commercial formats vary across levels. Treating a youth rule adjustment as a 'lesser' version of the game misses its purpose: matching demands to participants' readiness and safety.",
+    "questions": [
+      {
+        "question": "Why do youth and professional versions of a sport sometimes use different rules or equipment?",
+        "options": [
+          "Youth players cannot learn the same scoring system",
+          "Differences in physical maturity, conditioning, and format require matching demands to readiness and safety",
+          "Professional rules are designed to prevent scoring",
+          "Equipment sizes never change across age groups"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states these adjustments match demands to physical maturity, conditioning, safety, and format.",
+        "references": [ "Sport Governance" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_39",
+    "title": "Reading Wind and Surface Conditions",
+    "body": "In outdoor sports like golf, sailing, cricket, or field athletics, air currents and turf moisture alter trajectories and bounce in ways indoor training cannot replicate. A crosswind can push a ball wider than expected on one side while holding it up on the return path, and damp grass can speed up a skid while slowing a roll. Skilled competitors adjust targets and release angles early rather than forcing indoor habits onto changing conditions.",
+    "questions": [
+      {
+        "question": "Why must outdoor competitors adjust targets and angles rather than rely strictly on indoor habits?",
+        "options": [
+          "Indoor training ruins muscle memory permanently",
+          "Wind and surface conditions alter trajectories, bounce, and roll in ways indoor settings do not replicate",
+          "Damp grass always stops balls immediately",
+          "Crosswinds affect every shot equally in all directions"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that wind and surface moisture change ball flight, bounce, and roll differently than indoor environments.",
+        "references": [ "Environmental Adaptation" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_40",
+    "title": "The Double-Edged Sword of Early Leads",
+    "body": "Building a large early lead gives a team breathing room to rest key players and experiment with depth. Yet large early leads can also breed complacency—causing players to gamble on risky plays or relax defensive intensity—allowing a composed opponent to chip away. Protecting a big lead requires staying disciplined on fundamentals even when the margin feels comfortable.",
+    "questions": [
+      {
+        "question": "What risk accompanies a large early lead according to the passage?",
+        "options": [
+          "The team must stop substituting players",
+          "Complacency can lead to risky plays or looser defense, letting an opponent close the gap",
+          "Opponents are allowed extra points",
+          "Early leads guarantee a loss in high-scoring sports"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that large early leads can foster complacency, risky gambles, and looser defense.",
+        "references": [ "Lead Management" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_41",
+    "title": "Cross-Training Without Losing Specificity",
+    "body": "Cycling or swimming can maintain aerobic fitness while giving weight-bearing joints a break, yet non-specific cardio does not fully replace running or court movement for impact tolerance and sport-specific footwork. A runner returning from a shin issue who bikes for weeks may have strong lungs but fragile calf and tendon tolerance for sudden bounding. Reintroducing sport-specific impacts gradually bridges that gap.",
+    "questions": [
+      {
+        "question": "Why does non-weight-bearing cross-training not fully prepare a runner for returning to running?",
+        "options": [
+          "Cycling and swimming lower heart rate permanently",
+          "It preserves aerobic fitness but does not build impact tolerance or sport-specific footwork",
+          "Runners lose all leg strength while swimming",
+          "Sport-specific impacts should be added at full speed immediately"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that non-specific cardio maintains aerobic fitness without building impact tolerance or sport-specific movement.",
+        "references": [ "Cross-Training" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_42",
+    "title": "Decision Fatigue Late in Long Matches",
+    "body": "In marathon tennis matches, extra-time games, or multi-hour tournaments, mental sharpness can deteriorate alongside physical stamina. When fatigued, players often default to familiar, low-effort choices or rush shots that require patience to set up. Simplifying decisions—such as picking a clear default pattern on neutral balls—helps conserve mental energy for critical moments.",
+    "questions": [
+      {
+        "question": "How does simplifying decisions help athletes late in long matches?",
+        "options": [
+          "It eliminates physical fatigue",
+          "It conserves mental energy for critical moments rather than letting exhaustion drive rushed or careless choices",
+          "It forces opponents to make unforced errors",
+          "It shortens match duration"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says clear default choices on neutral balls conserve mental energy when fatigue sets in.",
+        "references": [ "Endurance and Cognition" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_43",
+    "title": "Why Style Matchups Matter More Than Rankings",
+    "body": "A lower-ranked competitor can sometimes trouble or defeat a higher-ranked one because of how their styles interact. A counter-puncher who thrives on pace and aggressive angles may struggle against a patient player who denies rhythm with varied spins and height, even if that patient player loses more often against other styles. Matchups depend on specific tactical friction, not just overall win-loss records.",
+    "questions": [
+      {
+        "question": "How can a lower-ranked player challenge a higher-ranked player according to the passage?",
+        "options": [
+          "Rankings are assigned randomly each week",
+          "Stylistic matchup friction—such as disrupting a pace-reliant player's rhythm—can create trouble despite lower overall rank",
+          "Higher-ranked players always play at half speed",
+          "Style never affects outcomes against counter-punchers"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that specific tactical matchups—like denying rhythm to a pace-reliant player—can matter more than overall rankings.",
+        "references": [ "Tactical Matchups" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_44",
+    "title": "Feedback Delays and Skill Learning",
+    "body": "When learning a complex movement, immediate and accurate feedback helps connect what an athlete just felt with what actually happened. If feedback arrives much later—or is overly cluttered with technical jargon—the athlete may struggle to link cause and effect. Pairing brief internal awareness ('How did that feel?') with concise external feedback speeds up accurate self-correction.",
+    "questions": [
+      {
+        "question": "What happens when feedback is delayed or overloaded with jargon during skill learning?",
+        "options": [
+          "Athletes automatically master the skill faster",
+          "Athletes can struggle to connect cause and effect between what they felt and what occurred",
+          "Internal awareness becomes unnecessary",
+          "Jargon replaces physical coordination"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that delayed or jargon-heavy feedback makes it harder for athletes to link cause and effect.",
+        "references": [ "Motor Skill Feedback" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_45",
+    "title": "Balancing Risk in Close Endgames",
+    "body": "In tied or one-score endgames, teams face a choice between high-variance plays with big upside and lower-variance plays that protect possession. A team trailing by two scores with little time left often needs higher-risk options to close the gap quickly, whereas a team ahead by one possession usually benefits from high-percentage execution and clock management. Optimal risk depends on score, time, and situation.",
+    "questions": [
+      {
+        "question": "According to the passage, what determines whether higher-risk or lower-risk plays make more sense late in a game?",
+        "options": [
+          "High-risk plays are always best in close endgames",
+          "Score margin, remaining time, and game situation shape the appropriate level of risk",
+          "Teams ahead by one possession must always gamble",
+          "Clock management is irrelevant when tied"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that optimal risk depends on score, time, and situation.",
+        "references": [ "Endgame Strategy" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_46",
+    "title": "The Hidden Toll of Travel Schedules",
+    "body": "Frequent flights, hotel stays, and disrupted sleep routines chip away at recovery even when in-flight hours look brief on paper. Waiting at airports, eating irregular meals, and sitting for long stretches can leave joints stiff and sleep fragmented before a squad even steps onto the training ground. Smart travel planning builds in mobility work and recovery windows rather than treating travel days as free rest.",
+    "questions": [
+      {
+        "question": "Why does the passage say travel days should not simply be treated as rest days?",
+        "options": [
+          "Airports require heavy sprint workouts",
+          "Long sitting, disrupted sleep, and irregular meals can cause stiffness and fragmented recovery",
+          "Travel days build muscle faster than weight training",
+          "Players cannot eat during travel days"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that sitting, irregular meals, and disrupted sleep can create stiffness and impair recovery.",
+        "references": [ "Travel Recovery" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_47",
+    "title": "When Perfectionism Slows Mastery",
+    "body": "Athletes driven by perfectionism sometimes hesitate to experiment with new skills in practice because they fear looking clumsy or making mistakes. Yet trying unfamiliar variations—even messy ones—is often how learners discover wider movement solutions and adapt when a standard move fails. Treating practice as a low-stakes lab rather than a graded exam helps perfectionists loosen up and learn faster.",
+    "questions": [
+      {
+        "question": "How can perfectionism hold back skill development in practice?",
+        "options": [
+          "By forcing athletes to train too many hours",
+          "By making athletes avoid trying unfamiliar variations out of fear of looking clumsy or making mistakes",
+          "By eliminating all errors on the first try",
+          "By preventing athletes from watching matches"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that fear of mistakes or looking clumsy can stop perfectionists from testing unfamiliar variations.",
+        "references": [ "Perfectionism in Sport" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_48",
+    "title": "Protecting Youth From Adult-Style Pressure",
+    "body": "When youth leagues mirror professional spectacles—complete with rankings, intense sideline shouting, and win-at-all-costs trophies—young players may prioritize short-term results over enjoyment and broad skill growth. Children who feel judged solely on wins and losses are more likely to drop out once pressure mounts. Keeping emphasis on participation, effort, and skill learning supports healthier long-term engagement.",
+    "questions": [
+      {
+        "question": "What outcome does the passage associate with youth sports that over-emphasize wins and sideline pressure?",
+        "options": [
+          "Higher dropout rates when pressure increases",
+          "Guaranteed professional contracts",
+          "Automatic improvement in adult endurance",
+          "Elimination of competition"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage states that children judged mainly on wins and losses are more likely to drop out when pressure mounts.",
+        "references": [ "Youth Sport Culture" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_49",
+    "title": "Why Warm-Up Static Stretching Has a Place Later",
+    "body": "Although long static holds right before explosive sprinting or jumping can temporarily reduce peak power output, static or gentle mobility stretching later—such as after training or in separate flexibility sessions—can help maintain joint range of motion without hurting immediate explosive readiness. Timing matters: stretching isn't 'good' or 'bad' in isolation, it depends on when it happens relative to high-power effort.",
+    "questions": [
+      {
+        "question": "What is the main takeaway of the passage regarding static stretching?",
+        "options": [
+          "Static stretching should never be done at any time",
+          "Its impact depends on timing—long holds right before explosive power can dip output, whereas stretching later supports range of motion",
+          "Static stretching always increases explosive jump height immediately",
+          "Joint range of motion is unaffected by flexibility work"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage emphasizes timing: long holds right before explosive effort can temporarily lower power, while stretching later helps maintain range of motion.",
+        "references": [ "Flexibility and Power" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_50",
+    "title": "Reading Momentum Shifts Mid-Contest",
+    "body": "Momentum in a game often shifts after a cluster of small plays—a saved point, a timely defensive stop, or a forced error—rather than a single dramatic highlight alone. Teams that panic after two bad possessions often force low-percentage actions to 'get it back all at once.' Calling a timeout, slowing tempo, or going back to a high-probability play helps halt a slide before it snowballs.",
+    "questions": [
+      {
+        "question": "What mistake do teams sometimes make after a couple of bad possessions during a momentum swing?",
+        "options": [
+          "Slowing the tempo to reset",
+          "Forcing low-percentage plays in an attempt to recover everything at once",
+          "Calling a timeout to regroup",
+          "Relying on high-probability actions"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that panicking after bad possessions can tempt teams to force low-percentage plays to get points back all at once.",
+        "references": [ "Momentum and Reset" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_51",
+    "title": "Hydration Beyond Plain Water in Long Heat",
+    "body": "For short workouts in cool weather, plain water and normal meals usually suffice. During prolonged sweating over several hours in hot conditions, losing substantial sodium alongside water can make drinking plain water alone less effective at retaining fluid, and electrolyte beverages or salted snacks can help replace lost sodium. Matching fluid strategy to sweat duration and heat load prevents under-fueling or over-drinking.",
+    "questions": [
+      {
+        "question": "When might sodium or electrolyte replacement matter more than plain water alone?",
+        "options": [
+          "During brief workouts in cool weather",
+          "During prolonged sweating over several hours in hot conditions where significant sodium is lost",
+          "Whenever an athlete is resting indoors",
+          "Only during winter sports"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that extended heavy sweating in heat involves substantial sodium loss, making sodium/electrolytes more relevant than during short cool workouts.",
+        "references": [ "Hydration and Electrolytes" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_52",
+    "title": "Why Scouting Reports Can Lag Reality",
+    "body": "Pre-match scouting reports summarize how an opponent played over prior weeks, which is helpful starting information but can lag behind recent changes. A player may have recently tweaked a grip, recovered from a minor tweak, or shifted roles under a new coach. Treating scouting notes as hypotheses to verify in the first few minutes—rather than unchangeable truths—keeps athletes alert to real-time cues.",
+    "questions": [
+      {
+        "question": "How does the passage advise athletes to treat scouting reports?",
+        "options": [
+          "As unchangeable facts that never shift mid-season",
+          "As starting hypotheses to verify against real-time cues early in the contest",
+          "As useless information to ignore completely",
+          "As a replacement for watching live play"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage recommends viewing scouting reports as hypotheses to test against what actually happens early in the match.",
+        "references": [ "Scouting and Adaptation" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_53",
+    "title": "Balancing Strength and Mobility in Contact Sports",
+    "body": "In contact sports, building muscle strength helps absorb impacts and generate force, while adequate joint mobility allows athletes to move safely through deep or awkward positions without compensating through the lower back or knees. Neglecting mobility while chasing heavy lifts can restrict range of motion, whereas chasing extreme flexibility without stability can compromise joint control under load. Effective conditioning pairs strength with usable control across ranges.",
+    "questions": [
+      {
+        "question": "What happens if an athlete pursues extreme flexibility without adequate joint stability under load?",
+        "options": [
+          "Joint control under load can be compromised",
+          "Impact absorption becomes automatic",
+          "Lower-back compensation becomes impossible",
+          "Muscle strength disappears overnight"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage states that extreme flexibility without stability can compromise joint control under load.",
+        "references": [ "Mobility and Stability" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_54",
+    "title": "The Role of Boredom in Deliberate Focus",
+    "body": "Not every training block is packed with novelty; building a reliable base or repeating a fundamental drill can feel repetitive. Athletes who expect constant excitement may bounce from one trendy exercise to another without ever mastering the basics. Viewing repetition as a tool for automaticity rather than a sign of stagnation helps sustain focus through foundational work.",
+    "questions": [
+      {
+        "question": "What habit can hurt athletes who expect constant novelty in training?",
+        "options": [
+          "Mastering fundamentals too quickly",
+          "Jumping between trendy exercises without building mastery of the basics",
+          "Resting too much between sets",
+          "Tracking long-term progress"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that chasing constant novelty can lead athletes to switch between trendy exercises rather than mastering fundamentals.",
+        "references": [ "Training Consistency" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_55",
+    "title": "Referee Pressure and Crowd Bias",
+    "body": "Referees strive for impartiality, yet split-second decisions in chaotic scenes—such as close fouls or borderline calls in front of a roaring home crowd—can be influenced by perception and angle. Recognizing that officials operate under fast, imperfect sightlines helps players focus on playing cleanly rather than arguing every call, since protesting rarely overturns a decision and often costs focus or earns penalties.",
+    "questions": [
+      {
+        "question": "Why does the passage advise players against arguing every borderline call?",
+        "options": [
+          "Referees always reverse calls when players argue",
+          "Arguing rarely changes the call and can drain focus or draw penalties",
+          "Borderline calls never happen in front of crowds",
+          "Players are barred from speaking to teammates"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that protesting rarely overturns decisions and can cost focus or result in penalties.",
+        "references": [ "Composure With Officials" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_56",
+    "title": "Why 'More Is Better' Fails After Peak Adaptation",
+    "body": "When someone first starts exercising, modest increases in training quickly produce noticeable gains. As an athlete becomes better trained, the law of diminishing returns applies—much larger doses of work are needed for smaller marginal gains, while recovery limits tighten. Piling on extra sessions without extra recovery often leads to plateauing or illness rather than faster progress.",
+    "questions": [
+      {
+        "question": "How does training response change as an athlete becomes more experienced according to the passage?",
+        "options": [
+          "Every tiny workout creates huge instant leaps",
+          "Diminishing returns set in—larger work doses yield smaller gains while recovery limits tighten",
+          "Recovery is no longer necessary for trained athletes",
+          "Plateaus only happen to beginners"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that diminishing returns occur as athletes adapt, requiring more work for smaller gains while recovery limits tighten.",
+        "references": [ "Diminishing Returns in Training" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_57",
+    "title": "Second-Half Adjustments in Team Sports",
+    "body": "Halftime or interval breaks give coaches a brief window to address the one or two patterns hurting the team most. Trying to overhaul six tactical rules at once during a short break usually overwhelms players; fixing one clear pressing trigger or set-piece mark is far more actionable. Small, targeted adjustments are easier to execute immediately when play resumes.",
+    "questions": [
+      {
+        "question": "Why should coaches limit halftime adjustments to one or two clear priorities?",
+        "options": [
+          "Rules prohibit mentioning more than two ideas at halftime",
+          "Overhauling too many tactical rules in a short break can overwhelm players and reduce execution",
+          "Players forget all first-half tactics during a break",
+          "Targeted adjustments never change second-half play"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that trying to change too many tactical rules during a short break can overwhelm players, whereas targeted tweaks are easier to execute.",
+        "references": [ "Halftime Adjustments" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_58",
+    "title": "Measuring Progress Beyond the Win Column",
+    "body": "In developmental seasons or rebuilding stretches, judging success solely by wins and losses can obscure meaningful growth—such as improved shot quality, tighter transition defense, or younger players handling tougher minutes. Conversely, winning ugly games while concealing clear structural flaws can mask problems that surface against stronger opponents. Tracking process metrics alongside results gives a fuller picture.",
+    "questions": [
+      {
+        "question": "How can winning alone sometimes be misleading according to the passage?",
+        "options": [
+          "Wins never count toward standings",
+          "Winning can mask structural flaws that may show up against tougher opponents",
+          "Process metrics are always worse than win-loss records",
+          "Rebuilding teams cannot improve shot quality"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that winning can conceal structural flaws that surface against stronger opponents.",
+        "references": [ "Evaluating Performance" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_59",
+    "title": "Visual Focus and Balance Under Fatigue",
+    "body": "Balance depends heavily on visual reference points, inner-ear vestibular cues, and ankle and hip stability. When fatigue sets in, athletes sometimes drop their gaze toward their feet or the ground right in front of them, narrowing peripheral awareness and disrupting posture. Keeping eyes up on relevant targets or the horizon helps maintain balance and spatial awareness as legs tire.",
+    "questions": [
+      {
+        "question": "What happens when a fatigued athlete drops their gaze down toward their feet?",
+        "options": [
+          "Balance improves automatically",
+          "Peripheral awareness narrows and posture can be disrupted",
+          "Vestibular cues stop functioning completely",
+          "Leg fatigue disappears immediately"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says dropping the gaze down narrows peripheral awareness and can disrupt posture.",
+        "references": [ "Balance and Vision" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_60",
+    "title": "Why Solo Stars Sometimes Struggle in New Systems",
+    "body": "A player who excels when given high freedom and frequent touches in one system may struggle initially in a structured system that demands off-ball spacing, quick passes, or strict defensive zones. Adaptation takes time because the player must learn new timing cues and how their strengths fit collective spacing. Judging a transfer or role change after only two games often misreads the adjustment curve.",
+    "questions": [
+      {
+        "question": "Why might a talented player struggle early after moving to a more structured team system?",
+        "options": [
+          "Structured systems forbid scoring",
+          "They may need time to adjust to new timing cues, off-ball spacing, and collective roles",
+          "Talented players lose skill when changing teams",
+          "Two games always reveal a player's permanent fit"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that adapting to new timing cues, spacing, and roles takes time rather than being settled in two games.",
+        "references": [ "System Adaptation" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_61",
+    "title": "Pre-Competition Nerves: Threat vs. Challenge",
+    "body": "Elevated heart rate and butterflies before a big event are common physiological responses, not automatic signs of doom. Psychologists note that athletes who interpret those bodily signals as 'challenge'—meaning readiness to mobilize energy—tend to stay more focused than those who interpret the exact same sensations as a 'threat' signaling impending failure. Reframing arousal shifts how energy is channeled.",
+    "questions": [
+      {
+        "question": "What differs between an athlete viewing pre-event arousal as a 'challenge' versus a 'threat'?",
+        "options": [
+          "Challenge athletes never feel a faster heart rate",
+          "How they interpret the bodily signals—as readiness to mobilize energy versus impending failure",
+          "Threat athletes have lower adrenaline levels by rule",
+          "Reframing stops all butterflies before competition"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that the same bodily sensations can be interpreted as readiness ('challenge') or impending failure ('threat').",
+        "references": [ "Arousal Reframing" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_62",
+    "title": "The Risk of 'Junk Mileage' in Endurance",
+    "body": "In endurance sports, 'junk mileage' refers to training volume that is too hard to allow easy recovery yet too easy or slow to meaningfully raise top-end threshold or speed—often done simply because athletes feel guilty going slow or too tired to go hard. Replacing aimless medium-effort miles with clearly purposeful easy days and targeted quality sessions can yield better fitness with less wear.",
+    "questions": [
+      {
+        "question": "How does the passage define 'junk mileage' in endurance training?",
+        "options": [
+          "Any run or ride longer than thirty minutes",
+          "Effort stuck in a middle zone—too hard for easy recovery yet too mild for peak quality gains",
+          "Training done exclusively on a treadmill",
+          "Sessions that include intervals"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage describes it as volume too hard for easy recovery yet not strong enough to drive top-end threshold or speed gains.",
+        "references": [ "Intensity Polarization" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_63",
+    "title": "Protecting Lead Runners and Drafting Tactics",
+    "body": "In cycling or distance pack racing, riding directly behind another competitor—known as drafting—reduces air resistance and saves energy compared to leading into a headwind. However, sitting passively at the back of a pack carries its own risks, such as getting boxed in before a sprint or missing a decisive breakaway. Smart racers balance energy conservation with tactical positioning.",
+    "questions": [
+      {
+        "question": "What risk can come from staying passively in a pack instead of leading?",
+        "options": [
+          "Air resistance increases dramatically behind other riders",
+          "A racer can get boxed in or miss an important breakaway",
+          "Drafting is banned in pack races",
+          "Leading always saves more energy than drafting"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that sitting passively in a pack can result in getting boxed in or missing a breakaway.",
+        "references": [ "Pack Tactics" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_64",
+    "title": "Why Consistent Sleep Beats Weekend Catch-Up",
+    "body": "Sleeping six hours on weeknights and trying to 'catch up' with ten hours on Saturday and Sunday leaves weekday cognitive and physical performance repeatedly strained. Even if total weekly hours look similar on paper, chronic weekday sleep restriction impairs attention and reaction consistency during work and training days. Steady nightly sleep supports far more reliable day-to-day readiness.",
+    "questions": [
+      {
+        "question": "Why does weekend catch-up sleep not fully offset six-hour weeknights according to the passage?",
+        "options": [
+          "Sleeping ten hours on weekends causes injury",
+          "Weekday sleep restriction still strains attention and reaction consistency across training days despite similar weekly totals",
+          "Weekend sleep has no effect on alertness",
+          "Six hours of sleep is always optimal for athletes"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that chronic weekday restriction impairs attention and reaction consistency during weekdays even if weekly hours look similar.",
+        "references": [ "Sleep Consistency" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_65",
+    "title": "Handling Success After a Breakthrough",
+    "body": "After a sudden breakthrough win, athletes often face new distractions—media requests, higher expectations, and opponents studying their game more closely. Those who treat the breakthrough as a baseline rather than a finish line keep refining fundamentals, whereas those who coast on newfound attention can find rivals catching up quickly. Sustained improvement requires adapting to becoming the target.",
+    "questions": [
+      {
+        "question": "What changes for an athlete after a breakthrough performance according to the passage?",
+        "options": [
+          "Opponents stop preparing for them",
+          "Expectations rise, distractions increase, and opponents study them more closely",
+          "Fundamentals no longer need refinement",
+          "Training becomes unnecessary"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes increased expectations, distractions, and closer opponent scouting after a breakthrough.",
+        "references": [ "Post-Breakthrough Adaptation" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_66",
+    "title": "The Value of Clear Role Definitions",
+    "body": "Ambiguity over who covers a zone, takes a key shot, or initiates a press creates hesitation and blame when things go wrong. When each teammate understands both their primary responsibility and how to back up adjacent teammates, rotations flow more smoothly. Clear roles do not erase mistakes, but they prevent confusion about where responsibility lies.",
+    "questions": [
+      {
+        "question": "What problem does role ambiguity create on a team according to the passage?",
+        "options": [
+          "It prevents players from ever making errors",
+          "It causes hesitation and blame when plays break down",
+          "It eliminates the need for backup support",
+          "It guarantees faster running speeds"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that unclear roles lead to hesitation and blame when things go wrong.",
+        "references": [ "Role Clarity" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_67",
+    "title": "When 'Playing It Safe' Backfires",
+    "body": "In many sports, ultra-cautious play—such as hitting tentative shots or avoiding every forward pass—can actually invite pressure by handing initiative to the opponent. If an opponent is given time and space without challenge, they can set up stronger attacks at their own pace. Calculated, well-spaced aggression often creates better control than purely defensive hesitation.",
+    "questions": [
+      {
+        "question": "How can overly cautious play backfire against an opponent?",
+        "options": [
+          "It forces the opponent to make constant errors",
+          "It can cede initiative and give the opponent time and space to dictate play",
+          "It speeds up a team's own attacks",
+          "It prevents opponents from ever scoring"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that ultra-cautious play can hand over initiative and give opponents time and space to set up attacks.",
+        "references": [ "Initiative and Risk" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_68",
+    "title": "Testing Skills Under Simulated Fatigue",
+    "body": "A skill that looks effortless at the start of a fresh practice session can break down in the final quarter when lungs burn and posture sags. Practicing key technical tasks—such as free throws, penalty kicks, or tactical exits—at the end of tiring drills helps athletes learn how to execute when fatigued. Training under realistic late-game fatigue bridges the gap between fresh practice and late-match execution.",
+    "questions": [
+      {
+        "question": "Why do coaches sometimes place technical skills at the end of tiring drills?",
+        "options": [
+          "Because fresh practice has no value",
+          "To help athletes practice executing skills accurately when fatigued rather than only when fresh",
+          "So athletes can rest before ending practice",
+          "Because fatigue improves accuracy automatically"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that skills can break down under late-match fatigue, so practicing them while tired prepares athletes for late-stage execution.",
+        "references": [ "Fatigue-Conditioned Practice" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_69",
+    "title": "Why Numbers Alone Don't Capture Effort",
+    "body": "GPS trackers and heart-rate monitors quantify distance covered, speed zones, and cardiovascular strain, yet they do not capture mental focus, communication, or tactical sacrifice—such as making a decoy run that opens space for a teammate. Conversely, high distance totals do not always mean smart positioning if a player chases the play aimlessly. Metrics work best as one lens alongside coached observation.",
+    "questions": [
+      {
+        "question": "What do wearable trackers fail to capture directly according to the passage?",
+        "options": [
+          "Distance covered and speed zones",
+          "Mental focus, communication, and tactical sacrifices like decoy runs",
+          "Heart-rate strain",
+          "Whether a player ran at all"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that trackers measure physical metrics like distance and heart rate, but not focus, communication, or tactical sacrifices like decoy runs.",
+        "references": [ "Wearables and Observation" ]
+      }
+    ]
+  },
+  {
+    "id": "spo_70",
+    "title": "Patience in Long-Term Athletic Arcs",
+    "body": "Athletic progress rarely moves in a straight line; periods of rapid gains alternate with plateaus, setbacks, and gradual refinements. Athletes who judge a multi-year journey by a single frustrating week often abandon sound programs right before results compound. Pairing patience with honest self-assessment—adjusting methods when evidence shows a flaw while staying steady through normal fluctuations—supports lasting growth.",
+    "questions": [
+      {
+        "question": "What balanced approach does the passage recommend for long-term athletic progress?",
+        "options": [
+          "Abandoning a program whenever a single week feels frustrating",
+          "Never changing methods regardless of results",
+          "Staying patient through normal fluctuations while adjusting methods when evidence shows a flaw",
+          "Expecting linear improvement every week"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage recommends patience through normal fluctuations alongside honest adjustment when evidence shows a flaw.",
+        "references": [ "Long-Term Development" ]
       }
     ]
   }

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter_volume_controller/flutter_volume_controller.dart';
 
 class AudioService {
   static final AudioService instance = AudioService._();
@@ -7,12 +8,28 @@ class AudioService {
 
   final AudioPlayer _player = AudioPlayer();
   bool _isPlaying = false;
+  bool _isVolumeLocked = false;
+  bool _hasListener = false;
+
+  // Volume buttons ko monitor karne ke liye listener
+  void _initVolumeListener() {
+    if (_hasListener) return;
+    _hasListener = true;
+
+    FlutterVolumeController.addListener((volume) async {
+      // Agar alarm ring ho raha hai aur user volume kam karne ki koshish kare
+      if (_isVolumeLocked && volume < 1.0) {
+        // Foran volume wapas 100% par set kar do
+        await FlutterVolumeController.setVolume(1.0);
+      }
+    });
+  }
 
   Future<void> play(String soundId, [String? customPath]) async {
-    if (_isPlaying) {
-      await resetVolume();
-      return;
-    }
+    _initVolumeListener(); // Listener start karein
+    await FlutterVolumeController.setVolume(1.0); // System volume full karein
+
+    if (_isPlaying) return;
 
     try {
       await _player.setReleaseMode(ReleaseMode.loop);
@@ -33,6 +50,18 @@ class AudioService {
     }
   }
 
+  // ALARM BAJTE WAQT VOLUME LOCK KARNE KE LIYE
+  Future<void> lockVolume() async {
+    _isVolumeLocked = true;
+    await FlutterVolumeController.setVolume(1.0);
+  }
+
+  // QUIZ KE DORAN VOLUME UNLOCK KARNE KE LIYE
+  Future<void> unlockVolume() async {
+    _isVolumeLocked = false;
+    await lowerVolume(); // Quiz ke liye automatically volume 30% par le aayein
+  }
+
   Future<void> lowerVolume() async {
     if (_isPlaying) await _player.setVolume(0.3);
   }
@@ -45,5 +74,6 @@ class AudioService {
     if (!_isPlaying) return;
     await _player.stop();
     _isPlaying = false;
+    _isVolumeLocked = false; // Alarm band hone par lock hata dein
   }
 }

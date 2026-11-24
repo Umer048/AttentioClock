@@ -5,22 +5,16 @@ import '../services/passage_service.dart';
 import '../services/audio_service.dart';
 import 'alarm_dismissed_screen.dart';
 import 'alarm_ringing_screen.dart';
+import '../main.dart';
 
 class QuizScreen extends StatefulWidget {
   final Passage passage;
   final String domain;
   final String soundId;
   final String label;
-  final String? customSoundPath; // YEH ADD HUA HAI
+  final String? customSoundPath;
 
-  const QuizScreen({
-    super.key,
-    required this.passage,
-    required this.domain,
-    required this.soundId,
-    required this.label,
-    this.customSoundPath,
-  });
+  const QuizScreen({super.key, required this.passage, required this.domain, required this.soundId, required this.label, this.customSoundPath});
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -39,17 +33,15 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   void initState() {
     super.initState();
-    AudioService.instance.lowerVolume();
+    AudioService.instance.unlockVolume();
     _startTimer();
   }
 
   void _startTimer() {
     _timer?.cancel();
     _secondsRemaining = 60;
-
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
       if (!mounted) return;
-
       if (_secondsRemaining > 0) {
         setState(() => _secondsRemaining--);
       } else {
@@ -75,18 +67,12 @@ class _QuizScreenState extends State<QuizScreen> {
     if (correct) {
       Future.delayed(const Duration(seconds: 1), () {
         AudioService.instance.stop();
-        if (mounted) {
-          Navigator.pushReplacement(context, MaterialPageRoute(
-              builder: (_) => AlarmDismissedScreen(attempts: _wrongAttempts + 1)
-          ));
-        }
+        if (mounted) Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => AlarmDismissedScreen(attempts: _wrongAttempts + 1)));
       });
     } else {
       _wrongAttempts++;
-
       Future.delayed(const Duration(seconds: 2), () {
         if (!mounted) return;
-
         if (_wrongAttempts >= 3 || _currentQuestionIndex >= widget.passage.questions.length - 1) {
           _loadNewPassageAndRestart();
         } else {
@@ -105,26 +91,15 @@ class _QuizScreenState extends State<QuizScreen> {
   void _loadNewPassageAndRestart() async {
     AudioService.instance.resetVolume();
     final newP = await PassageService().getNextPassage(widget.domain);
-
     if (mounted) {
       Navigator.pushReplacement(context, MaterialPageRoute(
-          builder: (_) => AlarmRingingScreen(
-            alarmId: 0,
-            domain: widget.domain,
-            soundId: widget.soundId,
-            customSoundPath: widget.customSoundPath, // YEH PASS HUA HAI
-            label: widget.label,
-            initialPassage: newP,
-          )
+          builder: (_) => AlarmRingingScreen(alarmId: 0, domain: widget.domain, soundId: widget.soundId, customSoundPath: widget.customSoundPath, label: widget.label, initialPassage: newP)
       ));
     }
   }
 
   @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
+  void dispose() { _timer?.cancel(); super.dispose(); }
 
   @override
   Widget build(BuildContext context) {
@@ -132,7 +107,7 @@ class _QuizScreenState extends State<QuizScreen> {
     final totalQ = widget.passage.questions.length;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAFAFA),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -142,52 +117,41 @@ class _QuizScreenState extends State<QuizScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("Question ${_currentQuestionIndex + 1} of $totalQ", style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
+                  Text("Question ${_currentQuestionIndex + 1} of $totalQ", style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.bold)),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: _secondsRemaining <= 10 ? Colors.red.shade100 : Colors.blue.shade50,
-                      borderRadius: BorderRadius.circular(20),
-                    ),
-                    child: Text(
-                        "00:$_secondsRemaining",
-                        style: TextStyle(
-                            color: _secondsRemaining <= 10 ? Colors.red : Colors.blue,
-                            fontWeight: FontWeight.bold
-                        )
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    decoration: BoxDecoration(color: _secondsRemaining <= 10 ? Colors.red.shade900 : AppColors.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: _secondsRemaining <= 10 ? Colors.red : AppColors.gold.withValues(alpha: 0.3))),
+                    child: Text("00:$_secondsRemaining", style: TextStyle(color: _secondsRemaining <= 10 ? Colors.white : AppColors.gold, fontWeight: FontWeight.bold, fontSize: 16)),
                   )
                 ],
               ),
-              const SizedBox(height: 20),
-              Text(q.question, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 30),
+              Text(q.question, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.gold)),
               const SizedBox(height: 30),
               ...List.generate(q.options.length, (i) {
-                Color bg = Colors.white;
-                Color border = Colors.grey.shade300;
+                Color bg = AppColors.surface;
+                Color border = AppColors.gold.withValues(alpha: 0.3);
                 IconData? icon;
                 Color? iconColor;
 
                 if (_submitted) {
-                  if (i == q.correctIndex) {
-                    bg = Colors.green.shade50; border = Colors.green; icon = Icons.check; iconColor = Colors.green;
-                  } else if (i == _selectedAnswer) {
-                    bg = Colors.red.shade50; border = Colors.red; icon = Icons.close; iconColor = Colors.red;
-                  }
+                  if (i == q.correctIndex) { bg = Colors.green.shade900; border = Colors.green; icon = Icons.check_circle; iconColor = Colors.green; }
+                  else if (i == _selectedAnswer) { bg = Colors.red.shade900; border = Colors.red; icon = Icons.cancel; iconColor = Colors.red; }
                 } else if (_selectedAnswer == i) {
-                  border = Colors.black;
+                  border = AppColors.gold;
                 }
 
                 return GestureDetector(
                   onTap: () => _checkAnswer(i),
-                  child: Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-                    decoration: BoxDecoration(color: bg, border: Border.all(color: border), borderRadius: BorderRadius.circular(16)),
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    margin: const EdgeInsets.only(bottom: 14),
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+                    decoration: BoxDecoration(color: bg, border: Border.all(color: border, width: 2), borderRadius: BorderRadius.circular(16)),
                     child: Row(
                       children: [
-                        Expanded(child: Text(q.options[i], style: const TextStyle(fontSize: 16))),
-                        if (icon != null) Icon(icon, color: iconColor, size: 20),
+                        Expanded(child: Text(q.options[i], style: const TextStyle(fontSize: 16, color: AppColors.gold))),
+                        if (icon != null) Icon(icon, color: iconColor, size: 24),
                       ],
                     ),
                   ),
@@ -196,23 +160,12 @@ class _QuizScreenState extends State<QuizScreen> {
               const Spacer(),
               if (_submitted && !_isCorrect)
                 Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(color: Colors.red.shade50, borderRadius: BorderRadius.circular(12)),
-                  child: Text(
-                      (_wrongAttempts >= 3 || _currentQuestionIndex >= totalQ - 1)
-                          ? "3 Attempts finished. Here's a new passage..."
-                          : "Not quite. Try the next question...",
-                      style: const TextStyle(color: Colors.red)
-                  ),
+                  width: double.infinity, padding: const EdgeInsets.all(16),
+                  decoration: BoxDecoration(color: Colors.red.shade900, borderRadius: BorderRadius.circular(16)),
+                  child: Text((_wrongAttempts >= 3 || _currentQuestionIndex >= totalQ - 1) ? "3 Attempts finished. Here's a new passage..." : "Not quite. Try the next question...", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
                 ),
               if (_submitted && _isCorrect)
-                const Center(
-                  child: Padding(
-                    padding: EdgeInsets.all(16.0),
-                    child: Text("Correct — turning off alarm...", style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold)),
-                  ),
-                ),
+                const Center(child: Padding(padding: EdgeInsets.all(16.0), child: Text("Correct — turning off alarm...", style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold, fontSize: 18)))),
             ],
           ),
         ),

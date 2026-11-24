@@ -1,601 +1,1653 @@
 [
   {
     "id": "mot_1",
-    "title": "The Illusion of Motivation",
-    "body": "Motivation is fleeting; discipline is enduring. We often wait for the 'right mood' to begin a task. However, psychologists argue that action precedes motivation, not the other way around. The most successful individuals are not those who are constantly motivated, but those who have built systems and habits that carry them forward when motivation fades. Start small, and let the momentum build.",
+    "title": "The Quiet Tax of Premature Certainty",
+    "body": "Ambitious people often mistake speed of conviction for strength of character. Yet arriving at a conclusion before testing its assumptions imposes a quiet tax: every subsequent observation is filtered to protect the initial story rather than refine it. True resilience rarely comes from refusing to doubt; it comes from holding a clear direction while leaving enough intellectual room to notice when reality is contradicting your map. Revising a strategy is not retreating from your goal—it is refusing to march stubbornly toward the wrong hill.",
     "questions": [
       {
-        "question": "What is the central argument of the passage regarding action and motivation?",
+        "question": "According to the passage, what happens when someone forms a conclusion too quickly without testing its assumptions?",
         "options": [
-          "Motivation must always come before action",
-          "Action often creates motivation, rather than waiting for it",
-          "Discipline is only for people who lack motivation",
-          "Successful people are always highly motivated"
+          "They lose the ability to set long-term goals",
+          "Later observations tend to be used to defend the original belief instead of improving it",
+          "They automatically become less resilient in crises",
+          "They stop noticing changes in their environment"
         ],
         "correctIndex": 1,
-        "explanation": "The text states 'action precedes motivation, not the other way around', highlighting that starting is what builds momentum.",
-        "references": [ "Behavioral Psychology" ]
+        "explanation": "The passage states that arriving at a conclusion early causes subsequent observations to be filtered to protect the initial story rather than refine it.",
+        "references": [
+          "Cognitive Bias & Decision-Making"
+        ]
+      },
+      {
+        "question": "How does the author reframe changing a strategy?",
+        "options": [
+          "As a necessary sign that the original goal was worthless",
+          "As an admission of weakness before others",
+          "As a way to avoid marching toward the wrong objective",
+          "As a substitute for having a clear direction"
+        ],
+        "correctIndex": 2,
+        "explanation": "The final sentence explains that revising a strategy means not marching stubbornly toward the wrong hill.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
   {
     "id": "mot_2",
-    "title": "The Paradox of Choice",
-    "body": "Modern society offers an unprecedented amount of choices. While freedom of choice is essential, psychologists have identified the 'Paradox of Choice'. Too many options can lead to paralysis, anxiety, and dissatisfaction. When we have 50 options, we are less likely to be happy with our final choice because we constantly wonder if another option was better. Limit your choices to focus your energy.",
+    "title": "Borrowed Urgency and Real Progress",
+    "body": "A calendar full of motion can easily masquerade as a life in motion. Much of what feels urgent in daily life is merely borrowed urgency—demands shaped by other people's schedules, noise, or anxiety rather than your own priorities. When you answer every immediate call, you surrender authorship of your days by default. Meaningful progress usually requires protecting unhurried blocks of time for work that has no siren attached to it, where nothing breaks today if you skip it, yet everything changes over a year if you do not.",
     "questions": [
       {
-        "question": "What is the likely effect of having too many choices according to the passage?",
+        "question": "What does the passage mean by 'borrowed urgency'?",
         "options": [
-          "Increased happiness and satisfaction",
-          "Faster decision making",
-          "Anxiety and regret about missed alternatives",
-          "A stronger desire to explore all options"
+          "Deadlines that are physically impossible to meet",
+          "Pressures driven by external demands, noise, or anxiety rather than personal priorities",
+          "Urgent tasks that can only be solved by borrowing money",
+          "Short-term goals that lead to rapid career advancement"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text defines borrowed urgency as demands shaped by other people's schedules, noise, or anxiety rather than your own priorities.",
+        "references": [
+          "Prioritization & Attention"
+        ]
+      },
+      {
+        "question": "What is distinctive about the work the passage urges people to protect?",
+        "options": [
+          "It solves immediate emergencies every single day",
+          "It requires constant collaboration with others",
+          "It lacks immediate alarms today, but transforms outcomes over a year",
+          "It can only be done after all minor tasks are finished"
         ],
         "correctIndex": 2,
-        "explanation": "The passage explains that too many options lead to paralysis and wondering if another option was better.",
-        "references": [ "Barry Schwartz" ]
+        "explanation": "The passage describes work with no immediate siren today that nonetheless changes everything over a year when done consistently.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
   {
     "id": "mot_3",
-    "title": "Fixed vs. Growth Mindset",
-    "body": "Psychologist Carol Dweck distinguishes between a fixed mindset, the belief that abilities are set in stone, and a growth mindset, the belief that abilities can be developed through effort and learning. People with a fixed mindset tend to avoid challenges for fear of looking incompetent, while those with a growth mindset treat setbacks as information. The difference is not intelligence but interpretation: failure either defines you or teaches you.",
+    "title": "Friction as a Teacher",
+    "body": "People tend to interpret friction as a signal to stop, when it is often just information about where a system lacks clarity or skill. Starting a difficult project feels heavy not necessarily because you lack talent, but because your unfamiliarity turns every small decision into a negotiation. Once a routine becomes familiar, the same steps cost far less mental energy. Do not treat early resistance as a verdict on your potential; treat it as the tuition of becoming capable.",
     "questions": [
       {
-        "question": "How do people with a growth mindset typically view setbacks?",
+        "question": "Why does starting a difficult project often feel heavy, according to the passage?",
         "options": [
-          "As proof that they lack talent",
-          "As information they can learn from",
-          "As reasons to avoid similar tasks",
-          "As unfair events beyond their control"
+          "Because difficult projects always require rare innate talent",
+          "Because unfamiliarity forces frequent small decisions to be negotiated",
+          "Because people rarely choose projects they care about",
+          "Because routines lose their value once mastered"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says growth-minded people treat setbacks as information, not as a verdict on their ability.",
-        "references": [ "Carol Dweck" ]
-      },
-      {
-        "question": "According to the passage, what mainly separates the two mindsets?",
-        "options": [
-          "Level of intelligence",
-          "Amount of free time",
-          "Interpretation of failure and ability",
-          "Quality of education"
-        ],
-        "correctIndex": 2,
-        "explanation": "The author states the difference is not intelligence but interpretation.",
-        "references": [ "Mindset Theory" ]
+        "explanation": "The passage notes that unfamiliarity makes every small decision a negotiation, whereas familiarity lowers the mental cost.",
+        "references": [
+          "Skill Acquisition"
+        ]
       }
     ]
   },
   {
     "id": "mot_4",
-    "title": "The Cost of Distraction",
-    "body": "Computer scientist Cal Newport uses the term 'deep work' for focused, uninterrupted effort on cognitively demanding tasks. Every time we check a notification, our attention does not switch back instantly; a residue of the previous task lingers and reduces the quality of our thinking. In an age of constant pings, the ability to concentrate deeply is becoming both rarer and more valuable.",
+    "title": "The Trap of Waiting for Certainty",
+    "body": "Waiting until conditions are completely safe before acting is one of the most reliable ways to stand still. Certainty rarely arrives before commitment; more often, clarity is a byproduct of movement rather than a prerequisite for it. You do not need to see the entire staircase to take the next step, provided your step is honest and adjustable. Hesitation disguised as caution often protects comfort at the expense of growth.",
     "questions": [
       {
-        "question": "Why is deep work becoming more valuable, according to the passage?",
+        "question": "What relationship between clarity and movement does the passage propose?",
         "options": [
-          "Because technology has made work easier",
-          "Because the ability to concentrate is becoming rarer",
-          "Because notifications improve thinking",
-          "Because shallow tasks are disappearing"
+          "Clarity must come first before any movement is wise",
+          "Clarity usually emerges from movement rather than preceding it",
+          "Movement eliminates the need for any clarity at all",
+          "Clarity is impossible once a commitment is made"
         ],
         "correctIndex": 1,
-        "explanation": "The passage argues that in an age of constant interruptions, deep concentration is both rarer and more valuable.",
-        "references": [ "Cal Newport" ]
+        "explanation": "The passage states that clarity is often a byproduct of movement rather than a prerequisite for it.",
+        "references": [
+          "Action & Decision-Making"
+        ]
+      },
+      {
+        "question": "Under what condition does the passage say you can move forward without seeing the full path?",
+        "options": [
+          "When others guarantee the outcome",
+          "When you have eliminated all possible risks",
+          "When your step is honest and adjustable",
+          "When you feel completely confident"
+        ],
+        "correctIndex": 2,
+        "explanation": "The text specifies taking the next step provided it is honest and adjustable.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
   {
     "id": "mot_5",
-    "title": "The Power of Tiny Improvements",
-    "body": "If you improve by just one percent each day for a year, you end up roughly thirty-seven times better by the end of it. The reverse is also true: small daily declines compound into serious problems. Because the results of a single day seem trivial, people underestimate habits. Yet success is usually the product of daily routines, not one-time transformations.",
+    "title": "Silence After the Storm of Effort",
+    "body": "Exhaustion is not proof that your effort was wasted, nor is it proof that you should keep pushing blindly in the same posture. Recovery is part of the arc of endurance, not an interruption outside it. A bow kept constantly drawn loses its spring, just as a mind kept under perpetual strain loses discernment. Stepping back to restore judgment is how serious people sustain effort across seasons rather than burning out in a single sprint.",
     "questions": [
       {
-        "question": "Why do people underestimate the power of habits?",
+        "question": "How does the passage view recovery in relation to endurance?",
         "options": [
-          "Habits only matter for athletes",
-          "The results of a single day seem trivial",
-          "Habits cannot be measured",
-          "Small declines never add up"
+          "As an outside interruption that slows real progress",
+          "As a built-in part of sustaining effort over time",
+          "As only necessary after complete burnout occurs",
+          "As a sign of declining commitment"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says the effect of one day looks small, so people overlook how it compounds.",
-        "references": [ "James Clear, Atomic Habits" ]
+        "explanation": "The passage explicitly states that recovery is part of the arc of endurance, not an interruption outside it.",
+        "references": [
+          "Sustained Effort & Recovery"
+        ]
       },
       {
-        "question": "What does the phrase 'the reverse is also true' refer to?",
+        "question": "What does the drawn-bow comparison illustrate?",
         "options": [
-          "Large changes happen overnight",
-          "Small daily declines compound into big problems",
-          "Improvement is impossible after a year",
-          "Habits do not affect results"
+          "Constant strain weakens elasticity and judgment, much like continuous tension weakens a bow",
+          "Bows should never be drawn for long periods",
+          "Physical strength matters more than mental clarity",
+          "Sprinting is always superior to pacing"
         ],
-        "correctIndex": 1,
-        "explanation": "It refers to the idea that tiny negative habits also compound over time.",
-        "references": [ "Passage Analysis" ]
+        "correctIndex": 0,
+        "explanation": "A bow kept constantly drawn loses its spring, paralleling how perpetual strain erodes discernment.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
   {
     "id": "mot_6",
-    "title": "Why Unfinished Tasks Haunt Us",
-    "body": "In the 1920s, psychologist Bluma Zeigarnik noticed that waiters remembered unpaid orders far better than completed ones. This 'Zeigarnik effect' suggests that unfinished tasks stay active in our minds, creating mental tension. Interestingly, later research found that simply making a specific plan for when and how to finish a task can reduce this nagging, even before the task is done.",
+    "title": "Standards Over Moods",
+    "body": "Moods are weather; standards are architecture. Weather changes without asking permission, so building a life around feeling inspired guarantees uneven days. Standards, by contrast, define what you do regardless of how the weather looks outside—even on days when your energy is modest and your enthusiasm is low. Lowering the scale of the action on hard days keeps the standard intact without demanding heroic theatrics.",
     "questions": [
       {
-        "question": "What can reduce the mental tension of an unfinished task?",
+        "question": "Why does the passage contrast 'weather' with 'architecture'?",
         "options": [
-          "Ignoring the task completely",
-          "Making a specific plan to complete it",
-          "Starting several new tasks",
-          "Waiting until motivation appears"
+          "To show that outdoor conditions control our character",
+          "To contrast unpredictable moods with steady, deliberate standards",
+          "To argue that architecture is more important than psychology",
+          "To suggest that enthusiasm should never be relied upon"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says planning when and how to finish a task can reduce the nagging feeling.",
-        "references": [ "Bluma Zeigarnik" ]
+        "explanation": "Moods are compared to shifting weather, while standards are compared to enduring architecture.",
+        "references": [
+          "Self-Regulation"
+        ]
+      },
+      {
+        "question": "How does the passage recommend handling low-energy, unenthusiastic days?",
+        "options": [
+          "By abandoning your standards until inspiration returns",
+          "By forcing maximum intensity regardless of cost",
+          "By scaling down the action while keeping the standard intact",
+          "By waiting for a weekend reset"
+        ],
+        "correctIndex": 2,
+        "explanation": "The final sentence advises lowering the scale of the action on hard days so the standard remains intact.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
   {
     "id": "mot_7",
-    "title": "The Hedonic Treadmill",
-    "body": "Researchers have observed that people quickly adapt to improvements in their circumstances, such as a raise, a new car, or a bigger house. After the initial excitement fades, happiness tends to return to its baseline. This 'hedonic adaptation' explains why chasing the next acquisition rarely delivers lasting satisfaction, and why practicing gratitude for what we already have can be more effective.",
+    "title": "The Hidden Cost of Comparison",
+    "body": "Comparing your unfinished draft against someone else's polished result distorts both sides of the picture. You see their visible outcome while overlooking their unseen revisions, timing, and circumstances—and you measure your beginning against their middle. Honest comparison looks at trajectory rather than snapshots: are you building real competence, or merely auditioning for approval?",
     "questions": [
       {
-        "question": "What does hedonic adaptation explain?",
+        "question": "What distortion occurs when comparing an unfinished draft to a polished result?",
         "options": [
-          "Why money always brings lasting happiness",
-          "Why new acquisitions rarely deliver lasting satisfaction",
-          "Why people avoid change",
-          "Why gratitude is ineffective"
+          "You overestimate your own progress relative to others",
+          "You overlook hidden effort and context while comparing a beginning to a later stage",
+          "You become more focused on long-term skill building",
+          "You gain an objective measure of your true ability"
         ],
         "correctIndex": 1,
-        "explanation": "People adapt to improvements, so happiness returns to baseline and new purchases stop feeling special.",
-        "references": [ "Brickman & Campbell" ]
-      },
-      {
-        "question": "What does the passage suggest as a more effective alternative?",
-        "options": [
-          "Buying more expensive items",
-          "Practicing gratitude",
-          "Avoiding all luxuries",
-          "Changing jobs frequently"
-        ],
-        "correctIndex": 1,
-        "explanation": "The final sentence recommends gratitude for what we already have.",
-        "references": [ "Positive Psychology" ]
+        "explanation": "The passage points out that unseen revisions and context are missed, and a beginning is compared against someone else's middle.",
+        "references": [
+          "Self-Evaluation"
+        ]
       }
     ]
   },
   {
     "id": "mot_8",
-    "title": "Work Expands to Fill the Time",
-    "body": "Parkinson's Law states that work expands to fill the time available for its completion. If you give yourself a week to write a report that needs two days, it will somehow take the whole week. Setting shorter, realistic deadlines creates urgency and focus. Constraints, paradoxically, often make us more creative and efficient rather than less.",
+    "title": "Discipline Without Cruelty",
+    "body": "Firmness does not require hostility. Many people confuse strictness with self-contempt, assuming that holding themselves to a standard means berating themselves whenever they fall short. Yet shame drains energy and invites avoidance, whereas calm accountability asks a cleaner question: what caused the gap, and what adjustment closes it next time? Firm boundaries and humane regard can coexist.",
     "questions": [
       {
-        "question": "What is the practical lesson of Parkinson's Law?",
+        "question": "What mistake do many people make when trying to be disciplined, according to the passage?",
         "options": [
-          "Always give yourself more time",
-          "Shorter, realistic deadlines can improve focus",
-          "Deadlines reduce creativity",
-          "Reports should never be written quickly"
+          "Setting standards that are too easy to reach",
+          "Equating strictness with harsh self-contempt and berating themselves",
+          "Avoiding any review of past mistakes",
+          "Relying too much on external encouragement"
         ],
         "correctIndex": 1,
-        "explanation": "The passage recommends shorter deadlines to create urgency and focus.",
-        "references": [ "C. Northcote Parkinson" ]
+        "explanation": "The passage notes that people often confuse strictness with self-contempt and berate themselves when they fall short.",
+        "references": [
+          "Accountability & Motivation"
+        ]
+      },
+      {
+        "question": "According to the text, what effect does shame tend to have?",
+        "options": [
+          "It sharpens focus immediately",
+          "It drains energy and encourages avoidance",
+          "It makes adjustments automatic",
+          "It increases calm accountability"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that shame drains energy and invites avoidance.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
   {
     "id": "mot_9",
-    "title": "Urgent Versus Important",
-    "body": "Dwight D. Eisenhower is credited with the idea that what is important is seldom urgent, and what is urgent is seldom important. The Eisenhower Matrix sorts tasks into four groups: urgent and important, important but not urgent, urgent but not important, and neither. Most people spend their days reacting to urgent demands, while the tasks that shape long-term success, such as learning, health, and relationships, quietly wait.",
+    "title": "Small Doors to Large Commitments",
+    "body": "Grand resolutions often fail not because the goal is unworthy, but because the opening threshold is too steep. When a task feels intimidating, the brain looks for exits—procrastination, distraction, or endless planning. A small entry point lowers the threshold just enough to cross from intention into reality. Once motion starts, continuing is often easier than beginning.",
     "questions": [
       {
-        "question": "According to the passage, what do people tend to neglect?",
+        "question": "Why do grand resolutions frequently fail, according to the passage?",
         "options": [
-          "Urgent emails",
-          "Important but non-urgent tasks like learning and health",
-          "Tasks that are neither urgent nor important",
-          "Tasks assigned by others"
+          "Because people rarely choose meaningful goals",
+          "Because the initial threshold to begin is too steep",
+          "Because planning always delays action",
+          "Because motion is harder than starting"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says people react to urgent demands while long-term priorities wait.",
-        "references": [ "Eisenhower Matrix" ]
-      },
-      {
-        "question": "How many categories does the Eisenhower Matrix contain?",
-        "options": [
-          "Two",
-          "Three",
-          "Four",
-          "Six"
-        ],
-        "correctIndex": 2,
-        "explanation": "The matrix sorts tasks into four groups based on urgency and importance.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage explains that resolutions often fail because the opening threshold is too steep, prompting exits like procrastination.",
+        "references": [
+          "Initiation & Habit Design"
+        ]
       }
     ]
   },
   {
     "id": "mot_10",
-    "title": "The Impostor Within",
-    "body": "In 1978, psychologists Pauline Clance and Suzanne Imes described 'impostor phenomenon': the persistent feeling of being a fraud despite clear evidence of competence. Sufferers attribute their success to luck or timing and live in fear of being 'found out'. Paradoxically, it often affects high achievers most. Recognizing that this feeling is common is the first step toward loosening its grip.",
+    "title": "Owning the Next Rep",
+    "body": "You cannot rewrite yesterday's missteps, nor can you control every variable that tomorrow will bring. What remains within your reach is the single block of effort directly in front of you. Treating each next step as a fresh opportunity to execute cleanly—without carrying yesterday's resentment into today's work—turns setbacks into fuel rather than baggage.",
     "questions": [
       {
-        "question": "Who is often most affected by impostor phenomenon?",
+        "question": "What does the passage identify as directly within your reach?",
         "options": [
-          "People with no achievements",
-          "High achievers",
-          "Only beginners",
-          "People who avoid work"
+          "Rewriting past mistakes",
+          "Controlling all future circumstances",
+          "The single block of effort immediately ahead of you",
+          "Eliminating every setback before it happens"
+        ],
+        "correctIndex": 2,
+        "explanation": "The text contrasts uncontrollable past/future factors with the single block of effort directly in front of you.",
+        "references": [
+          "Present Execution"
+        ]
+      },
+      {
+        "question": "When do setbacks act as fuel rather than baggage, according to the passage?",
+        "options": [
+          "When you carry yesterday's resentment forward",
+          "When you treat the next step as a fresh chance to execute cleanly",
+          "When you ignore why the misstep occurred",
+          "When you wait for external conditions to improve"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says paradoxically it often affects high achievers most.",
-        "references": [ "Clance & Imes, 1978" ]
+        "explanation": "The final sentence links turning setbacks into fuel with executing cleanly without carrying yesterday's resentment forward.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
   {
     "id": "mot_11",
-    "title": "The Sunk Cost Trap",
-    "body": "Imagine sitting through a terrible film simply because you paid for the ticket. This is the sunk cost fallacy: continuing a course of action because of past investment rather than future value. Money, time, and effort already spent cannot be recovered, so they should not drive tomorrow's decisions. The wise question is not 'How much have I put in?' but 'What is the best choice from here?'",
+    "title": "The Discipline of Subtraction",
+    "body": "Most people try to improve their lives by addition—another routine, another tool, another obligation piled onto an already crowded week. Yet real leverage often comes from subtraction: identifying the three low-value commitments that quietly consume your best hours and having the courage to drop them. Focus is rarely created by squeezing more in; it is created by deciding what will no longer be allowed to compete for your attention.",
     "questions": [
       {
-        "question": "What is the wise question to ask according to the passage?",
+        "question": "According to the passage, how is focus most often created?",
         "options": [
-          "How much have I already spent?",
-          "What is the best choice from here?",
-          "What will others think?",
-          "Who is responsible for the loss?"
+          "By adding better productivity tools to a crowded schedule",
+          "By removing low-value commitments that compete for attention",
+          "By working longer hours every week",
+          "By keeping every obligation equally prioritized"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says decisions should focus on future value, not past investment.",
-        "references": [ "Behavioral Economics" ]
-      },
-      {
-        "question": "Why should sunk costs not drive decisions?",
-        "options": [
-          "They are always small",
-          "They cannot be recovered",
-          "They are illegal to consider",
-          "They only apply to money"
-        ],
-        "correctIndex": 1,
-        "explanation": "The passage notes that money, time, and effort already spent cannot be recovered.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage argues that focus comes from subtraction—dropping low-value commitments rather than squeezing more in.",
+        "references": [
+          "Prioritization & Focus"
+        ]
       }
     ]
   },
   {
     "id": "mot_12",
-    "title": "The Spotlight Effect",
-    "body": "In a well-known experiment by psychologist Thomas Gilovich, students were asked to wear an embarrassing T-shirt into a room of peers. The wearers estimated that about half of the people would notice it, but in reality far fewer did. This 'spotlight effect' shows we overestimate how much others observe us. Most people are too preoccupied with their own concerns to dwell on our mistakes.",
+    "title": "Delayed Feedback and Quiet Growth",
+    "body": "In physical training, strength rarely appears during the workout itself; it develops afterward, invisibly, while the body repairs. Mental and professional growth follow a similar lag. You can study, practice, and refine your craft for weeks with little external applause to show for it, only to discover later that the groundwork carried you through a test others found impossible. Mistaking delayed feedback for wasted effort is why many quit right before the compounding turns visible.",
     "questions": [
       {
-        "question": "What does the spotlight effect show?",
+        "question": "Why do many people quit before seeing results, according to the passage?",
         "options": [
-          "People notice every mistake we make",
-          "We overestimate how much others notice us",
-          "Embarrassing clothes are always noticed",
-          "Others judge us harshly"
+          "Because external applause never arrives for hard work",
+          "Because they confuse delayed feedback with wasted effort",
+          "Because mental growth requires no recovery or lag",
+          "Because tests only measure natural talent"
         ],
         "correctIndex": 1,
-        "explanation": "Participants overestimated how many people noticed their T-shirt.",
-        "references": [ "Thomas Gilovich" ]
+        "explanation": "The passage states that mistaking delayed feedback for wasted effort causes people to quit just before compounding becomes visible.",
+        "references": [
+          "Skill Development & Compounding"
+        ]
+      },
+      {
+        "question": "What parallel does the author draw between physical training and professional growth?",
+        "options": [
+          "Both produce instant visible gains during every session",
+          "Both rely more on applause than on consistent practice",
+          "Both involve a lag between effort and visible results",
+          "Both fail when practiced for several weeks"
+        ],
+        "correctIndex": 2,
+        "explanation": "Just as strength develops invisibly after a workout, mental and professional growth involve a lag before groundwork shows.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
   {
     "id": "mot_13",
-    "title": "If-Then Planning",
-    "body": "Psychologist Peter Gollwitzer found that people are far more likely to follow through on goals when they create 'implementation intentions', plans written in an if-then format. 'I will exercise more' is vague, but 'If it is 7 a.m. on Monday, then I will go for a 20-minute walk' links an action to a specific cue. By deciding in advance, we spare ourselves from negotiating with our own willpower in the moment.",
+    "title": "Courage Before Confidence",
+    "body": "Confidence is commonly imagined as a prerequisite for bold action, as though one must feel fearless before stepping onto a new stage. In practice, confidence is usually the receipt you collect after surviving what you once feared. Courage comes first: it is the willingness to act while uncertainty is still loud, trusting that competence will grow through repeated contact with the challenge.",
     "questions": [
       {
-        "question": "Why are if-then plans effective?",
+        "question": "How does the passage define the relationship between courage and confidence?",
         "options": [
-          "They increase the number of goals",
-          "They link actions to specific cues and remove in-the-moment negotiation",
-          "They make goals easier to forget",
-          "They rely entirely on motivation"
+          "Confidence must eliminate fear before courage is possible",
+          "Courage comes first through action under uncertainty, and confidence follows later",
+          "Courage and confidence are identical emotions",
+          "Confidence prevents people from ever facing new challenges"
         ],
         "correctIndex": 1,
-        "explanation": "The plan ties an action to a cue, so the decision is already made when the moment arrives.",
-        "references": [ "Peter Gollwitzer" ]
-      },
-      {
-        "question": "Which is an example of an implementation intention?",
-        "options": [
-          "I should be healthier",
-          "I hope to read more someday",
-          "If I finish dinner, then I will read for 15 minutes",
-          "I will try harder next year"
-        ],
-        "correctIndex": 2,
-        "explanation": "It uses the if-then format with a specific cue and action.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage explains that courage is acting while uncertainty is loud, whereas confidence is the 'receipt' collected afterward.",
+        "references": [
+          "Self-Efficacy & Action"
+        ]
       }
     ]
   },
   {
     "id": "mot_14",
-    "title": "Knowing What You Don't Know",
-    "body": "In 1999, David Dunning and Justin Kruger reported that people with limited skill in an area often overestimate their ability, partly because they lack the expertise to recognize their own mistakes. Meanwhile, genuine experts sometimes underestimate themselves, assuming tasks that are easy for them are easy for everyone. The lesson is intellectual humility: seeking feedback and staying curious are signs of competence, not weakness.",
+    "title": "The Trap of Polished Excuses",
+    "body": "Crude excuses are easy to spot because they sound like laziness; sophisticated excuses are far more dangerous because they sound like wisdom. 'I am waiting until I have more context,' 'I want to research one more angle,' or 'Now is not the ideal season' can all mask a simple reluctance to risk an imperfect attempt. Self-honesty requires asking whether further preparation is sharpening your aim or merely delaying your shot.",
     "questions": [
       {
-        "question": "Why do people with limited skill often overestimate themselves?",
+        "question": "Why are sophisticated excuses harder to catch than crude ones?",
         "options": [
-          "They work harder than experts",
-          "They lack the expertise to recognize their own mistakes",
-          "They receive too much feedback",
-          "They are naturally more confident"
+          "They are always completely untrue",
+          "They sound like wisdom rather than laziness",
+          "They only happen when someone lacks preparation",
+          "They eliminate the risk of an imperfect attempt"
         ],
         "correctIndex": 1,
-        "explanation": "The passage explains they cannot spot their own errors because they lack the relevant expertise.",
-        "references": [ "Dunning & Kruger, 1999" ]
+        "explanation": "The text notes that sophisticated excuses sound like wisdom, disguising reluctance to risk an imperfect attempt.",
+        "references": [
+          "Self-Awareness & Procrastination"
+        ]
+      },
+      {
+        "question": "What question does the passage suggest using to test for self-honesty?",
+        "options": [
+          "Whether others agree with your timeline",
+          "Whether the season is truly ideal for starting",
+          "Whether extra preparation is sharpening your aim or just delaying your shot",
+          "Whether you have researched every possible angle"
+        ],
+        "correctIndex": 2,
+        "explanation": "The final sentence poses this exact distinction between sharpening one's aim and delaying the shot.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
   {
     "id": "mot_15",
-    "title": "Be Kind to Yourself",
-    "body": "Researcher Kristin Neff defines self-compassion as treating yourself with the same kindness you would offer a good friend. Many people fear that self-compassion will make them lazy, believing harsh self-criticism is what drives improvement. Studies suggest the opposite: people who are kinder to themselves after failure tend to recover faster and are more willing to try again.",
+    "title": "Reputation With Yourself",
+    "body": "Every promise you keep or break to yourself quietly shapes your internal credibility. When you repeatedly announce intentions and abandon them at the first sign of inconvenience, you train yourself not to believe your own word. Conversely, keeping small, specific commitments—especially when nobody is watching—builds a private reputation for follow-through that makes larger goals feel believable.",
     "questions": [
       {
-        "question": "What do studies suggest about self-compassion?",
+        "question": "What happens when you repeatedly abandon self-made promises at the first inconvenience?",
         "options": [
-          "It makes people lazy",
-          "It helps people recover faster and try again",
-          "It prevents learning from mistakes",
-          "It is the same as self-pity"
+          "You become better at setting realistic intentions",
+          "You weaken your own internal credibility and stop trusting your word",
+          "Others notice immediately and hold you accountable",
+          "Larger goals become easier to start"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says self-compassionate people recover faster and are more willing to retry.",
-        "references": [ "Kristin Neff" ]
-      },
-      {
-        "question": "What common fear about self-compassion does the passage mention?",
-        "options": [
-          "That it is too expensive",
-          "That it will remove motivation to improve",
-          "That it takes too long to learn",
-          "That it only works for athletes"
-        ],
-        "correctIndex": 1,
-        "explanation": "Many believe harsh self-criticism drives improvement, so they fear kindness will make them lazy.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage states that breaking promises to yourself trains you not to believe your own word.",
+        "references": [
+          "Self-Trust & Integrity"
+        ]
       }
     ]
   },
   {
     "id": "mot_16",
-    "title": "In the Flow",
-    "body": "Mihaly Csikszentmihalyi coined the term 'flow' for a state of complete absorption in an activity, where time seems to disappear. Flow tends to occur when the challenge of a task closely matches our skill level. If the task is too easy, we become bored; if it is too hard, we become anxious. Finding that sweet spot is the key to engaging and rewarding work.",
+    "title": "Learning From the Post-Mortem",
+    "body": "When a plan goes wrong, two impulses compete for control: self-defense and curiosity. Self-defense looks for someone or something to blame so the ego stays intact; curiosity looks for the exact mechanism that failed so the mistake need not be repeated. You cannot learn from an event while you are busy defending yourself against it.",
     "questions": [
       {
-        "question": "When does flow tend to occur?",
+        "question": "Why does self-defense block learning after a failure, according to the passage?",
         "options": [
-          "When a task is far too easy",
-          "When the challenge matches our skill level",
-          "When we are under extreme pressure",
-          "When we multitask"
+          "Because it focuses on protecting the ego through blame rather than examining what failed",
+          "Because curiosity is impossible after a major mistake",
+          "Because plans rarely fail for identifiable reasons",
+          "Because admitting mistakes permanently damages confidence"
         ],
-        "correctIndex": 1,
-        "explanation": "The passage says flow arises when challenge and skill are closely matched.",
-        "references": [ "Mihaly Csikszentmihalyi" ]
+        "correctIndex": 0,
+        "explanation": "The passage contrasts self-defense (blaming to protect the ego) with curiosity (examining the failed mechanism) and says you cannot learn while defending yourself.",
+        "references": [
+          "Reflective Practice"
+        ]
       }
     ]
   },
   {
     "id": "mot_17",
-    "title": "The Myth of Multitasking",
-    "body": "Most people believe they can do several things at once, but the brain largely switches between tasks rather than performing them simultaneously. Each switch carries a cost: it takes time to refocus, and mistakes become more likely. Studies show that people who frequently juggle tasks often perform worse than those who finish one thing before starting the next.",
+    "title": "The Pace That Lasts",
+    "body": "Heroic bursts of effort attract admiration because they look dramatic, yet sustainable excellence usually looks almost unremarkable on any single Tuesday. A pace you can maintain for three years beats an intensity you abandon after three weeks. Real ambition is measured not by how dramatically you begin, but by how reliably you return after the novelty has worn off.",
     "questions": [
       {
-        "question": "What does the brain actually do when 'multitasking'?",
+        "question": "How does the passage suggest measuring real ambition?",
         "options": [
-          "Performs tasks at the same time perfectly",
-          "Switches between tasks, with a cost each time",
-          "Shuts down unused areas",
-          "Improves memory"
+          "By the drama and intensity of your starting week",
+          "By how much admiration your effort attracts from others",
+          "By how reliably you keep returning once novelty fades",
+          "By avoiding ordinary routines on weekdays"
         ],
-        "correctIndex": 1,
-        "explanation": "The passage says the brain largely switches between tasks, and every switch has a cost.",
-        "references": [ "Cognitive Science" ]
-      },
-      {
-        "question": "What is a likely outcome of frequent task switching?",
-        "options": [
-          "Fewer mistakes",
-          "More mistakes and slower refocusing",
-          "Greater creativity always",
-          "Faster completion of all tasks"
-        ],
-        "correctIndex": 1,
-        "explanation": "Switching makes mistakes more likely and takes time to refocus.",
-        "references": [ "Passage Analysis" ]
+        "correctIndex": 2,
+        "explanation": "The final sentence states that real ambition is measured by reliably returning after novelty wears off.",
+        "references": [
+          "Consistency & Endurance"
+        ]
       }
     ]
   },
   {
     "id": "mot_18",
-    "title": "The Patience Experiment",
-    "body": "In Walter Mischel's famous marshmallow studies, children were offered one treat now or two if they waited. Early reports linked longer waiting with better life outcomes, but later research suggested that family background and environment played a major role as well. The takeaway is more nuanced than 'willpower determines destiny': self-control matters, but so do circumstances and the strategies we learn for managing temptation.",
+    "title": "Feedback Without Fragility",
+    "body": "Treating every critique as a personal attack forces people around you to choose between honesty and your comfort—and most will choose your comfort, leaving you blind to fixable flaws. Separating your identity from your current output allows you to hear sharp feedback without crumbling. A draft can be weak while the writer is still growing.",
     "questions": [
       {
-        "question": "What did later research suggest about the marshmallow studies?",
+        "question": "What happens when someone treats every critique as a personal attack?",
         "options": [
-          "Willpower alone determines success",
-          "Family background and environment also play a major role",
-          "The studies were entirely meaningless",
-          "Children cannot learn self-control"
+          "People offer even sharper and more frequent advice",
+          "Others prioritize comfort over honesty, leaving flaws unaddressed",
+          "The person's output improves rapidly",
+          "Identity and work become healthier over time"
         ],
         "correctIndex": 1,
-        "explanation": "The passage notes later research found background and environment to be significant factors.",
-        "references": [ "Walter Mischel" ]
+        "explanation": "The text explains that others choose your comfort over honesty, leaving you blind to fixable flaws.",
+        "references": [
+          "Growth & Feedback"
+        ]
+      },
+      {
+        "question": "What distinction enables someone to receive sharp feedback without crumbling?",
+        "options": [
+          "Ignoring all criticism from peers",
+          "Separating personal identity from current work output",
+          "Never sharing unfinished drafts",
+          "Assuming every critique is wrong"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that separating identity from current output allows hearing sharp feedback without crumbling.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
   {
     "id": "mot_19",
-    "title": "Failing Forward",
-    "body": "Thomas Edison is often said to have tried thousands of materials before perfecting a practical light bulb. Whether or not the exact number is accurate, the principle holds: progress rarely comes in a straight line. Each failed attempt eliminates a wrong path and sharpens understanding. People who succeed are often not those who avoid failure, but those who learn quickly from it.",
+    "title": "Energy Stewardship",
+    "body": "Time management fails when it treats every hour on the clock as equal. An hour spent with a rested, undivided mind can accomplish what four exhausted, fragmented hours cannot. Managing your day well means matching your hardest cognitive work to your sharpest hours, rather than giving your best energy to trivial chores and leaving leftovers for what matters most.",
     "questions": [
       {
-        "question": "What principle does the Edison example illustrate?",
+        "question": "Why does traditional time management fall short according to the passage?",
         "options": [
-          "Success requires avoiding all failure",
-          "Progress is rarely a straight line, and failures teach",
-          "Inventors never fail",
-          "Persistence matters less than talent"
+          "Because there are never enough hours in a day",
+          "Because it assumes all hours carry the same mental quality",
+          "Because trivial chores require the sharpest focus",
+          "Because cognitive work should always be done last"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says each failure eliminates a wrong path and builds understanding.",
-        "references": [ "Biography of Edison" ]
-      },
-      {
-        "question": "What separates successful people according to the passage?",
-        "options": [
-          "They never fail",
-          "They learn quickly from failure",
-          "They avoid risks",
-          "They work alone"
-        ],
-        "correctIndex": 1,
-        "explanation": "The final sentence says they learn quickly from failure rather than avoiding it.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage notes that time management fails when it treats every hour as equal, ignoring differences in rest and focus.",
+        "references": [
+          "Cognitive Energy Management"
+        ]
       }
     ]
   },
   {
     "id": "mot_20",
-    "title": "Sleep Is Not Optional",
-    "body": "Many ambitious people treat sleep as a luxury to be traded for extra work hours. Yet research shows that insufficient sleep impairs attention, memory, and emotional regulation. During deep sleep, the brain consolidates what we have learned during the day. Cutting sleep to gain productivity is therefore like skipping maintenance on a machine: it works for a while, and then it breaks down.",
+    "title": "Becoming Hard to Rattle",
+    "body": "Composure under pressure is rarely an accident of temperament; it is usually the result of rehearsal and clear principles. When you decide in advance what standards govern your conduct—how you respond to setbacks, delays, or unfairness—you do not have to invent your character in the middle of a storm. Preparation does not prevent storms, but it keeps you from losing your steering when they hit.",
     "questions": [
       {
-        "question": "What is the author's comparison for cutting sleep?",
+        "question": "How does advance preparation help during difficult situations, according to the passage?",
         "options": [
-          "Upgrading a computer",
-          "Skipping maintenance on a machine",
-          "Running a marathon",
-          "Saving money"
+          "It prevents storms and setbacks from happening",
+          "It eliminates the need for any effort under pressure",
+          "It establishes governing standards beforehand so you keep your direction during crises",
+          "It changes your innate temperament overnight"
         ],
-        "correctIndex": 1,
-        "explanation": "The passage compares it to skipping machine maintenance, which works until breakdown.",
-        "references": [ "Sleep Science" ]
+        "correctIndex": 2,
+        "explanation": "The passage states that deciding standards in advance means not having to invent your character mid-storm, helping you keep your steering.",
+        "references": [
+          "Stoic Composure & Preparation"
+        ]
       }
     ]
   },
   {
     "id": "mot_21",
-    "title": "The Vital Few",
-    "body": "Economist Vilfredo Pareto observed that roughly eighty percent of Italy's land was owned by twenty percent of the population. This pattern, now called the Pareto principle, appears in many fields: a small share of efforts often produces most of the results. The ratio is not exact, but the insight is useful. Identifying the vital few activities that matter most allows you to invest your limited energy where it counts.",
+    "title": "The Illusion of Busyness",
+    "body": "Constant activity can act as an anesthetic against hard choices. Answering messages, reorganizing folders, and attending unnecessary meetings feel productive because they offer rapid closure without risk. True effectiveness often feels slower and more uncomfortable, because it asks you to sit with a complex problem long enough to solve its root rather than endlessly tidying its surface.",
     "questions": [
       {
-        "question": "What is the practical insight of the Pareto principle?",
+        "question": "Why do low-risk tasks like answering messages feel productive?",
         "options": [
-          "All efforts produce equal results",
-          "A small share of efforts often produces most results",
-          "Eighty percent is an exact universal rule",
-          "Land ownership determines success"
+          "Because they solve the root of complex problems",
+          "Because they provide quick closure without risk",
+          "Because they require deep, uninterrupted concentration",
+          "Because they eliminate the need for hard choices"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says a few key activities often generate most of the results.",
-        "references": [ "Vilfredo Pareto" ]
-      },
-      {
-        "question": "How does the passage treat the 80/20 ratio?",
-        "options": [
-          "As an exact law",
-          "As a rough guide, not an exact rule",
-          "As a myth with no value",
-          "As applicable only to Italy"
-        ],
-        "correctIndex": 1,
-        "explanation": "The author says the ratio is not exact but the insight is useful.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage says such tasks feel productive because they offer rapid closure without risk.",
+        "references": [
+          "Deep Work & Effectiveness"
+        ]
       }
     ]
   },
   {
     "id": "mot_22",
-    "title": "Design Your Environment",
-    "body": "We often blame a lack of willpower when we fail to build good habits, but our surroundings play a bigger role than we admit. A book left on the pillow gets read more than one hidden on a shelf; snacks kept out of sight get eaten less. By making good behaviors easy and visible, and bad ones difficult, you can rely less on self-control and more on smart design.",
+    "title": "Patience With the Steep Part",
+    "body": "Every worthwhile skill contains an awkward middle phase where your taste is sharper than your execution. You know enough to recognize that your work is flawed, yet not enough to fix every flaw smoothly. Many learners abandon the craft precisely here, mistaking heightened awareness for regression. In truth, noticing the gap between your standard and your output is proof that your judgment is advancing.",
     "questions": [
       {
-        "question": "What strategy does the passage recommend?",
+        "question": "What does noticing flaws in your own work actually indicate during the awkward middle phase?",
         "options": [
-          "Relying on willpower alone",
-          "Designing surroundings so good behaviors are easy and visible",
-          "Removing all temptations from life permanently",
-          "Setting vague goals"
+          "That your skills are moving backward",
+          "That you should switch to an easier craft",
+          "That your judgment and taste are advancing",
+          "That execution is permanently beyond your reach"
         ],
-        "correctIndex": 1,
-        "explanation": "The passage suggests shaping the environment to support good habits.",
-        "references": [ "Habit Formation" ]
+        "correctIndex": 2,
+        "explanation": "The final sentence explains that noticing the gap between standard and output proves your judgment is advancing.",
+        "references": [
+          "Mastery & Learning Curve"
+        ]
       }
     ]
   },
   {
     "id": "mot_23",
-    "title": "The Comparison Trap",
-    "body": "In 1954, psychologist Leon Festinger proposed social comparison theory: people evaluate themselves by comparing with others. Social media magnifies this tendency, since we compare our everyday reality with other people's carefully edited highlights. The result is often dissatisfaction that has nothing to do with our actual progress. A healthier benchmark is your own past self: are you better than you were yesterday?",
+    "title": "Boundaries Protect Generosity",
+    "body": "Saying yes indiscriminately does not make a person generous; over time, it makes them resentful and unreliable. Every commitment you accept carries an implicit no to something else—often your health, your core responsibilities, or the people closest to you. Clear boundaries allow your yes to remain wholehearted and dependable rather than stretched thin across obligations you never meant to carry.",
     "questions": [
       {
-        "question": "Why does social media worsen social comparison?",
+        "question": "What is the long-term consequence of saying yes indiscriminately, according to the passage?",
         "options": [
-          "It shows only people's private struggles",
-          "We compare our reality with others' edited highlights",
-          "It limits our ability to see friends",
-          "It removes all competition"
+          "Greater reliability and deeper generosity",
+          "Resentment, unreliability, and neglect of core priorities",
+          "Stronger relationships with everyone around you",
+          "More energy for personal responsibilities"
         ],
         "correctIndex": 1,
-        "explanation": "The passage says we compare our everyday life with other people's curated best moments.",
-        "references": [ "Leon Festinger" ]
-      },
-      {
-        "question": "What benchmark does the author recommend?",
-        "options": [
-          "Your most successful friend",
-          "Your own past self",
-          "Public opinion",
-          "Celebrity lifestyles"
-        ],
-        "correctIndex": 1,
-        "explanation": "The final sentence suggests measuring yourself against who you were yesterday.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage states that indiscriminate yeses lead to resentment and unreliability while crowding out health and core responsibilities.",
+        "references": [
+          "Personal Boundaries"
+        ]
       }
     ]
   },
   {
     "id": "mot_24",
-    "title": "Passion and Perseverance",
-    "body": "Psychologist Angela Duckworth uses the term 'grit' to describe sustained passion and perseverance toward long-term goals. Grit is not about intensity for a day, but stamina over years. Importantly, grit does not mean stubbornly clinging to a failing plan; it means staying committed to a purpose while remaining flexible about the methods. Talent matters, but without effort, it remains merely potential.",
+    "title": "The Courage to Be a Beginner",
+    "body": "Adults often avoid learning new domains not because their minds have lost plasticity, but because their pride resists looking clumsy. Once you have achieved competence in one arena, returning to the bottom rung of another feels threatening. Yet every expert you admire was once willing to endure visible awkwardness long enough to become fluent. Protecting your pride from beginner mistakes is a sure way to freeze your growth.",
     "questions": [
       {
-        "question": "How does the passage describe grit?",
+        "question": "What primarily stops many adults from learning new domains, according to the passage?",
         "options": [
-          "Short bursts of intense effort",
-          "Sustained passion and perseverance over the long term",
-          "Stubbornness about every method",
-          "Natural talent"
+          "Complete loss of brain plasticity",
+          "Pride and reluctance to appear clumsy as a beginner",
+          "Lack of admiration for experts",
+          "Too much time spent on the bottom rung"
         ],
         "correctIndex": 1,
-        "explanation": "Grit is stamina toward long-term goals, not a one-day burst.",
-        "references": [ "Angela Duckworth" ]
-      },
+        "explanation": "The passage attributes this avoidance to pride resisting the visible awkwardness of being a beginner.",
+        "references": [
+          "Lifelong Learning"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_25",
+    "title": "Direction Over Speed",
+    "body": "Accelerating on the wrong road only takes you farther from where you intended to go. In a culture obsessed with hacks and speed, pausing to verify alignment feels counterintuitive, almost lazy. Yet an hour spent checking whether your daily actions actually serve your real objective can save months of vigorous effort spent climbing a ladder leaned against the wrong wall.",
+    "questions": [
       {
-        "question": "What does grit NOT mean, according to the passage?",
+        "question": "Why does checking alignment feel counterintuitive in a speed-obsessed culture?",
         "options": [
-          "Staying committed to a purpose",
-          "Being flexible about methods",
-          "Stubbornly clinging to a failing plan",
-          "Working hard for years"
+          "Because pausing looks inactive even though it prevents wasted effort in the wrong direction",
+          "Because speed always guarantees reaching the right destination",
+          "Because alignment can only be checked after finishing a project",
+          "Because daily actions never affect long-term objectives"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage explains that pausing to verify alignment feels almost lazy in a speed-obsessed culture, yet prevents wasting months on the wrong path.",
+        "references": [
+          "Strategic Clarity"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_26",
+    "title": "The Cost of Unexamined Defaults",
+    "body": "Most lives are shaped less by dramatic decisions than by unexamined defaults—habits, schedules, and social circles inherited rather than chosen. Because defaults require zero active effort to maintain, they quietly steer years of behavior while creating the illusion that no choice was ever made. Autonomy begins the moment you audit what you keep doing simply because it was already in motion.",
+    "questions": [
+      {
+        "question": "Why do unexamined defaults exert so much influence over a person's life?",
+        "options": [
+          "They require constant conscious effort to sustain",
+          "They operate effortlessly in the background while hiding the fact that a choice is being made",
+          "They are always superior to deliberate decisions",
+          "They can only be changed through dramatic life crises"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that defaults require zero active effort to maintain, steering years of behavior while creating the illusion that no choice was made.",
+        "references": [
+          "Behavioral Design & Agency"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_27",
+    "title": "Clarity Through Constraints",
+    "body": "Unlimited resources and open-ended timelines often dull ingenuity rather than awaken it. When every option remains available, people scatter their attention across half-built possibilities. Clear boundaries—a strict deadline, a fixed budget, or a narrow scope—force trade-offs into the open, compelling you to separate what is merely interesting from what is essential.",
+    "questions": [
+      {
+        "question": "How do clear boundaries improve creative or strategic work, according to the passage?",
+        "options": [
+          "By removing the need to make any trade-offs",
+          "By exposing necessary trade-offs and forcing focus on what is essential",
+          "By expanding the timeline until every option can be tested",
+          "By eliminating all interesting ideas from consideration"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that constraints force trade-offs into the open, compelling you to distinguish the essential from the merely interesting.",
+        "references": [
+          "Creative Constraints"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_28",
+    "title": "The Mirage of Future Readiness",
+    "body": "Many people treat their current life as a rehearsal for a calmer, less crowded season that never quite arrives. They assume that once current pressures clear, they will finally begin the study, health habit, or creative work that matters to them. Yet adulthood rarely delivers empty calendars on its own; whatever you refuse to protect amid imperfect conditions is unlikely to survive future ones.",
+    "questions": [
+      {
+        "question": "What flaw in thinking does the passage identify regarding waiting for a calmer season?",
+        "options": [
+          "Future seasons always have more obligations than the present",
+          "Empty calendars rarely appear on their own, so habits unprotected now are unlikely to survive later",
+          "Rehearsing goals before acting guarantees eventual success",
+          "Health and study habits require completely stress-free schedules"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that empty calendars rarely arrive automatically, and priorities not protected during imperfect conditions rarely survive future ones.",
+        "references": [
+          "Temporal Discounting & Priority"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_29",
+    "title": "Strength in Reversible Bets",
+    "body": "Indecision often stems from treating every choice as permanent and catastrophic if wrong. In reality, most everyday decisions are two-way doors: you can walk through, observe real feedback, and step back or adjust if the outcome disappoints. Reserving heavy deliberation for genuinely irreversible choices frees you to test, learn, and iterate quickly on everything else.",
+    "questions": [
+      {
+        "question": "What distinguishes a 'two-way door' decision in the passage?",
+        "options": [
+          "It carries permanent, catastrophic consequences if wrong",
+          "It requires months of deliberation before acting",
+          "It allows you to try, observe results, and adjust or reverse course if needed",
+          "It never produces disappointing outcomes"
         ],
         "correctIndex": 2,
-        "explanation": "The passage clarifies that grit is not stubbornly holding onto a failing plan.",
-        "references": [ "Passage Analysis" ]
+        "explanation": "The passage defines two-way doors as choices where you can walk through, observe real feedback, and step back or adjust.",
+        "references": [
+          "Decision Architecture"
+        ]
+      },
+      {
+        "question": "Where should heavy deliberation be concentrated, according to the author?",
+        "options": [
+          "On every minor daily routine",
+          "Only on choices that are genuinely irreversible",
+          "On decisions that have already been made",
+          "Equally across all available options"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text recommends reserving heavy deliberation for genuinely irreversible choices while iterating quickly on reversible ones.",
+        "references": [
+          "Passage Analysis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_30",
+    "title": "Quiet Competence Over Loud Intentions",
+    "body": "Announcing an ambitious goal often triggers a premature sense of accomplishment, as social praise mimics the reward of actual progress. Paradoxically, talking extensively about what you plan to do can lower the drive to do the unglamorous work required to finish it. Letting your completed work speak first preserves the tension that turns intention into execution.",
+    "questions": [
+      {
+        "question": "Why can announcing ambitious goals reduce the drive to complete them?",
+        "options": [
+          "Because others actively sabotage publicly shared goals",
+          "Because social praise simulates the reward of real progress prematurely",
+          "Because public goals are always harder than private ones",
+          "Because unglamorous work becomes unnecessary once praised"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that social praise mimics the reward of actual progress, creating a premature sense of accomplishment that lowers drive.",
+        "references": [
+          "Goal Psychology"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_31",
+    "title": "The Compounding Value of Reading Slowly",
+    "body": "Skimming dozens of summaries creates the sensation of mastery without its substance. Real comprehension requires friction: pausing to question an argument, testing it against counterexamples, and translating ideas into your own words. Ten pages engaged with rigor reshape how you think far more than two hundred pages consumed passively.",
+    "questions": [
+      {
+        "question": "According to the passage, what separates real comprehension from the sensation of mastery?",
+        "options": [
+          "Reading as many summaries as possible each week",
+          "Active engagement such as questioning arguments, testing counterexamples, and restating ideas",
+          "Memorizing exact sentences without questioning them",
+          "Avoiding complex texts that slow down reading speed"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage contrasts passive consumption with active friction—questioning, testing counterexamples, and translating ideas into one's own words.",
+        "references": [
+          "Active Learning"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_32",
+    "title": "Emotional Weather and Rational Steering",
+    "body": "Strong emotions are useful messengers, not reliable navigators. Anger can signal that a boundary was crossed, and anxiety can highlight an unprepared risk, yet neither should be handed the steering wheel during high-stakes moments. Acknowledging what you feel without obeying its first impulse creates the brief pause where judgment lives.",
+    "questions": [
+      {
+        "question": "How does the passage characterize strong emotions?",
+        "options": [
+          "As obstacles that should always be suppressed and ignored",
+          "As helpful signals that nonetheless make poor decision-makers in high-stakes moments",
+          "As reliable navigators that should be obeyed immediately",
+          "As signs that judgment has permanently failed"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage calls emotions useful messengers (signaling boundaries or risks) while warning against letting them steer high-stakes decisions.",
+        "references": [
+          "Emotional Regulation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_33",
+    "title": "The Integrity of Unseen Effort",
+    "body": "Public performance is merely the visible tip of private preparation. Anyone can summon intensity when applause, deadlines, or supervision are present; character shows in the rigor applied when no score is being kept. What you tolerate in practice almost always surfaces under pressure.",
+    "questions": [
+      {
+        "question": "What does the final sentence imply about private practice?",
+        "options": [
+          "Mistakes made in practice disappear automatically under pressure",
+          "The standards you accept when unobserved will inevitably show during high-pressure moments",
+          "Supervision is the only reliable way to build character",
+          "Public performance has no connection to preparation"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that what you tolerate in practice almost always surfaces under pressure, linking unseen rigor to real performance.",
+        "references": [
+          "Character & Preparation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_34",
+    "title": "Repairing Faster Than You Slip",
+    "body": "Perfection is a fragile standard because a single missed day feels like total collapse, tempting people to abandon the entire habit. Resilience relies on a different rule: never let one slip compound into two. Measuring success by how quickly you return to your baseline turns inevitable disruptions into minor detours rather than permanent exits.",
+    "questions": [
+      {
+        "question": "Why does the passage describe perfection as a fragile standard?",
+        "options": [
+          "Because perfect habits never experience disruptions",
+          "Because one missed day can feel like complete failure and cause total abandonment",
+          "Because returning to a baseline is harder than starting over",
+          "Because minor detours permanently erase past progress"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that under a perfectionist standard, a single missed day feels like total collapse and tempts people to quit entirely.",
+        "references": [
+          "Habit Resilience"
+        ]
+      },
+      {
+        "question": "What metric of success does the passage recommend instead?",
+        "options": [
+          "Never missing a single day under any circumstance",
+          "How quickly you recover and return to your baseline after a slip",
+          "Starting a brand-new habit after every disruption",
+          "Ignoring disruptions until motivation returns"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage recommends measuring success by how rapidly you return to your baseline so one slip never becomes two.",
+        "references": [
+          "Passage Analysis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_35",
+    "title": "Depth in an Age of Fragments",
+    "body": "Modern information habits train the mind to graze—sampling headlines, switching tabs, and seeking novelty every few seconds. Over time, shallow grazing weakens tolerance for sustained complexity, making difficult problems feel intolerable rather than merely challenging. Rebuilding attention requires deliberate intervals of single-tasking where boredom is endured rather than escaped.",
+    "questions": [
+      {
+        "question": "What long-term effect does habitual 'shallow grazing' have on the mind, according to the passage?",
+        "options": [
+          "It increases tolerance for complex, sustained problems",
+          "It erodes patience for sustained complexity, making hard problems feel unbearable",
+          "It strengthens the ability to focus on a single task",
+          "It eliminates the experience of boredom"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text states that shallow grazing weakens tolerance for sustained complexity, making difficult problems feel intolerable.",
+        "references": [
+          "Attention & Cognitive Endurance"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_36",
+    "title": "The Burden of Unmade Decisions",
+    "body": "An unresolved choice consumes mental bandwidth long after you think you have set it aside. Every time your attention brushes past the open loop, a small tax of worry or hesitation is paid. Making a clean decision—even an imperfect one that will later be refined—closes the drain and restores energy for execution.",
+    "questions": [
+      {
+        "question": "How does an unresolved choice affect mental energy according to the passage?",
+        "options": [
+          "It stops draining energy as soon as you stop actively thinking about it",
+          "It continues consuming bandwidth through repeated small taxes of worry whenever attention passes it",
+          "It guarantees a better outcome the longer it stays open",
+          "It eliminates hesitation once execution begins"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that open loops continue consuming mental bandwidth and imposing small taxes of worry or hesitation whenever brushed past.",
+        "references": [
+          "Cognitive Load"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_37",
+    "title": "Mentorship Through Observation",
+    "body": "People often wait for a formal mentor to hand them a roadmap, overlooking the mentorship available through close study of strong practitioners. Examining how skilled people structure their decisions, recover from errors, and allocate their attention teaches principles far deeper than surface advice. Guidance is abundant once you learn to read craft rather than wait for permission.",
+    "questions": [
+      {
+        "question": "What does the passage suggest people often overlook while waiting for a formal mentor?",
+        "options": [
+          "That formal mentors always refuse to share roadmaps",
+          "That studying how skilled practitioners make decisions, recover, and focus teaches deep principles",
+          "That surface advice is more valuable than observing craft",
+          "That independence requires ignoring all other practitioners"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage highlights that closely examining how strong practitioners decide, recover from errors, and allocate attention provides deep mentorship.",
+        "references": [
+          "Self-Directed Mastery"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_38",
+    "title": "The Dignity of Incremental Craft",
+    "body": "Grand breakthroughs rarely arrive as isolated miracles; they are usually the visible culmination of hundreds of small, unglamorous refinements. Polishing a paragraph, debugging one edge case, or clarifying a single assumption may seem minor in isolation, yet excellence lives in cumulative care. Respecting small details is not pedantry when those details carry the reliability of the whole.",
+    "questions": [
+      {
+        "question": "When is attention to small details NOT mere pedantry, according to the passage?",
+        "options": [
+          "When those details slow down every deadline",
+          "When those details uphold the reliability of the entire work",
+          "When breakthroughs happen without any refinement",
+          "When details are noticed only by beginners"
+        ],
+        "correctIndex": 1,
+        "explanation": "The final sentence states that respecting small details is not pedantry when they carry the reliability of the whole.",
+        "references": [
+          "Craftsmanship & Quality"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_39",
+    "title": "Outgrowing Yesterday's Identity",
+    "body": "Growth often stalls because people remain loyal to an outdated self-description—'I am not a math person,' 'I am bad at speaking,' or 'I always procrastinate.' Labels meant to summarize past patterns quietly harden into prophecies that excuse present inaction. Updating your identity requires treating past behavior as history rather than destiny.",
+    "questions": [
+      {
+        "question": "How do self-labels stall personal growth according to the passage?",
+        "options": [
+          "By accurately predicting permanent biological limits",
+          "By turning summaries of past behavior into excuses for present inaction",
+          "By encouraging too much experimentation in new areas",
+          "By separating past patterns from future choices"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that labels summarizing past patterns harden into prophecies that excuse present inaction.",
+        "references": [
+          "Identity & Behavioral Change"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_40",
+    "title": "Calm Persistence in Long Seasons",
+    "body": "Short projects run on excitement; multi-year ambitions run on steadiness. When a goal stretches across years, dramatic emotional highs and lows become exhausting fuel. Those who reach distant horizons learn to normalize ordinary days—showing up without fanfare, adjusting quietly when obstacles appear, and trusting steady accumulation over theatrical leaps.",
+    "questions": [
+      {
+        "question": "Why are dramatic emotional highs and lows unsuitable for multi-year ambitions?",
+        "options": [
+          "Because excitement never helps with short projects",
+          "Because emotional swings become exhausting fuel over long stretches of time",
+          "Because obstacles disappear once goals stretch across years",
+          "Because steady accumulation works only without adjustments"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage contrasts short projects fueled by excitement with multi-year goals where dramatic emotional swings become exhausting fuel.",
+        "references": [
+          "Long-Term Perseverance"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_41",
+    "title": "The Illusion of Preparedness",
+    "body": "Collecting tools, bookmarking guides, and designing elaborate schedules can feel remarkably productive because they carry zero risk of failure. Yet preparation becomes a disguise for avoidance the moment it replaces direct contact with the task itself. Real readiness is rarely built in isolation from practice; you discover what you actually need to study only after your first honest attempt exposes where your understanding breaks down.",
+    "questions": [
+      {
+        "question": "According to the passage, when does preparation turn into avoidance?",
+        "options": [
+          "Whenever someone creates a schedule before starting",
+          "The moment it substitutes for direct engagement with the actual task",
+          "When a first attempt succeeds without any errors",
+          "Whenever tools and guides are used during practice"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that preparation becomes a disguise for avoidance the moment it replaces direct contact with the task itself.",
+        "references": [
+          "Action & Avoidance"
+        ]
+      },
+      {
+        "question": "How does an initial honest attempt help a learner according to the text?",
+        "options": [
+          "It proves that studying is unnecessary",
+          "It eliminates all future mistakes permanently",
+          "It reveals where understanding breaks down so study becomes targeted",
+          "It guarantees rapid mastery without tools"
+        ],
+        "correctIndex": 2,
+        "explanation": "The final sentence explains that you discover what you genuinely need to study only after an honest attempt exposes gaps in understanding.",
+        "references": [
+          "Passage Analysis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_42",
+    "title": "Selective Attention as Self-Defense",
+    "body": "Every environment broadcasts far more signals than a human mind can process without fragmenting. Treating every opinion, trend, or minor provocation as worthy of a response leaves you permanently reactive. Strength of focus is largely selective blindness: deciding deliberately what does not deserve a seat at your mental table so your best reasoning remains intact for work that endures.",
+    "questions": [
+      {
+        "question": "What does the author mean by calling strong focus 'selective blindness'?",
+        "options": [
+          "Ignoring all feedback from colleagues and mentors",
+          "Deliberately filtering out trivial noise and provocations to preserve reasoning for lasting work",
+          "Refusing to notice changes in your field",
+          "Reacting immediately to every signal in your environment"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage defines selective blindness as deliberately deciding what does not deserve mental space so reasoning remains intact for enduring work.",
+        "references": [
+          "Attentional Control"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_43",
+    "title": "The Discipline of Second-Order Thinking",
+    "body": "First-order thinking asks only what feels easiest or most rewarding right now; second-order thinking asks what that choice will produce six months or three years later. Skipping a difficult conversation, postponing maintenance, or cutting corners on fundamentals delivers immediate relief at the price of compounded future friction. Maturity begins when future consequences carry real weight in present decisions.",
+    "questions": [
+      {
+        "question": "What distinguishes second-order thinking from first-order thinking in the passage?",
+        "options": [
+          "Second-order thinking focuses solely on immediate relief",
+          "Second-order thinking evaluates downstream consequences months or years ahead rather than instant ease",
+          "First-order thinking avoids cutting corners on fundamentals",
+          "Second-order thinking ignores present decisions entirely"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage contrasts first-order thinking (what feels easiest now) with second-order thinking (what a choice produces months or years later).",
+        "references": [
+          "Strategic Reasoning"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_44",
+    "title": "Why Solitude Sharpens Conviction",
+    "body": "Constant immersion in group chatter subtly aligns your ambitions with whatever the crowd currently applauds. Without intervals of quiet reflection, it becomes hard to tell whether a goal reflects your genuine values or merely social contagion. Stepping back from external noise allows your own judgment to surface so you pursue aims you would still respect even if nobody ever knew you achieved them.",
+    "questions": [
+      {
+        "question": "What test of genuine ambition is implied at the end of the passage?",
+        "options": [
+          "Whether the crowd applauds the goal immediately",
+          "Whether you would still value achieving the goal if no one ever knew about it",
+          "Whether the goal aligns with current social trends",
+          "Whether others validate your judgment before you begin"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage suggests pursuing aims you would still respect even if nobody ever knew you achieved them, distinguishing personal values from social contagion.",
+        "references": [
+          "Intrinsic Motivation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_45",
+    "title": "Reliability Under Mundane Conditions",
+    "body": "Crisis often brings out dramatic solidarity, yet ordinary weeks test character far more thoroughly. When nothing is on fire and no audience is watching, boredom quietly erodes sloppy routines. People who excel over decades treat routine maintenance—checking details, honoring schedules, keeping skills sharp—with the same seriousness others reserve only for emergencies.",
+    "questions": [
+      {
+        "question": "Why do ordinary weeks test character more thoroughly than crises, according to the passage?",
+        "options": [
+          "Because crises never require solidarity or effort",
+          "Because without drama or an audience, boredom erodes undisciplined routines",
+          "Because routine maintenance is unnecessary during calm periods",
+          "Because emergencies rarely reveal a person's habits"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that when nothing is on fire and no audience watches, boredom quietly erodes sloppy routines.",
+        "references": [
+          "Consistency & Craft"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_46",
+    "title": "The Trap of Symmetrical Effort",
+    "body": "Not every task deserves equal polish. Applying perfectionism to low-stakes administrative chores steals hours from the few decisions that genuinely shape your trajectory. Wisdom lies in asymmetric effort: being ruthlessly efficient with trivial routines so you can afford deep, unhurried care where quality truly compounds.",
+    "questions": [
+      {
+        "question": "What is 'asymmetric effort' as described in the passage?",
+        "options": [
+          "Giving equal perfectionism to every task on a to-do list",
+          "Working slowly on administrative chores and quickly on major decisions",
+          "Handling trivial routines efficiently so deep care can be invested in high-impact work",
+          "Ignoring low-stakes tasks completely"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage defines asymmetric effort as being ruthlessly efficient with trivial routines in order to invest deep, unhurried care where quality compounds.",
+        "references": [
+          "Resource Allocation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_47",
+    "title": "Listening Without Rehearsing",
+    "body": "Much of what passes for listening is merely waiting for a pause to deliver a pre-built reply. When your mind is busy defending a position or preparing a counterargument, you miss the nuance that could have solved the disagreement faster. Genuine curiosity in conversation means temporarily suspending your rebuttal long enough to understand the strongest version of the other person's point.",
+    "questions": [
+      {
+        "question": "What prevents people from catching helpful nuance during disagreements, according to the passage?",
+        "options": [
+          "Suspending their rebuttal too early",
+          "Using listening time to rehearse defenses and counterarguments",
+          "Asking too many clarifying questions",
+          "Agreeing too quickly with the other person"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that when the mind is busy defending a position or preparing a counterargument, it misses nuance that could resolve the disagreement faster.",
+        "references": [
+          "Communication & Humility"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_48",
+    "title": "The Weight of Small Compromises",
+    "body": "Standards rarely collapse in a single dramatic betrayal; they erode through small exceptions granted when tired, hurried, or unobserved. Each minor compromise feels harmless in isolation, yet collectively they redraw the boundary of what you consider acceptable. Guarding the first small exception is far easier than rebuilding a standard after it has quietly slipped.",
+    "questions": [
+      {
+        "question": "How do personal standards typically erode according to the passage?",
+        "options": [
+          "Through one sudden, irreversible betrayal",
+          "Through small, seemingly harmless exceptions made under fatigue or haste",
+          "By setting standards that are too modest",
+          "Only when others encourage rule-breaking"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that standards erode through small exceptions granted when tired, hurried, or unobserved, which collectively shift acceptable boundaries.",
+        "references": [
+          "Integrity & Self-Discipline"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_49",
+    "title": "Converting Envy Into Data",
+    "body": "Envy usually feels bitter because we treat it as a verdict on our own inadequacy. Yet stripped of resentment, envy is simply an unedited signal pointing toward something we secretly value or wish we had pursued. Instead of resenting someone else's achievement, dissect the habits and trade-offs behind it; admired results lose their mystery once you inspect the price paid to earn them.",
+    "questions": [
+      {
+        "question": "How does the passage recommend transforming envy?",
+        "options": [
+          "By pretending you never admire anyone else's achievements",
+          "By treating it as a signal of what you value and studying the habits and trade-offs behind the result",
+          "By assuming other people's success came without any price",
+          "By comparing your flaws directly against their highlights"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage advises stripping envy of resentment, using it as a signal of what you value, and dissecting the habits and trade-offs behind the achievement.",
+        "references": [
+          "Emotional Intelligence"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_50",
+    "title": "Structure as Liberation",
+    "body": "People often resist routines out of fear that structure will suffocate creativity and spontaneity. In practice, a dependable baseline frees mental energy by removing dozens of repetitive daily negotiations—when to work, where to start, what comes next. Far from trapping the mind, reliable structure builds the stable floor from which bold exploration becomes possible.",
+    "questions": [
+      {
+        "question": "Why does reliable structure support rather than suffocate creativity, according to the passage?",
+        "options": [
+          "It eliminates all need for spontaneous ideas",
+          "It removes repetitive daily decisions, freeing mental energy for deeper exploration",
+          "It forces every creative task to follow identical steps",
+          "It replaces curiosity with rigid schedules"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that a dependable baseline eliminates repetitive daily negotiations and creates a stable floor for bold exploration.",
+        "references": [
+          "Routines & Creativity"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_51",
+    "title": "The Honesty of Metric Choice",
+    "body": "What you choose to measure quietly dictates how you behave. Tracking vanity numbers—hours sat at a desk, pages skimmed, or empty gestures—rewards appearance over substance. Choosing metrics tied directly to real capability, such as problems solved independently or errors permanently fixed, forces honest confrontation with where your skill actually stands.",
+    "questions": [
+      {
+        "question": "What danger does the passage associate with tracking 'vanity numbers'?",
+        "options": [
+          "They are impossible to record accurately",
+          "They reward the appearance of effort rather than genuine capability",
+          "They force too much confrontation with personal weaknesses",
+          "They focus exclusively on errors fixed"
+        ],
+        "correctIndex": 1,
+        "explanation": "The text states that tracking vanity numbers like hours at a desk or pages skimmed rewards appearance over substance.",
+        "references": [
+          "Measurement & Mastery"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_52",
+    "title": "Grace Under Slow Results",
+    "body": "Impatience often disguises itself as ambition, pushing people to abandon sound strategies before seeds have had time to root. Changing direction every few weeks resets the clock on compounding and leaves you perpetually starting over. True drive combines urgency in daily execution with patience toward long-term timelines.",
+    "questions": [
+      {
+        "question": "What happens when impatience causes frequent changes in strategy?",
+        "options": [
+          "Compounding accelerates across multiple projects",
+          "The clock on compounding resets, keeping you stuck at the starting line",
+          "Daily execution becomes effortless",
+          "Long-term timelines shrink automatically"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that changing direction every few weeks resets the clock on compounding and leaves you perpetually starting over.",
+        "references": [
+          "Strategic Patience"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_53",
+    "title": "Discomfort as a Compass",
+    "body": "Growth rarely announces itself with comfort; it usually arrives as awkwardness, mild confusion, or the humbling realization that old methods no longer suffice. When you automatically retreat toward tasks that already feel smooth, you trade expansion for reassurance. Learning to distinguish destructive pain from constructive stretch lets you stay in the zone where capability actually grows.",
+    "questions": [
+      {
+        "question": "What trade-off occurs when someone automatically retreats to tasks that already feel smooth?",
+        "options": [
+          "They trade constructive growth for short-term reassurance",
+          "They eliminate all confusion while mastering harder skills",
+          "They prevent destructive pain without losing momentum",
+          "They expand capability faster than through stretch tasks"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage states that retreating toward smooth, familiar tasks trades expansion for reassurance.",
+        "references": [
+          "Deliberate Practice"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_54",
+    "title": "Stewardship of Attention After Failure",
+    "body": "A setback becomes twice as expensive when you replay it endlessly without extracting a concrete lesson. Rumination mimics problem-solving while keeping you trapped in emotional replay. Once you have identified what went wrong and written down the adjustment for next time, further brooding yields nothing; the most constructive move is to return your attention to present execution.",
+    "questions": [
+      {
+        "question": "How does rumination differ from productive reflection in the passage?",
+        "options": [
+          "Rumination identifies concrete adjustments faster than reflection",
+          "Rumination imitates problem-solving while trapping you in emotional replay without added value",
+          "Rumination occurs only after major successes",
+          "Productive reflection avoids examining what went wrong"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that rumination mimics problem-solving while keeping you stuck in emotional replay, whereas once the lesson and adjustment are noted, further brooding yields nothing.",
+        "references": [
+          "Cognitive Recovery"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_55",
+    "title": "The Quiet Power of Finishing",
+    "body": "Starting carries the thrill of possibility, whereas finishing demands endurance through tedious middle stretches where glamour disappears. Leaving projects at eighty percent completion builds a habit of abandoning work right before its value becomes usable. Pushing through the final unglamorous twenty percent not only delivers a finished artifact, it proves you can carry responsibility all the way across the line.",
+    "questions": [
+      {
+        "question": "Why does the passage emphasize pushing through the final twenty percent of a project?",
+        "options": [
+          "Because the final stretch is the most glamorous part of any task",
+          "Because stopping at eighty percent prevents the work from becoming usable and weakens follow-through",
+          "Because starting requires more endurance than finishing",
+          "Because unfinished projects still deliver full value"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage warns that stopping at eighty percent abandons work right before its value is usable, while finishing proves you can carry responsibility across the line.",
+        "references": [
+          "Completion & Follow-Through"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_56",
+    "title": "The False Comfort of Over-Explaining",
+    "body": "When we feel uncertain or defensive, we often pile extra justifications onto a simple decision, hoping volume will substitute for clarity. Yet over-explaining rarely convinces skeptics; it more often signals that we are still seeking permission for our own choice. A concise, grounded statement of what you are doing—and why—carries far more weight than a lengthy defense built out of anxiety.",
+    "questions": [
+      {
+        "question": "According to the passage, what does over-explaining a decision often reveal?",
+        "options": [
+          "That the speaker has thoroughly researched every possible alternative",
+          "That the speaker may still be seeking permission for their own choice out of anxiety",
+          "That skeptics are always convinced when given enough details",
+          "That simple decisions never require explanation"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that piling on justifications often signals seeking permission for one's own choice rather than providing clarity.",
+        "references": [
+          "Self-Trust & Communication"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_57",
+    "title": "Learning When to Stop Tinkering",
+    "body": "Refinement improves a draft up to a point, beyond which additional edits merely rearrange flaws or delay release. Perfectionism often hides behind endless polishing because shipping invites real judgment while tweaking feels safe. Knowing when a piece of work is 'good enough to test' protects your momentum and lets real-world feedback guide the next iteration.",
+    "questions": [
+      {
+        "question": "Why does endless polishing sometimes serve as a hiding place for perfectionism?",
+        "options": [
+          "Because tweaking feels safe while releasing work exposes it to real judgment",
+          "Because every extra edit reliably removes all remaining flaws",
+          "Because real-world feedback is less useful than private editing",
+          "Because shipping stops all future iterations"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage states that tweaking feels safe whereas shipping invites real judgment.",
+        "references": [
+          "Execution & Perfectionism"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_58",
+    "title": "The Architecture of Attention",
+    "body": "You cannot win a battle of concentration while keeping your workspace designed for constant interruption. Placing your phone across the room, closing unrelated tabs, and setting clear windows for messages are not minor conveniences—they are structural choices that lower the friction of focus. Willpower is a finite battery; smart environment design is a steady power line.",
+    "questions": [
+      {
+        "question": "How does the passage contrast willpower with environment design?",
+        "options": [
+          "Willpower is unlimited, whereas environment design is temporary",
+          "Willpower acts like a finite battery, while smart environment design acts like a steady power line",
+          "Environment design is only needed when willpower has completely failed",
+          "Both require constant conscious effort throughout the day"
+        ],
+        "correctIndex": 1,
+        "explanation": "The final sentence explicitly compares willpower to a finite battery and smart environment design to a steady power line.",
+        "references": [
+          "Environment & Focus"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_59",
+    "title": "Resilience Is Not Stoic Rigidity",
+    "body": "A palm tree bends deeply in fierce wind and survives, whereas a rigid trunk that refuses to yield can snap under the same gust. Confusing resilience with unbending stiffness makes people brittle when plans encounter unexpected pressure. True toughness combines a firm core of values with enough flexibility to absorb shock, adjust posture, and stand back up once the wind passes.",
+    "questions": [
+      {
+        "question": "Why does the passage compare a bending palm tree to a rigid trunk?",
+        "options": [
+          "To show that palm trees never experience strong winds",
+          "To illustrate that unbending stiffness can snap under pressure, whereas a firm core paired with flexibility survives",
+          "To argue that abandoning core values is the key to survival",
+          "To prove that wind affects rigid trunks less than flexible ones"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage contrasts a rigid trunk that can snap with a palm tree that bends and survives, linking true toughness to a firm core plus flexibility.",
+        "references": [
+          "Adaptability & Resilience"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_60",
+    "title": "The Compound Cost of Unfinished Loops",
+    "body": "Starting five ambitious initiatives in a single week feels exciting because every beginning promises potential. Yet splitting attention across too many fronts starves each one of the sustained focus needed to reach traction. Finishing one meaningful thing before launching the next often feels slower at first, but it builds real proof of capability rather than a graveyard of half-built starts.",
+    "questions": [
+      {
+        "question": "What happens when someone launches too many ambitious initiatives at once, according to the passage?",
+        "options": [
+          "Each initiative reaches traction faster through shared momentum",
+          "Divided attention deprives each effort of the sustained focus required to gain traction",
+          "Half-built starts automatically turn into finished work later",
+          "Finishing one thing becomes impossible"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that splitting attention across too many fronts starves each one of the sustained focus needed to reach traction.",
+        "references": [
+          "Focus & Execution"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_61",
+    "title": "Honest Diagnosis Before Prescription",
+    "body": "People often rush to prescribe solutions—new apps, stricter rules, or dramatic overhauls—before diagnosing why their current approach is failing. If a habit breaks down because of poor sleep or an unrealistic schedule, adding a harsher rule only increases guilt without fixing the bottleneck. Clear diagnosis asks what is actually blocking progress before choosing the intervention.",
+    "questions": [
+      {
+        "question": "According to the passage, why can adding a harsher rule fail when a habit breaks down?",
+        "options": [
+          "Because rules never influence behavior",
+          "Because if the real bottleneck is poor sleep or an unrealistic schedule, a harsher rule adds guilt without fixing the cause",
+          "Because diagnosing problems takes longer than building new habits",
+          "Because dramatic overhauls always work on the first try"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that when poor sleep or an unrealistic schedule is the cause, a harsher rule increases guilt without addressing the actual bottleneck.",
+        "references": [
+          "Problem Diagnosis"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_62",
+    "title": "The Trap of Instant Gratification",
+    "body": "Every shortcut that removes effort today often charges interest tomorrow. Skipping foundational study to memorize surface answers, or avoiding a necessary conversation to preserve temporary peace, buys comfort on credit. Mature self-direction means noticing when an easy option is merely borrowing peace from your future self at a steep rate.",
+    "questions": [
+      {
+        "question": "What metaphor does the passage use for taking shortcuts that avoid effort or hard truths?",
+        "options": [
+          "Investing in a guaranteed long-term bond",
+          "Buying comfort on credit or borrowing peace from your future self at high interest",
+          "Clearing a debt before it becomes due",
+          "Building permanent insulation against future problems"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage describes shortcuts that remove effort today as charging interest tomorrow, buying comfort on credit, or borrowing peace from the future self.",
+        "references": [
+          "Delayed Gratification"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_63",
+    "title": "Turning Setbacks Into Experiments",
+    "body": "When an attempt misses the mark, calling it a personal failure invites discouragement, whereas calling it an experiment invites inquiry. A scientist who runs a test and gets unexpected data does not mourn their worth; they inspect the variables, adjust the hypothesis, and run the next trial. Treating difficult efforts as experiments lowers the emotional sting of being wrong so you can stay in the game longer.",
+    "questions": [
+      {
+        "question": "How does viewing an attempt as an 'experiment' rather than a 'personal failure' help someone?",
+        "options": [
+          "It guarantees that the next attempt will succeed immediately",
+          "It reduces emotional discouragement and encourages inspecting variables to adjust the next try",
+          "It removes the need to test hypotheses or learn from results",
+          "It means unexpected outcomes never require adjustment"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that treating efforts as experiments lowers the emotional sting of being wrong and prompts inspecting variables and adjusting the next trial.",
+        "references": [
+          "Growth Mindset & Experimentation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_64",
+    "title": "The Quiet Discipline of Saying No",
+    "body": "Every 'yes' to a distraction is a silent 'no' to a priority you claimed mattered. Most people do not lose their goals to dramatic crises; they lose them piece by piece to minor requests that are easy to accept in the moment. Guarding your time requires treating your attention as a scarce resource rather than a public commons.",
+    "questions": [
+      {
+        "question": "How do people often lose sight of their goals, according to the passage?",
+        "options": [
+          "Only through sudden, major life crises",
+          "Gradually, by accepting minor requests and distractions in the moment that crowd out priorities",
+          "By saying no to every request they receive",
+          "Because goals lose their value once written down"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that goals are often lost piece by piece to minor requests easy to accept in the moment, rather than dramatic crises.",
+        "references": [
+          "Attention & Boundaries"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_65",
+    "title": "Clarity Under Ambiguity",
+    "body": "Ambiguous situations unsettle people because there is no obvious script to follow. Yet uncertainty is also where independent thinkers gain their edge: when instructions are incomplete, those who can define the real problem, propose a sensible next step, and communicate progress clearly stand out. Waiting to be told every detail keeps you dependent on narrow directions.",
+    "questions": [
+      {
+        "question": "How can someone turn an ambiguous situation to their advantage according to the passage?",
+        "options": [
+          "By waiting quietly until every single instruction is given",
+          "By defining the real problem, proposing a sensible next step, and communicating progress clearly",
+          "By abandoning the task whenever no script exists",
+          "By avoiding any independent judgment"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that in ambiguous situations, people stand out by defining the real problem, proposing a sensible next step, and communicating progress clearly.",
+        "references": [
+          "Initiative & Ambiguity"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_66",
+    "title": "The Patience to Build Foundations",
+    "body": "A tall building cannot rise faster than its foundation can support without risking collapse. In learning and career growth, skipping fundamentals to chase flashy techniques creates brittle competence that cracks when edge cases appear. Spending unglamorous time on core principles may look slow early on, yet it is what supports complex mastery later.",
+    "questions": [
+      {
+        "question": "What happens when someone skips fundamentals in favor of flashy techniques, according to the passage?",
+        "options": [
+          "They build unbreakable mastery much sooner",
+          "They develop brittle competence that can fail when edge cases appear",
+          "They no longer need core principles later on",
+          "Their foundation strengthens automatically"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage warns that skipping fundamentals for flashy techniques produces brittle competence that cracks when edge cases appear.",
+        "references": [
+          "Foundational Mastery"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_67",
+    "title": "Sovereignty Over Your Reaction",
+    "body": "Between an external event and your response lies a narrow space that belongs to you, even when the event itself was unwelcome. You may not choose every obstacle placed in your path, nor every delay you endure, yet you still choose whether that obstacle breeds bitterness or sharpened resolve. Protecting that inner space is the quiet foundation of self-command.",
+    "questions": [
+      {
+        "question": "What does the passage say remains under your control even when obstacles or delays are unwelcome?",
+        "options": [
+          "Removing every obstacle before it appears",
+          "Controlling other people's reactions to delays",
+          "How you respond in the space between the event and your action—whether toward bitterness or sharpened resolve",
+          "Eliminating all emotional reactions permanently"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage highlights the space between an external event and your response, where you choose whether an obstacle produces bitterness or sharpened resolve.",
+        "references": [
+          "Self-Command"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_68",
+    "title": "The Value of Boring Consistency",
+    "body": "Anyone can feel inspired on day one of a new plan; far fewer people still care on day forty-five when the novelty has vanished and the results are still modest. Consistency is rarely glamorous because it repeats ordinary actions long after excitement fades. Yet ordinary actions repeated faithfully are precisely what separate lasting change from temporary enthusiasm.",
+    "questions": [
+      {
+        "question": "Why is consistency often unglamorous according to the passage?",
+        "options": [
+          "Because it only happens during the first few days of a plan",
+          "Because it involves repeating ordinary actions after novelty and excitement have faded",
+          "Because ordinary actions never produce lasting change",
+          "Because day forty-five requires dramatic new goals"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage explains that consistency is rarely glamorous because it repeats ordinary actions long after excitement fades.",
+        "references": [
+          "Consistency Over Novelty"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_69",
+    "title": "Questioning Your Own Assumptions",
+    "body": "The hardest blind spots to detect are the assumptions you never realized you were making. When a plan stalls repeatedly despite hard work, it is worth asking what rule you took for granted—about timing, audience, method, or resources—that might actually be false. Challenging an unstated assumption often unlocks progress where more brute effort only hits a wall.",
+    "questions": [
+      {
+        "question": "What does the passage suggest doing when a plan keeps stalling despite hard work?",
+        "options": [
+          "Applying even more brute effort using the exact same rules",
+          "Examining unstated assumptions about timing, audience, method, or resources that might be false",
+          "Abandoning all goals permanently",
+          "Assuming blind spots cannot be detected"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage recommends questioning taken-for-granted assumptions when hard work repeatedly stalls, noting that challenging a false assumption can unlock progress.",
+        "references": [
+          "Critical Thinking"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mot_70",
+    "title": "Carrying Forward What Matters",
+    "body": "A season of hard work leaves behind more than outcomes; it leaves lessons about what drains you, what sustains you, and what deserves your energy next. Pausing briefly to harvest those lessons before rushing into the next demand turns mere survival into deliberate growth. Every chapter counts more when you extract its wisdom rather than merely enduring it.",
+    "questions": [
+      {
+        "question": "How does harvesting lessons after a demanding period change a person's trajectory, according to the passage?",
+        "options": [
+          "It turns mere endurance or survival into deliberate growth for the next stage",
+          "It eliminates the need to decide what deserves energy next",
+          "It guarantees that future seasons will have no demands",
+          "It makes outcomes more important than learning"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage states that pausing to extract lessons about what drains, sustains, and matters turns mere survival into deliberate growth.",
+        "references": [
+          "Reflection & Growth"
+        ]
       }
     ]
   }

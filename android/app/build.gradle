@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.muqaddas.attentio_clock"
-    compileSdk = 36 // YEH 36 HI RAHEGA, AB KOI ERROR NAHI AAYEGA
+    compileSdk = 36 // <-- YAHAN 34 SE 36 KAR DIYA HAI
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -21,7 +21,7 @@ android {
     defaultConfig {
         applicationId = "com.muqaddas.attentio_clock"
         minSdkVersion = flutter.minSdkVersion
-        targetSdk = 36
+        targetSdk = 36 // <-- YAHAN BHI 36 KAR DIYA HAI
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
