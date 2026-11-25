@@ -20,13 +20,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _load() async {
     final data = await storage.loadAlarms();
-    setState(() => alarms = data.map((e) => AlarmModel.fromMap(e)).toList());
+    if (mounted) setState(() => alarms = data.map((e) => AlarmModel.fromMap(e)).toList());
   }
 
   Future<void> _deleteAlarm(int index) async {
     final a = alarms[index];
     await NotificationService.instance.cancel(a.id);
-    setState(() => alarms.removeAt(index));
+
+    if (mounted) {
+      setState(() => alarms.removeAt(index));
+    }
     await storage.saveAlarms(alarms.map((e) => e.toMap()).toList());
   }
 
@@ -34,7 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("ATTENTIOCLOCK", style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 2)),
+        title: const Center(
+          child: Text("ATTENTIOCLOCK", style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 2)),
+        ),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 20),
@@ -63,7 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: const Icon(Icons.alarm_add, size: 60, color: AppColors.textMuted),
             ),
             const SizedBox(height: 24),
-            const Text("No alarms yet", style: TextStyle(fontSize: 20, color: AppColors.textWhite, fontWeight: FontWeight.bold)),
+            const Text("No alarms yet", textAlign: TextAlign.center, style: TextStyle(fontSize: 20, color: AppColors.textWhite, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             const Text("Create an alarm and start building\na better routine.", textAlign: TextAlign.center, style: TextStyle(color: AppColors.textMuted, fontSize: 14)),
             const SizedBox(height: 40),
@@ -111,7 +116,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           children: [
                             const Icon(Icons.book, size: 14, color: AppColors.textMuted),
                             const SizedBox(width: 6),
-                            Text("${a.domain} • ${a.label}", style: const TextStyle(color: AppColors.textMuted, fontSize: 14, fontWeight: FontWeight.w500)),
+                            Expanded(
+                              child: Text("${a.domain} • ${a.label}", maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.textMuted, fontSize: 14, fontWeight: FontWeight.w500)),
+                            ),
                           ],
                         ),
                       ],
@@ -129,7 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           setState(() => a.enabled = v);
                           await storage.saveAlarms(alarms.map((e) => e.toMap()).toList());
                           if (v) {
-                            await NotificationService.instance.schedule(id: a.id, hour: a.time.hour, minute: a.time.minute, domain: a.domain, soundId: a.soundId, label: a.label, customSoundPath: a.customSoundPath);
+                            await NotificationService.instance.schedule(id: a.id, hour: a.time.hour, minute: a.time.minute, domain: a.domain, soundId: a.soundId, label: a.label, customSoundPath: a.customSoundPath, repeatDays: a.repeatDays);
                           } else {
                             await NotificationService.instance.cancel(a.id);
                           }

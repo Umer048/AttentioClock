@@ -19,6 +19,7 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
   String soundId = 'gentle_chimes';
   String? customSoundPath, customSoundName;
   List<int> repeatDays = [];
+  bool _isSaving = false; // Button ko disable karne ke liye
 
   final storage = AlarmStorageService();
 
@@ -37,29 +38,51 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
   }
 
   Future<void> _save() async {
-    await NotificationService.instance.requestPermissions();
-    final alarms = await storage.loadAlarms();
+    if (_isSaving) return;
+    setState(() => _isSaving = true);
 
-    final newAlarm = AlarmModel(
-      id: widget.existingAlarm?.id ?? DateTime.now().millisecondsSinceEpoch % 100000,
-      time: time, label: label, repeatDays: repeatDays,
-      domain: domain, soundId: soundId, customSoundPath: customSoundPath, customSoundName: customSoundName,
-    );
+    // Permission pehle maangein
+    final hasPermission = await NotificationService.instance.requestPermissions();
 
-    if (widget.existingAlarm != null) {
-      int index = alarms.indexWhere((e) => e['id'] == newAlarm.id);
-      if (index != -1) alarms[index] = newAlarm.toMap();
-    } else {
-      alarms.add(newAlarm.toMap());
+    if (!hasPermission) {
+      if (mounted) {
+        setState(() => _isSaving = false);
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please enable Notification and Alarm permissions in settings.')),
+        );
+      }
+      return;
     }
 
-    await storage.saveAlarms(alarms);
+    try {
+      final alarms = await storage.loadAlarms();
 
-    await NotificationService.instance.schedule(
-      id: newAlarm.id, hour: time.hour, minute: time.minute, domain: domain, soundId: soundId, label: label, customSoundPath: customSoundPath,
-    );
+      final newAlarm = AlarmModel(
+        id: widget.existingAlarm?.id ?? DateTime.now().millisecondsSinceEpoch % 100000,
+        time: time, label: label, repeatDays: repeatDays,
+        domain: domain, soundId: soundId, customSoundPath: customSoundPath, customSoundName: customSoundName,
+      );
 
-    if (mounted) Navigator.pop(context);
+      if (widget.existingAlarm != null) {
+        int index = alarms.indexWhere((e) => e['id'] == newAlarm.id);
+        if (index != -1) alarms[index] = newAlarm.toMap();
+      } else {
+        alarms.add(newAlarm.toMap());
+      }
+
+      await storage.saveAlarms(alarms);
+
+      await NotificationService.instance.schedule(
+        id: newAlarm.id, hour: time.hour, minute: time.minute, domain: domain, soundId: soundId, label: label, customSoundPath: customSoundPath, repeatDays: repeatDays,
+      );
+
+      if (mounted) Navigator.pop(context);
+    } catch (e) {
+      if (mounted) {
+        setState(() => _isSaving = false);
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error saving alarm: $e')));
+      }
+    }
   }
 
   @override
@@ -180,7 +203,12 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
             const SizedBox(height: 40),
             SizedBox(
               width: double.infinity, height: 60,
-              child: ElevatedButton(onPressed: _save, child: const Text("SAVE ALARM")),
+              child: ElevatedButton(
+                onPressed: _isSaving ? null : _save,
+                child: _isSaving
+                    ? const CircularProgressIndicator(color: Colors.white)
+                    : const Text("SAVE ALARM"),
+              ),
             )
           ],
         ),

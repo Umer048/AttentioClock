@@ -30,6 +30,9 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
+    // YEH ZAROORI HAI: Screen ka size nikalne ke liye
+    final screenHeight = MediaQuery.of(context).size.height;
+
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -42,49 +45,65 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
         ),
         child: SafeArea(
           child: Padding(
-            padding: const EdgeInsets.all(24.0),
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.center, // Center align
               children: [
-                const Spacer(),
+                const Spacer(flex: 2),
+
+                // ICON (Screen ke hisaab se adjust hoga)
                 ScaleTransition(
                   scale: _scaleAnimation,
                   child: FadeTransition(
                     opacity: _fadeAnimation,
                     child: Container(
-                      padding: const EdgeInsets.all(30),
+                      padding: EdgeInsets.all(screenHeight < 700 ? 20 : 30),
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: AppColors.surface,
                         border: Border.all(color: AppColors.primary, width: 2),
                         boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.4), blurRadius: 40, spreadRadius: 10)],
                       ),
-                      child: const Icon(Icons.alarm, size: 80, color: AppColors.textWhite),
+                      child: Icon(Icons.alarm, size: screenHeight < 700 ? 60 : 80, color: AppColors.textWhite),
                     ),
                   ),
                 ),
-                const SizedBox(height: 40),
+
+                SizedBox(height: screenHeight < 700 ? 20 : 40),
+
+                // TEXT (Center align with proper width)
                 SlideTransition(
                   position: _slideAnimation,
                   child: FadeTransition(
                     opacity: _fadeAnimation,
-                    child: Column(
-                      children: [
-                        const Text("WELCOME TO", style: TextStyle(color: AppColors.textMuted, fontSize: 16, letterSpacing: 4)),
-                        const SizedBox(height: 10),
-                        const Text(
-                          "ATTENTIOCLOCK",
-                          style: TextStyle(color: AppColors.textWhite, fontSize: 34, fontWeight: FontWeight.w900, letterSpacing: 3),
-                        ),
-                        const SizedBox(height: 15),
-                        Container(height: 2, width: 60, color: AppColors.primary),
-                        const SizedBox(height: 15),
-                        const Text("Wake up with a clear mind.", style: TextStyle(color: AppColors.textWhite, fontSize: 16, fontStyle: FontStyle.italic)),
-                      ],
+                    child: SizedBox(
+                      width: double.infinity, // Poori width lega taake center rahe
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const Text("WELCOME TO", textAlign: TextAlign.center, style: TextStyle(color: AppColors.textMuted, fontSize: 16, letterSpacing: 4)),
+                          const SizedBox(height: 10),
+                          FittedBox( // Agar screen choti ho toh text chota ho jayega
+                            fit: BoxFit.scaleDown,
+                            child: const Text(
+                              "ATTENTIOCLOCK",
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: AppColors.textWhite, fontSize: 34, fontWeight: FontWeight.w900, letterSpacing: 3),
+                            ),
+                          ),
+                          const SizedBox(height: 15),
+                          Container(height: 2, width: 60, color: AppColors.primary),
+                          const SizedBox(height: 15),
+                          const Text("Wake up with a clear mind.", textAlign: TextAlign.center, style: TextStyle(color: AppColors.textWhite, fontSize: 16, fontStyle: FontStyle.italic)),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-                const Spacer(),
+
+                const Spacer(flex: 3),
+
+                // BUTTON
                 SlideTransition(
                   position: _slideAnimation,
                   child: FadeTransition(
@@ -104,7 +123,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 30),
               ],
             ),
           ),
