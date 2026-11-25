@@ -117,20 +117,20 @@ class _QuizScreenState extends State<QuizScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("Question ${_currentQuestionIndex + 1} of $totalQ", style: const TextStyle(color: AppColors.goldLight, fontWeight: FontWeight.bold)),
+                  Text("Question ${_currentQuestionIndex + 1} of $totalQ", style: const TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold)),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                    decoration: BoxDecoration(color: _secondsRemaining <= 10 ? Colors.red.shade900 : AppColors.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: _secondsRemaining <= 10 ? Colors.red : AppColors.gold.withValues(alpha: 0.3))),
-                    child: Text("00:$_secondsRemaining", style: TextStyle(color: _secondsRemaining <= 10 ? Colors.white : AppColors.gold, fontWeight: FontWeight.bold, fontSize: 16)),
+                    decoration: BoxDecoration(color: _secondsRemaining <= 10 ? Colors.red.shade900 : AppColors.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: _secondsRemaining <= 10 ? Colors.red : AppColors.primary.withValues(alpha: 0.3))),
+                    child: Text("00:$_secondsRemaining", style: TextStyle(color: _secondsRemaining <= 10 ? Colors.white : AppColors.textWhite, fontWeight: FontWeight.bold, fontSize: 16)),
                   )
                 ],
               ),
               const SizedBox(height: 30),
-              Text(q.question, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.gold)),
+              Text(q.question, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppColors.textWhite)),
               const SizedBox(height: 30),
               ...List.generate(q.options.length, (i) {
                 Color bg = AppColors.surface;
-                Color border = AppColors.gold.withValues(alpha: 0.3);
+                Color border = AppColors.primary.withValues(alpha: 0.3);
                 IconData? icon;
                 Color? iconColor;
 
@@ -138,7 +138,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   if (i == q.correctIndex) { bg = Colors.green.shade900; border = Colors.green; icon = Icons.check_circle; iconColor = Colors.green; }
                   else if (i == _selectedAnswer) { bg = Colors.red.shade900; border = Colors.red; icon = Icons.cancel; iconColor = Colors.red; }
                 } else if (_selectedAnswer == i) {
-                  border = AppColors.gold;
+                  border = AppColors.primary;
                 }
 
                 return GestureDetector(
@@ -150,7 +150,7 @@ class _QuizScreenState extends State<QuizScreen> {
                     decoration: BoxDecoration(color: bg, border: Border.all(color: border, width: 2), borderRadius: BorderRadius.circular(16)),
                     child: Row(
                       children: [
-                        Expanded(child: Text(q.options[i], style: const TextStyle(fontSize: 16, color: AppColors.gold))),
+                        Expanded(child: Text(q.options[i], style: const TextStyle(fontSize: 16, color: AppColors.textWhite))),
                         if (icon != null) Icon(icon, color: iconColor, size: 24),
                       ],
                     ),

@@ -79,7 +79,7 @@ class _SoundSelectionScreenState extends State<SoundSelectionScreen> {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          const Text("Preset tones", style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 16)),
+          const Text("Preset tones", style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 16)),
           const SizedBox(height: 10),
           ...sounds.entries.map((e) {
             final isSel = selectedId == e.key;
@@ -90,23 +90,23 @@ class _SoundSelectionScreenState extends State<SoundSelectionScreen> {
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
                 decoration: BoxDecoration(
-                  color: isSel ? AppColors.gold : AppColors.surface,
+                  color: isSel ? AppColors.primary : AppColors.surface,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: isSel ? AppColors.gold : AppColors.gold.withValues(alpha: 0.3)),
+                  border: Border.all(color: isSel ? AppColors.primary : AppColors.textMuted.withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.music_note, color: isSel ? AppColors.background : AppColors.gold),
+                    Icon(Icons.music_note, color: isSel ? Colors.white : AppColors.textMuted),
                     const SizedBox(width: 12),
-                    Expanded(child: Text(e.value, style: TextStyle(color: isSel ? AppColors.background : AppColors.gold, fontWeight: isSel ? FontWeight.bold : FontWeight.normal))),
-                    Icon(isSel ? Icons.check_circle : Icons.play_arrow, color: isSel ? AppColors.background : AppColors.gold),
+                    Expanded(child: Text(e.value, style: TextStyle(color: isSel ? Colors.white : AppColors.textMuted, fontWeight: isSel ? FontWeight.bold : FontWeight.normal))),
+                    Icon(isSel ? Icons.check_circle : Icons.play_arrow, color: isSel ? Colors.white : AppColors.textMuted),
                   ],
                 ),
               ),
             );
           }),
           const SizedBox(height: 30),
-          const Text("Your own sound", style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 16)),
+          const Text("Your own sound", style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 16)),
           const SizedBox(height: 10),
           if (customPath != null)
             GestureDetector(
@@ -115,28 +115,28 @@ class _SoundSelectionScreenState extends State<SoundSelectionScreen> {
                 margin: const EdgeInsets.only(bottom: 12),
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
                 decoration: BoxDecoration(
-                  color: selectedId == 'custom' ? AppColors.gold : AppColors.surface,
+                  color: selectedId == 'custom' ? AppColors.primary : AppColors.surface,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: selectedId == 'custom' ? AppColors.gold : AppColors.gold.withValues(alpha: 0.3)),
+                  border: Border.all(color: selectedId == 'custom' ? AppColors.primary : AppColors.textMuted.withValues(alpha: 0.3)),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.music_note, color: selectedId == 'custom' ? AppColors.background : AppColors.gold),
+                    Icon(Icons.music_note, color: selectedId == 'custom' ? Colors.white : AppColors.textMuted),
                     const SizedBox(width: 12),
-                    Expanded(child: Text(customName ?? 'Custom sound', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: selectedId == 'custom' ? AppColors.background : AppColors.gold, fontWeight: selectedId == 'custom' ? FontWeight.bold : FontWeight.normal))),
-                    Icon(selectedId == 'custom' ? Icons.check_circle : Icons.play_arrow, color: selectedId == 'custom' ? AppColors.background : AppColors.gold),
+                    Expanded(child: Text(customName ?? 'Custom sound', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: selectedId == 'custom' ? Colors.white : AppColors.textMuted, fontWeight: selectedId == 'custom' ? FontWeight.bold : FontWeight.normal))),
+                    Icon(selectedId == 'custom' ? Icons.check_circle : Icons.play_arrow, color: selectedId == 'custom' ? Colors.white : AppColors.textMuted),
                   ],
                 ),
               ),
             ),
           OutlinedButton.icon(
             onPressed: _uploadSound,
-            icon: const Icon(Icons.upload_file, color: AppColors.gold),
-            label: const Text("Upload from device", style: TextStyle(color: AppColors.gold)),
+            icon: const Icon(Icons.upload_file, color: AppColors.textWhite),
+            label: const Text("Upload from device", style: TextStyle(color: AppColors.textWhite)),
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 18),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              side: const BorderSide(color: AppColors.gold),
+              side: BorderSide(color: AppColors.primary.withValues(alpha: 0.5)),
             ),
           ),
           const SizedBox(height: 40),

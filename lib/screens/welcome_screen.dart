@@ -26,10 +26,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
   }
 
   @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+  void dispose() { _controller.dispose(); super.dispose(); }
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +37,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [AppColors.maroon, AppColors.background, AppColors.background],
+            colors: [AppColors.surface, AppColors.background, AppColors.background],
           ),
         ),
         child: SafeArea(
@@ -59,10 +56,10 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: AppColors.surface,
-                        border: Border.all(color: AppColors.gold.withValues(alpha: 0.5), width: 2),
-                        boxShadow: [BoxShadow(color: AppColors.gold.withValues(alpha: 0.2), blurRadius: 40, spreadRadius: 10)],
+                        border: Border.all(color: AppColors.primary, width: 2),
+                        boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.4), blurRadius: 40, spreadRadius: 10)],
                       ),
-                      child: const Icon(Icons.alarm, size: 80, color: AppColors.gold),
+                      child: const Icon(Icons.alarm, size: 80, color: AppColors.textWhite),
                     ),
                   ),
                 ),
@@ -73,16 +70,16 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
                     opacity: _fadeAnimation,
                     child: Column(
                       children: [
-                        const Text("Welcome to", style: TextStyle(color: AppColors.goldLight, fontSize: 18, letterSpacing: 2)),
+                        const Text("WELCOME TO", style: TextStyle(color: AppColors.textMuted, fontSize: 16, letterSpacing: 4)),
                         const SizedBox(height: 10),
                         const Text(
                           "ATTENTIOCLOCK",
-                          style: TextStyle(color: AppColors.gold, fontSize: 34, fontWeight: FontWeight.w900, letterSpacing: 3, shadows: [Shadow(color: Colors.black45, blurRadius: 10, offset: Offset(0, 4))]),
+                          style: TextStyle(color: AppColors.textWhite, fontSize: 34, fontWeight: FontWeight.w900, letterSpacing: 3),
                         ),
                         const SizedBox(height: 15),
-                        Container(height: 2, width: 60, color: AppColors.gold),
+                        Container(height: 2, width: 60, color: AppColors.primary),
                         const SizedBox(height: 15),
-                        const Text("Wake up with a clear mind.", style: TextStyle(color: AppColors.goldLight, fontSize: 16, fontStyle: FontStyle.italic)),
+                        const Text("Wake up with a clear mind.", style: TextStyle(color: AppColors.textWhite, fontSize: 16, fontStyle: FontStyle.italic)),
                       ],
                     ),
                   ),
@@ -93,8 +90,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> with SingleTickerProvider
                   child: FadeTransition(
                     opacity: _fadeAnimation,
                     child: SizedBox(
-                      width: double.infinity,
-                      height: 60,
+                      width: double.infinity, height: 60,
                       child: ElevatedButton(
                         onPressed: () {
                           Navigator.pushReplacement(context, PageRouteBuilder(

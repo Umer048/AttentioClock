@@ -53,14 +53,14 @@ class _AlarmRingingScreenState extends State<AlarmRingingScreen> {
           child: Column(
             children: [
               const SizedBox(height: 30),
-              const Icon(Icons.alarm, color: AppColors.gold, size: 40),
+              const Icon(Icons.alarm, color: AppColors.primary, size: 40),
               const SizedBox(height: 10),
-              Text(now.format(context), style: const TextStyle(fontSize: 64, fontWeight: FontWeight.w300, color: AppColors.gold, letterSpacing: -2)),
+              Text(now.format(context), style: const TextStyle(fontSize: 64, fontWeight: FontWeight.w300, color: AppColors.textWhite, letterSpacing: -2)),
               const SizedBox(height: 10),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                decoration: BoxDecoration(color: AppColors.gold, borderRadius: BorderRadius.circular(30)),
-                child: Text("${widget.domain.toUpperCase()} REFLECTION", style: const TextStyle(color: AppColors.background, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+                decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(30)),
+                child: Text("${widget.domain.toUpperCase()} REFLECTION", style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
               ),
               const SizedBox(height: 30),
               Expanded(
@@ -68,14 +68,14 @@ class _AlarmRingingScreenState extends State<AlarmRingingScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(30),
                   decoration: BoxDecoration(
-                    color: AppColors.surface, // Dark Card
-                    borderRadius: BorderRadius.circular(30),
-                    border: Border.all(color: AppColors.gold.withValues(alpha: 0.3))
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(color: AppColors.primary.withValues(alpha: 0.3))
                   ),
                   child: isLoading
-                      ? const Center(child: CircularProgressIndicator(color: AppColors.gold))
+                      ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
                       : SingleChildScrollView(
-                      child: Text(passage?.body ?? "Oops! Passage could not be loaded.", style: const TextStyle(fontSize: 20, height: 1.8, color: AppColors.gold, fontWeight: FontWeight.w400))
+                      child: Text(passage?.body ?? "Oops! Passage could not be loaded.", style: const TextStyle(fontSize: 20, height: 1.8, color: AppColors.textWhite, fontWeight: FontWeight.w400))
                   ),
                 ),
               ),

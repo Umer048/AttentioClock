@@ -6,30 +6,26 @@ import 'services/notification_service.dart';
 
 final GlobalKey<NavigatorState> navKey = GlobalKey<NavigatorState>();
 
-// ATTENTIOCLOCK — RUBY NOIR / CHAMPAGNE
+// RUBY NOIR COLORS
 class AppColors {
-  static const Color background = Color(0xFF10090C); // Warm near-black
-  static const Color surface = Color(0xFF251217);    // Deep wine cards
-  static const Color maroon = Color(0xFF9E1B32);     // Rich ruby primary
-  static const Color maroonLight = Color(0xFFC13B50); // Ruby highlight
-  static const Color gold = Color(0xFFF7E9DC);       // Champagne ivory: primary text
-  static const Color goldLight = Color(0xFFDCC8BE);  // Muted warm secondary text
-  static const Color textDark = Color(0xFFF7E9DC);   // High-contrast text
+  static const Color background = Color(0xFF10090C); // Glossy Black (Darkest)
+  static const Color surface = Color(0xFF251217);    // Dark Wine (Cards)
+  static const Color primary = Color(0xFF921C2C);    // Deep Ruby
+  static const Color secondary = Color(0xFFC5A16C);  // Champagne Gold
+  static const Color accent = Color(0xFFF4DEDE);     // Soft Blush Pink
+  static const Color textWhite = Color(0xFFF7F7F7);  // Crisp White
+  static const Color textMuted = Color(0xFFC5A16C);  // Champagne Gold for secondary text
 }
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  
+
   await NotificationService.instance.init(onTap: (response) {
     if (response.payload != null) {
       final data = jsonDecode(response.payload!);
       navKey.currentState?.push(MaterialPageRoute(
         builder: (_) => AlarmRingingScreen(
-          alarmId: data['id'], 
-          domain: data['domain'],
-          soundId: data['soundId'], 
-          customSoundPath: data['customSoundPath'],
-          label: data['label'],
+          alarmId: data['id'], domain: data['domain'], soundId: data['soundId'], customSoundPath: data['customSoundPath'], label: data['label'],
         ),
       ));
     }
@@ -49,37 +45,37 @@ class MyApp extends StatelessWidget {
       title: 'AttentioClock',
       theme: ThemeData(
         useMaterial3: true,
-        scaffoldBackgroundColor: AppColors.background, // Dark background
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.maroon,
-          primary: AppColors.maroon,
-          secondary: AppColors.gold,
+        scaffoldBackgroundColor: AppColors.background,
+        colorScheme: const ColorScheme.dark(
+          primary: AppColors.primary,
+          secondary: AppColors.secondary,
           surface: AppColors.surface,
-          brightness: Brightness.dark,
+          background: AppColors.background,
+          onPrimary: Colors.white,
+          onSecondary: AppColors.background,
+          onSurface: AppColors.textWhite,
         ),
         fontFamily: 'Roboto',
         appBarTheme: const AppBarTheme(
           backgroundColor: Colors.transparent,
           elevation: 0,
           centerTitle: true,
-          iconTheme: IconThemeData(color: AppColors.gold),
-          titleTextStyle: TextStyle(color: AppColors.gold, fontSize: 22, fontWeight: FontWeight.bold),
+          iconTheme: IconThemeData(color: AppColors.textWhite),
+          titleTextStyle: TextStyle(color: AppColors.textWhite, fontSize: 22, fontWeight: FontWeight.bold),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.maroon, // Ruby primary button
-            foregroundColor: AppColors.gold, // Clear champagne text on ruby
+            backgroundColor: AppColors.primary, // Deep Ruby Button
+            foregroundColor: Colors.white,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             padding: const EdgeInsets.symmetric(vertical: 16),
             textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, letterSpacing: 1),
-            elevation: 4,
           ),
         ),
-        // High-contrast warm ivory text for readability
         textTheme: const TextTheme(
-          bodyLarge: TextStyle(color: AppColors.gold),
-          bodyMedium: TextStyle(color: AppColors.goldLight),
-          titleLarge: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold),
+          bodyLarge: TextStyle(color: AppColors.textWhite),
+          bodyMedium: TextStyle(color: AppColors.textWhite),
+          titleLarge: TextStyle(color: AppColors.textWhite, fontWeight: FontWeight.bold),
         ),
       ),
       home: const WelcomeScreen(),

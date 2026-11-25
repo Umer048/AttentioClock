@@ -39,7 +39,7 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
   Future<void> _save() async {
     await NotificationService.instance.requestPermissions();
     final alarms = await storage.loadAlarms();
-    
+
     final newAlarm = AlarmModel(
       id: widget.existingAlarm?.id ?? DateTime.now().millisecondsSinceEpoch % 100000,
       time: time, label: label, repeatDays: repeatDays,
@@ -54,11 +54,11 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
     }
 
     await storage.saveAlarms(alarms);
-    
+
     await NotificationService.instance.schedule(
       id: newAlarm.id, hour: time.hour, minute: time.minute, domain: domain, soundId: soundId, label: label, customSoundPath: customSoundPath,
     );
-    
+
     if (mounted) Navigator.pop(context);
   }
 
@@ -71,9 +71,9 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text("Set time", style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 16)),
+            const Text("Set time", style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 10),
-            
+
             GestureDetector(
               onTap: () async {
                 final t = await showTimePicker(context: context, initialTime: time);
@@ -82,29 +82,29 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
                 decoration: BoxDecoration(
-                  color: AppColors.surface, 
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: AppColors.gold.withValues(alpha: 0.3))
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: AppColors.primary.withValues(alpha: 0.3))
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(time.hourOfPeriod == 0 ? '12' : time.hourOfPeriod.toString().padLeft(2, '0'), style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: AppColors.gold)),
-                    const Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: Text(":", style: TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: AppColors.gold))),
-                    Text(time.minute.toString().padLeft(2, '0'), style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: AppColors.gold)),
+                    Text(time.hourOfPeriod == 0 ? '12' : time.hourOfPeriod.toString().padLeft(2, '0'), style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: AppColors.textWhite)),
+                    const Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: Text(":", style: TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: AppColors.textWhite))),
+                    Text(time.minute.toString().padLeft(2, '0'), style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: AppColors.textWhite)),
                     const SizedBox(width: 20),
                     Column(
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                          decoration: BoxDecoration(color: time.period == DayPeriod.am ? AppColors.gold : Colors.transparent, borderRadius: BorderRadius.circular(6)),
-                          child: Text("AM", style: TextStyle(fontWeight: FontWeight.bold, color: time.period == DayPeriod.am ? AppColors.background : Colors.grey)),
+                          decoration: BoxDecoration(color: time.period == DayPeriod.am ? AppColors.primary : Colors.transparent, borderRadius: BorderRadius.circular(6)),
+                          child: Text("AM", style: TextStyle(fontWeight: FontWeight.bold, color: time.period == DayPeriod.am ? Colors.white : Colors.grey)),
                         ),
                         const SizedBox(height: 4),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                          decoration: BoxDecoration(color: time.period == DayPeriod.pm ? AppColors.gold : Colors.transparent, borderRadius: BorderRadius.circular(6)),
-                          child: Text("PM", style: TextStyle(fontWeight: FontWeight.bold, color: time.period == DayPeriod.pm ? AppColors.background : Colors.grey)),
+                          decoration: BoxDecoration(color: time.period == DayPeriod.pm ? AppColors.primary : Colors.transparent, borderRadius: BorderRadius.circular(6)),
+                          child: Text("PM", style: TextStyle(fontWeight: FontWeight.bold, color: time.period == DayPeriod.pm ? Colors.white : Colors.grey)),
                         ),
                       ],
                     )
@@ -112,11 +112,11 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                 ),
               ),
             ),
-            
+
             const SizedBox(height: 30),
-            const Text("Domain", style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 16)),
+            const Text("Domain", style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 10),
-            
+
             GridView.count(
               crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
               crossAxisSpacing: 12, mainAxisSpacing: 12, childAspectRatio: 2.5,
@@ -127,9 +127,9 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                 _domainBtn('More', Icons.more_horiz),
               ],
             ),
-            
+
             const SizedBox(height: 30),
-            const Text("Repeat", style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 16)),
+            const Text("Repeat", style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 10),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -142,27 +142,27 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                     duration: const Duration(milliseconds: 200),
                     width: 40, height: 40,
                     decoration: BoxDecoration(
-                      color: isSel ? AppColors.gold : AppColors.surface,
+                      color: isSel ? AppColors.primary : AppColors.surface,
                       shape: BoxShape.circle,
-                      border: Border.all(color: isSel ? AppColors.gold : AppColors.gold.withValues(alpha: 0.3)),
+                      border: Border.all(color: isSel ? AppColors.primary : AppColors.textMuted.withValues(alpha: 0.3)),
                     ),
                     alignment: Alignment.center,
-                    child: Text(days[i], style: TextStyle(color: isSel ? AppColors.background : AppColors.gold, fontWeight: FontWeight.bold)),
+                    child: Text(days[i], style: TextStyle(color: isSel ? Colors.white : AppColors.textMuted, fontWeight: FontWeight.bold)),
                   ),
                 );
               }),
             ),
-            
+
             const SizedBox(height: 30),
-            const Text("Sound", style: TextStyle(color: AppColors.gold, fontWeight: FontWeight.bold, fontSize: 16)),
+            const Text("Sound", style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 10),
-            
+
             ListTile(
-              tileColor: AppColors.surface, 
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: AppColors.gold.withValues(alpha: 0.3))),
-              leading: const Icon(Icons.music_note, color: AppColors.gold),
-              title: Text(customSoundName ?? soundId.replaceAll('_', ' ').toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.gold)),
-              trailing: const Icon(Icons.chevron_right, color: AppColors.gold),
+              tileColor: AppColors.surface,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: AppColors.primary.withValues(alpha: 0.3))),
+              leading: const Icon(Icons.music_note, color: AppColors.textWhite),
+              title: Text(customSoundName ?? soundId.replaceAll('_', ' ').toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.textWhite)),
+              trailing: const Icon(Icons.chevron_right, color: AppColors.textMuted),
               onTap: () async {
                 final result = await Navigator.push<Map<String, String>>(
                   context, MaterialPageRoute(builder: (_) => SoundSelectionScreen(currentSound: soundId, currentCustomPath: customSoundPath, currentCustomName: customSoundName)),
@@ -176,7 +176,7 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                 }
               },
             ),
-            
+
             const SizedBox(height: 40),
             SizedBox(
               width: double.infinity, height: 60,
@@ -195,16 +195,16 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color: isSel ? AppColors.gold : AppColors.surface,
+          color: isSel ? AppColors.primary : AppColors.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: isSel ? AppColors.gold : AppColors.gold.withValues(alpha: 0.3)),
+          border: Border.all(color: isSel ? AppColors.primary : AppColors.textMuted.withValues(alpha: 0.3)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: isSel ? AppColors.background : AppColors.gold, size: 20),
+            Icon(icon, color: isSel ? Colors.white : AppColors.textMuted, size: 20),
             const SizedBox(width: 8),
-            Text(title, style: TextStyle(color: isSel ? AppColors.background : AppColors.gold, fontWeight: isSel ? FontWeight.bold : FontWeight.normal)),
+            Text(title, style: TextStyle(color: isSel ? Colors.white : AppColors.textMuted, fontWeight: isSel ? FontWeight.bold : FontWeight.normal)),
           ],
         ),
       ),

@@ -16,29 +16,33 @@ class _HomeScreenState extends State<HomeScreen> {
   List<AlarmModel> alarms = [];
 
   @override
-  void initState() {
-    super.initState();
-    _load();
-  }
+  void initState() { super.initState(); _load(); }
 
   Future<void> _load() async {
     final data = await storage.loadAlarms();
     setState(() => alarms = data.map((e) => AlarmModel.fromMap(e)).toList());
   }
 
+  Future<void> _deleteAlarm(int index) async {
+    final a = alarms[index];
+    await NotificationService.instance.cancel(a.id);
+    setState(() => alarms.removeAt(index));
+    await storage.saveAlarms(alarms.map((e) => e.toMap()).toList());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("My Alarms", style: TextStyle(fontWeight: FontWeight.w800, color: AppColors.gold)),
+        title: const Text("ATTENTIOCLOCK", style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 2)),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 20),
             child: CircleAvatar(
-              backgroundColor: AppColors.gold,
+              backgroundColor: AppColors.primary,
               radius: 24,
               child: IconButton(
-                icon: const Icon(Icons.add, color: AppColors.background),
+                icon: const Icon(Icons.add, color: Colors.white),
                 onPressed: () async {
                   await Navigator.push(context, MaterialPageRoute(builder: (_) => const AlarmEditorScreen()));
                   _load();
@@ -50,74 +54,113 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: alarms.isEmpty
           ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.alarm_off, size: 80, color: AppColors.gold.withValues(alpha: 0.2)),
-                  const SizedBox(height: 20),
-                  const Text("No alarms yet.", style: TextStyle(fontSize: 18, color: AppColors.gold, fontWeight: FontWeight.bold)),
-                  const Text("Tap + to add your first alarm.", style: TextStyle(color: AppColors.goldLight)),
-                ],
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(24),
+              decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: AppColors.surface)),
+              child: const Icon(Icons.alarm_add, size: 60, color: AppColors.textMuted),
+            ),
+            const SizedBox(height: 24),
+            const Text("No alarms yet", style: TextStyle(fontSize: 20, color: AppColors.textWhite, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 8),
+            const Text("Create an alarm and start building\na better routine.", textAlign: TextAlign.center, style: TextStyle(color: AppColors.textMuted, fontSize: 14)),
+            const SizedBox(height: 40),
+            SizedBox(
+              width: 200, height: 50,
+              child: ElevatedButton.icon(
+                onPressed: () async {
+                  await Navigator.push(context, MaterialPageRoute(builder: (_) => const AlarmEditorScreen()));
+                  _load();
+                },
+                icon: const Icon(Icons.add, color: Colors.white),
+                label: const Text("ADD ALARM", style: TextStyle(color: Colors.white)),
               ),
             )
+          ],
+        ),
+      )
           : ListView.builder(
-              padding: const EdgeInsets.all(20),
-              itemCount: alarms.length,
-              itemBuilder: (context, i) {
-                final a = alarms[i];
-                return GestureDetector(
-                  onTap: () async {
-                    await Navigator.push(context, MaterialPageRoute(builder: (_) => AlarmEditorScreen(existingAlarm: a)));
-                    _load();
-                  },
-                  child: Container(
-                    margin: const EdgeInsets.only(bottom: 16),
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-                    decoration: BoxDecoration(
-                      color: AppColors.surface, // Dark Card
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: AppColors.gold.withValues(alpha: 0.3)),
-                    ),
-                    child: Row(
+        padding: const EdgeInsets.all(20),
+        itemCount: alarms.length,
+        itemBuilder: (context, i) {
+          final a = alarms[i];
+          return GestureDetector(
+            onTap: () async {
+              await Navigator.push(context, MaterialPageRoute(builder: (_) => AlarmEditorScreen(existingAlarm: a)));
+              _load();
+            },
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 16),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(a.formattedTime, style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w400, color: AppColors.gold)),
-                              const SizedBox(height: 8),
-                              Row(
-                                children: [
-                                  const Icon(Icons.book, size: 14, color: AppColors.gold),
-                                  const SizedBox(width: 6),
-                                  Text("${a.domain} • ${a.label}", style: const TextStyle(color: AppColors.goldLight, fontSize: 14, fontWeight: FontWeight.w500)),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        Switch(
-                          value: a.enabled, 
-                          activeThumbColor: AppColors.gold,
-                          activeTrackColor: AppColors.maroon,
-                          inactiveThumbColor: Colors.grey,
-                          inactiveTrackColor: AppColors.surface,
-                          onChanged: (v) async {
-                            setState(() => a.enabled = v);
-                            await storage.saveAlarms(alarms.map((e) => e.toMap()).toList());
-                            if (v) {
-                              await NotificationService.instance.schedule(id: a.id, hour: a.time.hour, minute: a.time.minute, domain: a.domain, soundId: a.soundId, label: a.label, customSoundPath: a.customSoundPath);
-                            } else {
-                              await NotificationService.instance.cancel(a.id);
-                            }
-                          },
+                        Text(a.formattedTime, style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w400, color: AppColors.textWhite)),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            const Icon(Icons.book, size: 14, color: AppColors.textMuted),
+                            const SizedBox(width: 6),
+                            Text("${a.domain} • ${a.label}", style: const TextStyle(color: AppColors.textMuted, fontSize: 14, fontWeight: FontWeight.w500)),
+                          ],
                         ),
                       ],
                     ),
                   ),
-                );
-              },
+                  Column(
+                    children: [
+                      Switch(
+                        value: a.enabled,
+                        activeThumbColor: Colors.white,
+                        activeTrackColor: AppColors.primary,
+                        inactiveThumbColor: Colors.grey,
+                        inactiveTrackColor: AppColors.surface,
+                        onChanged: (v) async {
+                          setState(() => a.enabled = v);
+                          await storage.saveAlarms(alarms.map((e) => e.toMap()).toList());
+                          if (v) {
+                            await NotificationService.instance.schedule(id: a.id, hour: a.time.hour, minute: a.time.minute, domain: a.domain, soundId: a.soundId, label: a.label, customSoundPath: a.customSoundPath);
+                          } else {
+                            await NotificationService.instance.cancel(a.id);
+                          }
+                        },
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.delete_outline, color: AppColors.primary),
+                        onPressed: () async {
+                          final confirm = await showDialog<bool>(
+                            context: context,
+                            builder: (context) => AlertDialog(
+                              backgroundColor: AppColors.surface,
+                              title: const Text("Delete Alarm?", style: TextStyle(color: AppColors.textWhite)),
+                              content: const Text("Are you sure you want to delete this alarm?", style: TextStyle(color: AppColors.textMuted)),
+                              actions: [
+                                TextButton(onPressed: () => Navigator.pop(context, false), child: const Text("Cancel", style: TextStyle(color: AppColors.textMuted))),
+                                TextButton(onPressed: () => Navigator.pop(context, true), child: const Text("Delete", style: TextStyle(color: AppColors.primary))),
+                              ],
+                            ),
+                          );
+                          if (confirm == true) _deleteAlarm(i);
+                        },
+                      ),
+                    ],
+                  )
+                ],
+              ),
             ),
+          );
+        },
+      ),
     );
   }
 }
