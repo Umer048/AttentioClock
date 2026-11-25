@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.muqaddas.attentio_clock"
-    compileSdk = 36 // <-- YAHAN 34 SE 36 KAR DIYA HAI
+    compileSdk = 36
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -20,8 +20,8 @@ android {
 
     defaultConfig {
         applicationId = "com.muqaddas.attentio_clock"
-        minSdkVersion = flutter.minSdkVersion
-        targetSdk = 36 // <-- YAHAN BHI 36 KAR DIYA HAI
+        minSdkVersion flutter.minSdkVersion
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         multiDexEnabled = true
@@ -30,6 +30,8 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.debug
+            minifyEnabled false
+            shrinkResources false
         }
     }
 }

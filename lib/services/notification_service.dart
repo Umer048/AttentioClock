@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -47,7 +46,6 @@ class NotificationService {
   }
 
   /// Requests Android notification and exact-alarm access.
-  /// Verifies that both permissions are actually enabled.
   Future<bool> requestPermissions() async {
     await init();
 
@@ -56,19 +54,21 @@ class NotificationService {
 
     if (android == null) return false;
 
+    // 1. Notification Permission (Android 13+)
     final notificationGranted =
     await android.requestNotificationsPermission();
 
-    if (notificationGranted != true) return false;
-
+    // 2. Exact Alarm Permission
     var exactGranted = await android.canScheduleExactNotifications();
-
     if (exactGranted != true) {
       await android.requestExactAlarmsPermission();
       exactGranted = await android.canScheduleExactNotifications();
     }
 
-    return exactGranted == true;
+    // 3. Full Screen Intent Permission (Android 14+)
+    await android.requestFullScreenIntentPermission();
+
+    return (notificationGranted ?? false) && (exactGranted == true);
   }
 
   Future<bool> canScheduleExactAlarms() async {
@@ -174,7 +174,6 @@ class NotificationService {
     }
 
     // WEEKLY REPEATING ALARMS
-    // A separate notification is created for each selected weekday.
     for (final dayIndex in validDays) {
       final targetWeekday = dayIndex + 1;
       tz.TZDateTime? nextOccurrence;
@@ -216,7 +215,6 @@ class NotificationService {
   Future<void> cancel(int id) async {
     await init();
 
-    // Cancel the original ID and all IDs used by current scheduling.
     await _plugin.cancel(id);
 
     for (var suffix = 0; suffix <= 7; suffix++) {
