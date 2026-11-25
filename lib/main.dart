@@ -50,7 +50,6 @@ class MyApp extends StatelessWidget {
           primary: AppColors.primary,
           secondary: AppColors.secondary,
           surface: AppColors.surface,
-          background: AppColors.background,
           onPrimary: Colors.white,
           onSecondary: AppColors.background,
           onSurface: AppColors.textWhite,
