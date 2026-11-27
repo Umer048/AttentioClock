@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:app_settings/app_settings.dart';
 import '../models/alarm_model.dart';
 import '../services/alarm_storage_service.dart';
 import '../services/notification_service.dart';
@@ -16,11 +17,16 @@ class _HomeScreenState extends State<HomeScreen> {
   List<AlarmModel> alarms = [];
 
   @override
-  void initState() { super.initState(); _load(); }
+  void initState() {
+    super.initState();
+    _load();
+  }
 
   Future<void> _load() async {
     final data = await storage.loadAlarms();
-    if (mounted) setState(() => alarms = data.map((e) => AlarmModel.fromMap(e)).toList());
+    if (mounted) {
+      setState(() => alarms = data.map((e) => AlarmModel.fromMap(e)).toList());
+    }
   }
 
   Future<void> _deleteAlarm(int index) async {
@@ -33,28 +39,70 @@ class _HomeScreenState extends State<HomeScreen> {
     await storage.saveAlarms(alarms.map((e) => e.toMap()).toList());
   }
 
+  Future<void> _openEditor({AlarmModel? alarm}) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => alarm == null
+            ? const AlarmEditorScreen()
+            : AlarmEditorScreen(existingAlarm: alarm),
+      ),
+    );
+    _load();
+  }
+
+  void _showPermissionsDialog() {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: AppColors.surface,
+        title: const Text("Permissions Required",
+            style: TextStyle(color: AppColors.textWhite)),
+        content: const Text(
+          "To make alarm screen open automatically (without clicking notification), please enable:\n\n"
+              "1. Display over other apps\n2. Full screen notifications\n3. Alarms & Reminders",
+          style: TextStyle(color: AppColors.textMuted),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              AppSettings.openAppSettings(type: AppSettingsType.notification);
+            },
+            child: const Text("Open Settings",
+                style: TextStyle(color: AppColors.primary)),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: const Center(
-          child: Text("ATTENTIOCLOCK", style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 2)),
+          child: Text(
+            "ATTENTIOCLOCK",
+            style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 2),
+          ),
         ),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.settings, color: AppColors.textMuted),
+            onPressed: _showPermissionsDialog,
+          ),
           Padding(
-            padding: const EdgeInsets.only(right: 20),
+            padding: const EdgeInsets.only(right: 12),
             child: CircleAvatar(
               backgroundColor: AppColors.primary,
               radius: 24,
               child: IconButton(
                 icon: const Icon(Icons.add, color: Colors.white),
-                onPressed: () async {
-                  await Navigator.push(context, MaterialPageRoute(builder: (_) => const AlarmEditorScreen()));
-                  _load();
-                },
+                onPressed: () => _openEditor(),
               ),
             ),
-          )
+          ),
         ],
       ),
       body: alarms.isEmpty
@@ -64,25 +112,40 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Container(
               padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: AppColors.surface)),
-              child: const Icon(Icons.alarm_add, size: 60, color: AppColors.textMuted),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: AppColors.surface),
+              ),
+              child: const Icon(Icons.alarm_add,
+                  size: 60, color: AppColors.textMuted),
             ),
             const SizedBox(height: 24),
-            const Text("No alarms yet", textAlign: TextAlign.center, style: TextStyle(fontSize: 20, color: AppColors.textWhite, fontWeight: FontWeight.bold)),
+            const Text(
+              "No alarms yet",
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 20,
+                color: AppColors.textWhite,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             const SizedBox(height: 8),
-            const Text("Create an alarm and start building\na better routine.", textAlign: TextAlign.center, style: TextStyle(color: AppColors.textMuted, fontSize: 14)),
+            const Text(
+              "Create an alarm and start building\na better routine.",
+              textAlign: TextAlign.center,
+              style: TextStyle(color: AppColors.textMuted, fontSize: 14),
+            ),
             const SizedBox(height: 40),
             SizedBox(
-              width: 200, height: 50,
+              width: 200,
+              height: 50,
               child: ElevatedButton.icon(
-                onPressed: () async {
-                  await Navigator.push(context, MaterialPageRoute(builder: (_) => const AlarmEditorScreen()));
-                  _load();
-                },
+                onPressed: () => _openEditor(),
                 icon: const Icon(Icons.add, color: Colors.white),
-                label: const Text("ADD ALARM", style: TextStyle(color: Colors.white)),
+                label: const Text("ADD ALARM",
+                    style: TextStyle(color: Colors.white)),
               ),
-            )
+            ),
           ],
         ),
       )
@@ -92,17 +155,16 @@ class _HomeScreenState extends State<HomeScreen> {
         itemBuilder: (context, i) {
           final a = alarms[i];
           return GestureDetector(
-            onTap: () async {
-              await Navigator.push(context, MaterialPageRoute(builder: (_) => AlarmEditorScreen(existingAlarm: a)));
-              _load();
-            },
+            onTap: () => _openEditor(alarm: a),
             child: Container(
               margin: const EdgeInsets.only(bottom: 16),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+              padding: const EdgeInsets.symmetric(
+                  horizontal: 20, vertical: 20),
               decoration: BoxDecoration(
                 color: AppColors.surface,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
+                border: Border.all(
+                    color: AppColors.primary.withValues(alpha: 0.3)),
               ),
               child: Row(
                 children: [
@@ -110,14 +172,31 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(a.formattedTime, style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w400, color: AppColors.textWhite)),
+                        Text(
+                          a.formattedTime,
+                          style: const TextStyle(
+                            fontSize: 36,
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.textWhite,
+                          ),
+                        ),
                         const SizedBox(height: 8),
                         Row(
                           children: [
-                            const Icon(Icons.book, size: 14, color: AppColors.textMuted),
+                            const Icon(Icons.book,
+                                size: 14, color: AppColors.textMuted),
                             const SizedBox(width: 6),
                             Expanded(
-                              child: Text("${a.domain} • ${a.label}", maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: AppColors.textMuted, fontSize: 14, fontWeight: FontWeight.w500)),
+                              child: Text(
+                                "${a.domain} • ${a.label}",
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: AppColors.textMuted,
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
                             ),
                           ],
                         ),
@@ -134,26 +213,56 @@ class _HomeScreenState extends State<HomeScreen> {
                         inactiveTrackColor: AppColors.surface,
                         onChanged: (v) async {
                           setState(() => a.enabled = v);
-                          await storage.saveAlarms(alarms.map((e) => e.toMap()).toList());
+                          await storage.saveAlarms(
+                              alarms.map((e) => e.toMap()).toList());
                           if (v) {
-                            await NotificationService.instance.schedule(id: a.id, hour: a.time.hour, minute: a.time.minute, domain: a.domain, soundId: a.soundId, label: a.label, customSoundPath: a.customSoundPath, repeatDays: a.repeatDays);
+                            await NotificationService.instance.schedule(
+                              id: a.id,
+                              hour: a.time.hour,
+                              minute: a.time.minute,
+                              domain: a.domain,
+                              soundId: a.soundId,
+                              label: a.label,
+                              customSoundPath: a.customSoundPath,
+                              repeatDays: a.repeatDays,
+                            );
                           } else {
-                            await NotificationService.instance.cancel(a.id);
+                            await NotificationService.instance
+                                .cancel(a.id);
                           }
                         },
                       ),
                       IconButton(
-                        icon: const Icon(Icons.delete_outline, color: AppColors.primary),
+                        icon: const Icon(Icons.delete_outline,
+                            color: AppColors.primary),
                         onPressed: () async {
                           final confirm = await showDialog<bool>(
                             context: context,
-                            builder: (context) => AlertDialog(
+                            builder: (dialogContext) => AlertDialog(
                               backgroundColor: AppColors.surface,
-                              title: const Text("Delete Alarm?", style: TextStyle(color: AppColors.textWhite)),
-                              content: const Text("Are you sure you want to delete this alarm?", style: TextStyle(color: AppColors.textMuted)),
+                              title: const Text("Delete Alarm?",
+                                  style: TextStyle(
+                                      color: AppColors.textWhite)),
+                              content: const Text(
+                                "Are you sure you want to delete this alarm?",
+                                style: TextStyle(
+                                    color: AppColors.textMuted),
+                              ),
                               actions: [
-                                TextButton(onPressed: () => Navigator.pop(context, false), child: const Text("Cancel", style: TextStyle(color: AppColors.textMuted))),
-                                TextButton(onPressed: () => Navigator.pop(context, true), child: const Text("Delete", style: TextStyle(color: AppColors.primary))),
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.pop(dialogContext, false),
+                                  child: const Text("Cancel",
+                                      style: TextStyle(
+                                          color: AppColors.textMuted)),
+                                ),
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.pop(dialogContext, true),
+                                  child: const Text("Delete",
+                                      style: TextStyle(
+                                          color: AppColors.primary)),
+                                ),
                               ],
                             ),
                           );
@@ -161,7 +270,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         },
                       ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),

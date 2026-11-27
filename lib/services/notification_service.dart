@@ -18,6 +18,17 @@ class NotificationService {
   static const String _channelId = 'attentio_alarm_channel_v3';
   static const String _channelName = 'Attentio Alarms';
 
+  // FIX: this method was outside the class, so `_plugin` was not accessible.
+  AndroidFlutterLocalNotificationsPlugin? getAndroidPlugin() {
+    return _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+  }
+
+  Future<void> openNotificationSettings() async {
+    await init();
+    // app_settings package home_screen mein directly use ho raha hai
+  }
+
   Future<void> init({
     void Function(NotificationResponse)? onTap,
   }) async {
@@ -29,7 +40,7 @@ class NotificationService {
     tz.setLocalLocation(tz.getLocation(timezoneInfo.identifier));
 
     const settings = InitializationSettings(
-      android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+      android: AndroidInitializationSettings('@mipmap/launcher_icon'),
     );
 
     await _plugin.initialize(
@@ -45,27 +56,21 @@ class NotificationService {
     return _plugin.getNotificationAppLaunchDetails();
   }
 
-  /// Requests Android notification and exact-alarm access.
   Future<bool> requestPermissions() async {
     await init();
 
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-
+    final android = getAndroidPlugin();
     if (android == null) return false;
 
-    // 1. Notification Permission (Android 13+)
-    final notificationGranted =
-    await android.requestNotificationsPermission();
+    final notificationGranted = await android.requestNotificationsPermission();
 
-    // 2. Exact Alarm Permission
     var exactGranted = await android.canScheduleExactNotifications();
     if (exactGranted != true) {
       await android.requestExactAlarmsPermission();
       exactGranted = await android.canScheduleExactNotifications();
     }
 
-    // 3. Full Screen Intent Permission (Android 14+)
+    // Full Screen Intent Permission (Android 14+)
     await android.requestFullScreenIntentPermission();
 
     return (notificationGranted ?? false) && (exactGranted == true);
@@ -74,9 +79,7 @@ class NotificationService {
   Future<bool> canScheduleExactAlarms() async {
     await init();
 
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-
+    final android = getAndroidPlugin();
     if (android == null) return false;
 
     final notificationsEnabled = await android.areNotificationsEnabled();
@@ -106,7 +109,6 @@ class NotificationService {
       );
     }
 
-    // Cancel previous notifications before rescheduling this alarm.
     await cancel(id);
 
     final payload = jsonEncode({
@@ -130,6 +132,8 @@ class NotificationService {
         playSound: true,
         enableVibration: true,
         visibility: NotificationVisibility.public,
+        autoCancel: true,
+        ongoing: false,
       ),
     );
 
@@ -141,7 +145,6 @@ class NotificationService {
         .toList()
       ..sort();
 
-    // ONE-TIME ALARM
     if (validDays.isEmpty) {
       var scheduledDate = tz.TZDateTime(
         tz.local,
@@ -153,9 +156,7 @@ class NotificationService {
       );
 
       if (!scheduledDate.isAfter(now)) {
-        scheduledDate = scheduledDate.add(
-          const Duration(days: 1),
-        );
+        scheduledDate = scheduledDate.add(const Duration(days: 1));
       }
 
       await _plugin.zonedSchedule(
@@ -165,6 +166,7 @@ class NotificationService {
         scheduledDate,
         details,
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        // Remove the next line if you use flutter_local_notifications 19+
         uiLocalNotificationDateInterpretation:
         UILocalNotificationDateInterpretation.absoluteTime,
         payload: payload,
@@ -173,7 +175,6 @@ class NotificationService {
       return;
     }
 
-    // WEEKLY REPEATING ALARMS
     for (final dayIndex in validDays) {
       final targetWeekday = dayIndex + 1;
       tz.TZDateTime? nextOccurrence;
@@ -188,8 +189,7 @@ class NotificationService {
           minute,
         );
 
-        if (candidate.weekday == targetWeekday &&
-            candidate.isAfter(now)) {
+        if (candidate.weekday == targetWeekday && candidate.isAfter(now)) {
           nextOccurrence = candidate;
           break;
         }
@@ -204,6 +204,7 @@ class NotificationService {
         nextOccurrence,
         details,
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+        // Remove the next line if you use flutter_local_notifications 19+
         uiLocalNotificationDateInterpretation:
         UILocalNotificationDateInterpretation.absoluteTime,
         matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
@@ -214,9 +215,7 @@ class NotificationService {
 
   Future<void> cancel(int id) async {
     await init();
-
     await _plugin.cancel(id);
-
     for (var suffix = 0; suffix <= 7; suffix++) {
       await _plugin.cancel(_notificationId(id, suffix));
     }

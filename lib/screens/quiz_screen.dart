@@ -27,13 +27,12 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _submitted = false;
   bool _isCorrect = false;
 
-  int _secondsRemaining = 60;
+  int _secondsRemaining = 60; // 1 minute
   Timer? _timer;
 
   @override
   void initState() {
     super.initState();
-    AudioService.instance.unlockVolume();
     _startTimer();
   }
 
@@ -54,15 +53,9 @@ class _QuizScreenState extends State<QuizScreen> {
   void _checkAnswer(int index) {
     if (_submitted) return;
     _timer?.cancel();
-
     final q = widget.passage.questions[_currentQuestionIndex];
     final correct = (index == q.correctIndex);
-
-    setState(() {
-      _selectedAnswer = index;
-      _submitted = true;
-      _isCorrect = correct;
-    });
+    setState(() { _selectedAnswer = index; _submitted = true; _isCorrect = correct; });
 
     if (correct) {
       Future.delayed(const Duration(seconds: 1), () {
@@ -76,12 +69,7 @@ class _QuizScreenState extends State<QuizScreen> {
         if (_wrongAttempts >= 3 || _currentQuestionIndex >= widget.passage.questions.length - 1) {
           _loadNewPassageAndRestart();
         } else {
-          setState(() {
-            _currentQuestionIndex++;
-            _selectedAnswer = -1;
-            _submitted = false;
-            _isCorrect = false;
-          });
+          setState(() { _currentQuestionIndex++; _selectedAnswer = -1; _submitted = false; _isCorrect = false; });
           _startTimer();
         }
       });
@@ -89,7 +77,7 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   void _loadNewPassageAndRestart() async {
-    AudioService.instance.resetVolume();
+    AudioService.instance.resumeVolume();
     final newP = await PassageService().getNextPassage(widget.domain);
     if (mounted) {
       Navigator.pushReplacement(context, MaterialPageRoute(
@@ -133,13 +121,10 @@ class _QuizScreenState extends State<QuizScreen> {
                 Color border = AppColors.primary.withValues(alpha: 0.3);
                 IconData? icon;
                 Color? iconColor;
-
                 if (_submitted) {
                   if (i == q.correctIndex) { bg = Colors.green.shade900; border = Colors.green; icon = Icons.check_circle; iconColor = Colors.green; }
                   else if (i == _selectedAnswer) { bg = Colors.red.shade900; border = Colors.red; icon = Icons.cancel; iconColor = Colors.red; }
-                } else if (_selectedAnswer == i) {
-                  border = AppColors.primary;
-                }
+                } else if (_selectedAnswer == i) { border = AppColors.primary; }
 
                 return GestureDetector(
                   onTap: () => _checkAnswer(i),

@@ -1,12 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-	<!-- Background Color -->
-	<item android:drawable="@color/launch_background_color" />
-
-	<!-- Logo Image -->
-	<item>
-		<bitmap
-            android:gravity="center"
-            android:src="@mipmap/launcher_icon" />
-	</item>
+	<!-- Empty - seedha Welcome Screen aayega -->
 </layer-list>

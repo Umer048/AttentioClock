@@ -11,29 +11,22 @@ class AudioService {
   bool _isVolumeLocked = false;
   bool _hasListener = false;
 
-  // Volume buttons ko monitor karne ke liye listener
   void _initVolumeListener() {
     if (_hasListener) return;
     _hasListener = true;
-
     FlutterVolumeController.addListener((volume) async {
-      // Agar alarm ring ho raha hai aur user volume kam karne ki koshish kare
       if (_isVolumeLocked && volume < 1.0) {
-        // Foran volume wapas 100% par set kar do
         await FlutterVolumeController.setVolume(1.0);
       }
     });
   }
 
   Future<void> play(String soundId, [String? customPath]) async {
-    _initVolumeListener(); // Listener start karein
-    await FlutterVolumeController.setVolume(1.0); // System volume full karein
-
+    _initVolumeListener();
+    await FlutterVolumeController.setVolume(1.0);
     if (_isPlaying) return;
-
     try {
       await _player.setReleaseMode(ReleaseMode.loop);
-
       if (customPath != null && customPath.isNotEmpty) {
         if (await File(customPath).exists()) {
           await _player.play(DeviceFileSource(customPath));
@@ -50,30 +43,31 @@ class AudioService {
     }
   }
 
-  // ALARM BAJTE WAQT VOLUME LOCK KARNE KE LIYE
   Future<void> lockVolume() async {
     _isVolumeLocked = true;
     await FlutterVolumeController.setVolume(1.0);
   }
 
-  // QUIZ KE DORAN VOLUME UNLOCK KARNE KE LIYE
-  Future<void> unlockVolume() async {
+  Future<void> muteAudio() async {
     _isVolumeLocked = false;
-    await lowerVolume(); // Quiz ke liye automatically volume 30% par le aayein
+    if (_isPlaying) {
+      await _player.setVolume(0.0);
+      await FlutterVolumeController.setVolume(0.0);
+    }
   }
 
-  Future<void> lowerVolume() async {
-    if (_isPlaying) await _player.setVolume(0.3);
-  }
-
-  Future<void> resetVolume() async {
-    if (_isPlaying) await _player.setVolume(1.0);
+  Future<void> resumeVolume() async {
+    _isVolumeLocked = true;
+    if (_isPlaying) {
+      await _player.setVolume(1.0);
+      await FlutterVolumeController.setVolume(1.0);
+    }
   }
 
   Future<void> stop() async {
     if (!_isPlaying) return;
     await _player.stop();
     _isPlaying = false;
-    _isVolumeLocked = false; // Alarm band hone par lock hata dein
+    _isVolumeLocked = false;
   }
 }

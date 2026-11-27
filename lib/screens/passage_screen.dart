@@ -1,0 +1,137 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+import '../models/passage.dart';
+import '../services/audio_service.dart';
+import 'quiz_screen.dart';
+import '../main.dart';
+
+class PassageScreen extends StatefulWidget {
+  final Passage passage;
+  final String domain;
+  final String soundId;
+  final String label;
+  final String? customSoundPath;
+
+  const PassageScreen({
+    super.key,
+    required this.passage,
+    required this.domain,
+    required this.soundId,
+    required this.label,
+    this.customSoundPath,
+  });
+
+  @override
+  State<PassageScreen> createState() => _PassageScreenState();
+}
+
+class _PassageScreenState extends State<PassageScreen> {
+  int _secondsRemaining = 120;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    AudioService.instance.muteAudio();
+    _startTimer();
+  }
+
+  void _startTimer() {
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (!mounted) return;
+      if (_secondsRemaining > 0) {
+        setState(() => _secondsRemaining--);
+      } else {
+        _timer?.cancel();
+        AudioService.instance.resumeVolume();
+        Navigator.pop(context);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final minutes = (_secondsRemaining ~/ 60).toString().padLeft(2, '0');
+    final seconds = (_secondsRemaining % 60).toString().padLeft(2, '0');
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        title: Text("$minutes:$seconds",
+            style: TextStyle(
+                color: _secondsRemaining <= 10 ? Colors.red : AppColors.primary,
+                fontWeight: FontWeight.bold,
+                fontSize: 20)),
+        centerTitle: true,
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Column(
+            children: [
+              Container(
+                padding:
+                const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                decoration: BoxDecoration(
+                    color: AppColors.primary,
+                    borderRadius: BorderRadius.circular(30)),
+                child: Text("${widget.domain.toUpperCase()} READING",
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5)),
+              ),
+              const SizedBox(height: 20),
+              Expanded(
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(30),
+                  decoration: BoxDecoration(
+                    color: AppColors.surface,
+                    borderRadius: BorderRadius.circular(30),
+                    border: Border.all(
+                        color: AppColors.primary.withValues(alpha: 0.3)),
+                  ),
+                  child: SingleChildScrollView(
+                    child: Text(widget.passage.body,
+                        style: const TextStyle(
+                            fontSize: 20,
+                            height: 1.8,
+                            color: AppColors.textWhite)),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: double.infinity,
+                height: 60,
+                child: ElevatedButton(
+                  onPressed: () {
+                    _timer?.cancel();
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => QuizScreen(
+                              passage: widget.passage,
+                              domain: widget.domain,
+                              soundId: widget.soundId,
+                              customSoundPath: widget.customSoundPath,
+                              label: widget.label,
+                            )));
+                  },
+                  child: const Text("CONTINUE TO QUIZ"),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

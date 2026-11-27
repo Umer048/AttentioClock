@@ -9,12 +9,12 @@ final GlobalKey<NavigatorState> navKey = GlobalKey<NavigatorState>();
 // RUBY NOIR COLORS
 class AppColors {
   static const Color background = Color(0xFF10090C); // Glossy Black (Darkest)
-  static const Color surface = Color(0xFF251217);    // Dark Wine (Cards)
-  static const Color primary = Color(0xFF921C2C);    // Deep Ruby
-  static const Color secondary = Color(0xFFC5A16C);  // Champagne Gold
-  static const Color accent = Color(0xFFF4DEDE);     // Soft Blush Pink
-  static const Color textWhite = Color(0xFFF7F7F7);  // Crisp White
-  static const Color textMuted = Color(0xFFC5A16C);  // Champagne Gold for secondary text
+  static const Color surface = Color(0xFF251217); // Dark Wine (Cards)
+  static const Color primary = Color(0xFF921C2C); // Deep Ruby
+  static const Color secondary = Color(0xFFC5A16C); // Champagne Gold
+  static const Color accent = Color(0xFFF4DEDE); // Soft Blush Pink
+  static const Color textWhite = Color(0xFFF7F7F7); // Crisp White
+  static const Color textMuted = Color(0xFFC5A16C); // Champagne Gold for secondary text
 }
 
 void main() async {
@@ -25,11 +25,18 @@ void main() async {
       final data = jsonDecode(response.payload!);
       navKey.currentState?.push(MaterialPageRoute(
         builder: (_) => AlarmRingingScreen(
-          alarmId: data['id'], domain: data['domain'], soundId: data['soundId'], customSoundPath: data['customSoundPath'], label: data['label'],
+          alarmId: data['id'],
+          domain: data['domain'],
+          soundId: data['soundId'],
+          customSoundPath: data['customSoundPath'],
+          label: data['label'],
         ),
       ));
     }
   });
+
+  // Ask for permissions as soon as the app opens
+  await NotificationService.instance.requestPermissions();
 
   runApp(const MyApp());
 }
@@ -60,21 +67,27 @@ class MyApp extends StatelessWidget {
           elevation: 0,
           centerTitle: true,
           iconTheme: IconThemeData(color: AppColors.textWhite),
-          titleTextStyle: TextStyle(color: AppColors.textWhite, fontSize: 22, fontWeight: FontWeight.bold),
+          titleTextStyle: TextStyle(
+              color: AppColors.textWhite,
+              fontSize: 22,
+              fontWeight: FontWeight.bold),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary, // Deep Ruby Button
             foregroundColor: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16)),
             padding: const EdgeInsets.symmetric(vertical: 16),
-            textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, letterSpacing: 1),
+            textStyle: const TextStyle(
+                fontSize: 16, fontWeight: FontWeight.bold, letterSpacing: 1),
           ),
         ),
         textTheme: const TextTheme(
           bodyLarge: TextStyle(color: AppColors.textWhite),
           bodyMedium: TextStyle(color: AppColors.textWhite),
-          titleLarge: TextStyle(color: AppColors.textWhite, fontWeight: FontWeight.bold),
+          titleLarge: TextStyle(
+              color: AppColors.textWhite, fontWeight: FontWeight.bold),
         ),
       ),
       home: const WelcomeScreen(),
