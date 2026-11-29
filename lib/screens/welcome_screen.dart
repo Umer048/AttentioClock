@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'home_screen.dart';
 import '../main.dart';
@@ -157,9 +156,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                               letterSpacing: 4,
                             ),
                           ),
-
                           const SizedBox(height: 10),
-
                           const FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
@@ -173,17 +170,13 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                               ),
                             ),
                           ),
-
                           const SizedBox(height: 15),
-
                           Container(
                             height: 2,
                             width: 60,
                             color: AppColors.primary,
                           ),
-
                           const SizedBox(height: 15),
-
                           const Text(
                             "Wake up with a clear mind.",
                             textAlign: TextAlign.center,
@@ -214,17 +207,15 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                           Navigator.pushReplacement(
                             context,
                             PageRouteBuilder(
-                              pageBuilder: (_, __, ___) =>
-                              const HomeScreen(),
-                              transitionsBuilder:
-                                  (_, animation, __, child) {
+                              pageBuilder: (_, __, ___) => const HomeScreen(),
+                              transitionsBuilder: (_, animation, __, child) {
                                 return FadeTransition(
                                   opacity: animation,
                                   child: child,
                                 );
                               },
                               transitionDuration:
-                              const Duration(milliseconds: 800),
+                                  const Duration(milliseconds: 800),
                             ),
                           );
                         },

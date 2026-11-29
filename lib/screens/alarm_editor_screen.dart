@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../models/alarm_model.dart';
 import '../services/alarm_storage_service.dart';
 import '../services/notification_service.dart';
@@ -7,177 +8,377 @@ import '../main.dart';
 
 class AlarmEditorScreen extends StatefulWidget {
   final AlarmModel? existingAlarm;
-  const AlarmEditorScreen({super.key, this.existingAlarm});
+
+  const AlarmEditorScreen({
+    super.key,
+    this.existingAlarm,
+  });
+
   @override
   State<AlarmEditorScreen> createState() => _AlarmEditorScreenState();
 }
 
 class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
   TimeOfDay time = const TimeOfDay(hour: 6, minute: 30);
+
   String domain = 'Islamic';
   String label = 'Morning Reflection';
   String soundId = 'gentle_chimes';
-  String? customSoundPath, customSoundName;
+
+  String? customSoundPath;
+  String? customSoundName;
+
   List<int> repeatDays = [];
+
   bool _isSaving = false;
 
-  final storage = AlarmStorageService();
+  final AlarmStorageService storage = AlarmStorageService();
 
   @override
   void initState() {
     super.initState();
-    if (widget.existingAlarm != null) {
-      time = widget.existingAlarm!.time;
-      domain = widget.existingAlarm!.domain;
-      label = widget.existingAlarm!.label;
-      soundId = widget.existingAlarm!.soundId;
-      customSoundPath = widget.existingAlarm!.customSoundPath;
-      customSoundName = widget.existingAlarm!.customSoundName;
-      repeatDays = List.from(widget.existingAlarm!.repeatDays);
+
+    final alarm = widget.existingAlarm;
+
+    if (alarm != null) {
+      time = alarm.time;
+      domain = alarm.domain;
+      label = alarm.label;
+      soundId = alarm.soundId;
+      customSoundPath = alarm.customSoundPath;
+      customSoundName = alarm.customSoundName;
+      repeatDays = List<int>.from(alarm.repeatDays);
     }
   }
 
   Future<void> _save() async {
     if (_isSaving) return;
-    setState(() => _isSaving = true);
 
-    final hasPermission = await NotificationService.instance.requestPermissions();
-    if (!hasPermission) {
-      if (mounted) {
-        setState(() => _isSaving = false);
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please enable Notification and Alarm permissions in settings.')));
-      }
-      return;
-    }
+    setState(() {
+      _isSaving = true;
+    });
 
     try {
+      final hasPermission =
+          await NotificationService.instance.requestPermissions();
+
+      if (!hasPermission) {
+        throw StateError(
+          'Please enable notification and exact alarm permissions.',
+        );
+      }
+
+      final alarmId = widget.existingAlarm?.id ??
+          DateTime.now().millisecondsSinceEpoch % 100000;
+
       final alarms = await storage.loadAlarms();
+
       final newAlarm = AlarmModel(
-        id: widget.existingAlarm?.id ?? DateTime.now().millisecondsSinceEpoch % 100000,
-        time: time, label: label, repeatDays: repeatDays,
-        domain: domain, soundId: soundId, customSoundPath: customSoundPath, customSoundName: customSoundName,
+        id: alarmId,
+        time: time,
+        label: label.trim(),
+        repeatDays: List<int>.from(repeatDays),
+        domain: domain,
+        soundId: soundId,
+        customSoundPath: customSoundPath,
+        customSoundName: customSoundName,
       );
-      if (widget.existingAlarm != null) {
-        int index = alarms.indexWhere((e) => e['id'] == newAlarm.id);
-        if (index != -1) alarms[index] = newAlarm.toMap();
+
+      // Save the alarm details locally.
+      final index = alarms.indexWhere(
+        (alarm) => alarm['id'] == alarmId,
+      );
+
+      if (index != -1) {
+        alarms[index] = newAlarm.toMap();
       } else {
         alarms.add(newAlarm.toMap());
       }
+
       await storage.saveAlarms(alarms);
+
+      // Schedule the actual notification.
       await NotificationService.instance.schedule(
-        id: newAlarm.id, hour: time.hour, minute: time.minute, domain: domain,
-        soundId: soundId, label: label, customSoundPath: customSoundPath, repeatDays: repeatDays,
+        id: alarmId,
+        hour: time.hour,
+        minute: time.minute,
+        domain: domain,
+        soundId: soundId,
+        label: label.trim(),
+        customSoundPath: customSoundPath,
+        repeatDays: List<int>.from(repeatDays),
       );
-      if (mounted) Navigator.pop(context);
+
+      if (!mounted) return;
+
+      Navigator.pop(context);
     } catch (e) {
-      if (mounted) {
-        setState(() => _isSaving = false);
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error saving alarm: $e')));
-      }
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Error saving alarm: $e'),
+        ),
+      );
+
+      setState(() {
+        _isSaving = false;
+      });
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(widget.existingAlarm == null ? "New Alarm" : "Edit Alarm")),
+      appBar: AppBar(
+        title: Text(
+          widget.existingAlarm == null ? 'New Alarm' : 'Edit Alarm',
+        ),
+      ),
       body: SafeArea(
         child: Column(
           children: [
-            // SCROLLABLE CONTENT
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(24, 24, 24, 10),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text("Set time", style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 16)),
+                    const Text(
+                      'Set time',
+                      style: TextStyle(
+                        color: AppColors.textMuted,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                     const SizedBox(height: 10),
                     GestureDetector(
                       onTap: () async {
-                        final t = await showTimePicker(context: context, initialTime: time);
-                        if (t != null) setState(() => time = t);
+                        final selectedTime = await showTimePicker(
+                          context: context,
+                          initialTime: time,
+                        );
+
+                        if (selectedTime != null && mounted) {
+                          setState(() {
+                            time = selectedTime;
+                          });
+                        }
                       },
                       child: Container(
-                        padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 20),
-                        decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(20), border: Border.all(color: AppColors.primary.withValues(alpha: 0.3))),
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 20,
+                          horizontal: 20,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.surface,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: AppColors.primary.withValues(alpha: 0.3),
+                          ),
+                        ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(time.hourOfPeriod == 0 ? '12' : time.hourOfPeriod.toString().padLeft(2, '0'), style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: AppColors.textWhite)),
-                            const Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: Text(":", style: TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: AppColors.textWhite))),
-                            Text(time.minute.toString().padLeft(2, '0'), style: const TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: AppColors.textWhite)),
+                            Text(
+                              time.hourOfPeriod == 0
+                                  ? '12'
+                                  : time.hourOfPeriod
+                                      .toString()
+                                      .padLeft(2, '0'),
+                              style: const TextStyle(
+                                fontSize: 42,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textWhite,
+                              ),
+                            ),
+                            const Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 10),
+                              child: Text(
+                                ':',
+                                style: TextStyle(
+                                  fontSize: 42,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppColors.textWhite,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              time.minute.toString().padLeft(2, '0'),
+                              style: const TextStyle(
+                                fontSize: 42,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textWhite,
+                              ),
+                            ),
                             const SizedBox(width: 20),
                             Column(
                               children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                                  decoration: BoxDecoration(color: time.period == DayPeriod.am ? AppColors.primary : Colors.transparent, borderRadius: BorderRadius.circular(6)),
-                                  child: Text("AM", style: TextStyle(fontWeight: FontWeight.bold, color: time.period == DayPeriod.am ? Colors.white : Colors.grey)),
+                                _periodChip(
+                                  'AM',
+                                  time.period == DayPeriod.am,
                                 ),
                                 const SizedBox(height: 4),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                                  decoration: BoxDecoration(color: time.period == DayPeriod.pm ? AppColors.primary : Colors.transparent, borderRadius: BorderRadius.circular(6)),
-                                  child: Text("PM", style: TextStyle(fontWeight: FontWeight.bold, color: time.period == DayPeriod.pm ? Colors.white : Colors.grey)),
+                                _periodChip(
+                                  'PM',
+                                  time.period == DayPeriod.pm,
                                 ),
                               ],
-                            )
+                            ),
                           ],
                         ),
                       ),
                     ),
                     const SizedBox(height: 30),
-                    const Text("Domain", style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 16)),
+                    const Text(
+                      'Domain',
+                      style: TextStyle(
+                        color: AppColors.textMuted,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                     const SizedBox(height: 10),
                     GridView.count(
-                      crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
-                      crossAxisSpacing: 12, mainAxisSpacing: 12, childAspectRatio: 2.5,
+                      crossAxisCount: 2,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      crossAxisSpacing: 12,
+                      mainAxisSpacing: 12,
+                      childAspectRatio: 2.5,
                       children: [
-                        _domainBtn('Islamic', Icons.nightlight_round),
-                        _domainBtn('Motivation', Icons.bolt),
-                        _domainBtn('Sports', Icons.sports_basketball),
-                        _domainBtn('More', Icons.more_horiz),
+                        _domainBtn(
+                          'Islamic',
+                          Icons.nightlight_round,
+                        ),
+                        _domainBtn(
+                          'Motivation',
+                          Icons.bolt,
+                        ),
+                        _domainBtn(
+                          'Sports',
+                          Icons.sports_basketball,
+                        ),
+                        _domainBtn(
+                          'More',
+                          Icons.more_horiz,
+                        ),
                       ],
                     ),
                     const SizedBox(height: 30),
-                    const Text("Repeat", style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 16)),
+                    const Text(
+                      'Repeat',
+                      style: TextStyle(
+                        color: AppColors.textMuted,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                     const SizedBox(height: 10),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: List.generate(7, (i) {
-                        final days = ['M','T','W','T','F','S','S'];
-                        final isSel = repeatDays.contains(i);
+                        const days = [
+                          'M',
+                          'T',
+                          'W',
+                          'T',
+                          'F',
+                          'S',
+                          'S',
+                        ];
+
+                        final isSelected = repeatDays.contains(i);
+
                         return GestureDetector(
-                          onTap: () => setState(() { isSel ? repeatDays.remove(i) : repeatDays.add(i); }),
+                          onTap: () {
+                            setState(() {
+                              if (isSelected) {
+                                repeatDays.remove(i);
+                              } else {
+                                repeatDays.add(i);
+                              }
+                            });
+                          },
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 200),
-                            width: 40, height: 40,
+                            width: 40,
+                            height: 40,
                             decoration: BoxDecoration(
-                              color: isSel ? AppColors.primary : AppColors.surface,
+                              color: isSelected
+                                  ? AppColors.primary
+                                  : AppColors.surface,
                               shape: BoxShape.circle,
-                              border: Border.all(color: isSel ? AppColors.primary : AppColors.textMuted.withValues(alpha: 0.3)),
+                              border: Border.all(
+                                color: isSelected
+                                    ? AppColors.primary
+                                    : AppColors.textMuted
+                                        .withValues(alpha: 0.3),
+                              ),
                             ),
                             alignment: Alignment.center,
-                            child: Text(days[i], style: TextStyle(color: isSel ? Colors.white : AppColors.textMuted, fontWeight: FontWeight.bold)),
+                            child: Text(
+                              days[i],
+                              style: TextStyle(
+                                color: isSelected
+                                    ? Colors.white
+                                    : AppColors.textMuted,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
                         );
                       }),
                     ),
                     const SizedBox(height: 30),
-                    const Text("Sound", style: TextStyle(color: AppColors.textMuted, fontWeight: FontWeight.bold, fontSize: 16)),
+                    const Text(
+                      'Sound',
+                      style: TextStyle(
+                        color: AppColors.textMuted,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
+                    ),
                     const SizedBox(height: 10),
                     ListTile(
                       tileColor: AppColors.surface,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: AppColors.primary.withValues(alpha: 0.3))),
-                      leading: const Icon(Icons.music_note, color: AppColors.textWhite),
-                      title: Text(customSoundName ?? soundId.replaceAll('_', ' ').toUpperCase(), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.textWhite)),
-                      trailing: const Icon(Icons.chevron_right, color: AppColors.textMuted),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(
+                          color: AppColors.primary.withValues(alpha: 0.3),
+                        ),
+                      ),
+                      leading: const Icon(
+                        Icons.music_note,
+                        color: AppColors.textWhite,
+                      ),
+                      title: Text(
+                        customSoundName ??
+                            soundId.replaceAll('_', ' ').toUpperCase(),
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.textWhite,
+                        ),
+                      ),
+                      trailing: const Icon(
+                        Icons.chevron_right,
+                        color: AppColors.textMuted,
+                      ),
                       onTap: () async {
-                        final result = await Navigator.push<Map<String, String>>(
-                          context, MaterialPageRoute(builder: (_) => SoundSelectionScreen(currentSound: soundId, currentCustomPath: customSoundPath, currentCustomName: customSoundName)),
+                        final result =
+                            await Navigator.push<Map<String, String>>(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => SoundSelectionScreen(
+                              currentSound: soundId,
+                              currentCustomPath: customSoundPath,
+                              currentCustomName: customSoundName,
+                            ),
+                          ),
                         );
-                        if (result != null) {
+
+                        if (result != null && mounted) {
                           setState(() {
                             soundId = result['id']!;
                             customSoundPath = result['path'];
@@ -190,10 +391,10 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                 ),
               ),
             ),
-            // FIXED SAVE BUTTON (Keyboard ke saath adjust hoga)
             Padding(
               padding: EdgeInsets.only(
-                left: 24, right: 24,
+                left: 24,
+                right: 24,
                 bottom: MediaQuery.of(context).viewInsets.bottom + 16,
                 top: 8,
               ),
@@ -203,8 +404,10 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                 child: ElevatedButton(
                   onPressed: _isSaving ? null : _save,
                   child: _isSaving
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text("SAVE ALARM"),
+                      ? const CircularProgressIndicator(
+                          color: Colors.white,
+                        )
+                      : const Text('SAVE ALARM'),
                 ),
               ),
             ),
@@ -214,23 +417,62 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
     );
   }
 
+  Widget _periodChip(String text, bool selected) {
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 4,
+      ),
+      decoration: BoxDecoration(
+        color: selected ? AppColors.primary : Colors.transparent,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontWeight: FontWeight.bold,
+          color: selected ? Colors.white : Colors.grey,
+        ),
+      ),
+    );
+  }
+
   Widget _domainBtn(String title, IconData icon) {
-    final isSel = domain == title;
+    final isSelected = domain == title;
+
     return GestureDetector(
-      onTap: () => setState(() => domain = title),
+      onTap: () {
+        setState(() {
+          domain = title;
+        });
+      },
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         decoration: BoxDecoration(
-          color: isSel ? AppColors.primary : AppColors.surface,
+          color: isSelected ? AppColors.primary : AppColors.surface,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: isSel ? AppColors.primary : AppColors.textMuted.withValues(alpha: 0.3)),
+          border: Border.all(
+            color: isSelected
+                ? AppColors.primary
+                : AppColors.textMuted.withValues(alpha: 0.3),
+          ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: isSel ? Colors.white : AppColors.textMuted, size: 20),
+            Icon(
+              icon,
+              color: isSelected ? Colors.white : AppColors.textMuted,
+              size: 20,
+            ),
             const SizedBox(width: 8),
-            Text(title, style: TextStyle(color: isSel ? Colors.white : AppColors.textMuted, fontWeight: isSel ? FontWeight.bold : FontWeight.normal)),
+            Text(
+              title,
+              style: TextStyle(
+                color: isSelected ? Colors.white : AppColors.textMuted,
+                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+              ),
+            ),
           ],
         ),
       ),

@@ -74,7 +74,7 @@ class _AlarmRingingScreenState extends State<AlarmRingingScreen> {
               const SizedBox(height: 20),
               Container(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                 decoration: BoxDecoration(
                     color: AppColors.primary,
                     borderRadius: BorderRadius.circular(30)),
@@ -98,18 +98,17 @@ class _AlarmRingingScreenState extends State<AlarmRingingScreen> {
                   onPressed: (isLoading || passage == null)
                       ? null
                       : () {
-                    Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => PassageScreen(
-                              passage: passage!,
-                              domain: widget.domain,
-                              soundId: widget.soundId,
-                              customSoundPath:
-                              widget.customSoundPath,
-                              label: widget.label,
-                            )));
-                  },
+                          Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (_) => PassageScreen(
+                                        passage: passage!,
+                                        domain: widget.domain,
+                                        soundId: widget.soundId,
+                                        customSoundPath: widget.customSoundPath,
+                                        label: widget.label,
+                                      )));
+                        },
                   child: isLoading
                       ? const CircularProgressIndicator(color: Colors.white)
                       : const Text("CONTINUE TO PASSAGE"),

@@ -20,34 +20,54 @@ class AlarmDismissedScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                     color: AppColors.surface,
                     shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.primary, width: 2)
-                ),
-                child: const Icon(Icons.check, size: 80, color: AppColors.textWhite),
+                    border: Border.all(color: AppColors.primary, width: 2)),
+                child: const Icon(Icons.check,
+                    size: 80, color: AppColors.textWhite),
               ),
               const SizedBox(height: 40),
-              const Text("Alarm Dismissed", style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: AppColors.textWhite, letterSpacing: 1.5)),
+              const Text("Alarm Dismissed",
+                  style: TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textWhite,
+                      letterSpacing: 1.5)),
               const SizedBox(height: 15),
-              const Text("You read and understood today's passage.\nHave a focused and blessed morning.", textAlign: TextAlign.center, style: TextStyle(color: AppColors.textMuted, fontSize: 16, height: 1.5)),
+              const Text(
+                  "You read and understood today's passage.\nHave a focused and blessed morning.",
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                      color: AppColors.textMuted, fontSize: 16, height: 1.5)),
               const SizedBox(height: 50),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
                 decoration: BoxDecoration(
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: AppColors.primary.withValues(alpha: 0.3))
-                ),
+                    border: Border.all(
+                        color: AppColors.primary.withValues(alpha: 0.3))),
                 child: Column(
                   children: [
-                    Text("$attempts", style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold, color: AppColors.textWhite)),
-                    const Text("Attempts", style: TextStyle(color: AppColors.textMuted, fontSize: 14, letterSpacing: 1.2)),
+                    Text("$attempts",
+                        style: const TextStyle(
+                            fontSize: 40,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.textWhite)),
+                    const Text("Attempts",
+                        style: TextStyle(
+                            color: AppColors.textMuted,
+                            fontSize: 14,
+                            letterSpacing: 1.2)),
                   ],
                 ),
               ),
               const SizedBox(height: 60),
               SizedBox(
-                width: double.infinity, height: 60,
+                width: double.infinity,
+                height: 60,
                 child: ElevatedButton(
-                  onPressed: () => Navigator.popUntil(context, (route) => route.isFirst),
+                  onPressed: () =>
+                      Navigator.popUntil(context, (route) => route.isFirst),
                   child: const Text("BACK TO ALARMS"),
                 ),
               )

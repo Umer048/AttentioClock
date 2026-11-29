@@ -19,7 +19,6 @@ dependencies:
   path_provider: ^2.1.6
   flutter_volume_controller: ^2.0.2
   app_settings: ^9.0.1
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -27,19 +26,19 @@ dev_dependencies:
   flutter_launcher_icons: ^0.13.1
 
 flutter:
-  uses-material-design: true  # YEH ZAROORI HAI - Icons ke liye
+  uses-material-design: true
   assets:
     - assets/data/islamic/passages.json
     - assets/data/motivation/passages.json
     - assets/data/sports/passages.json
     - assets/sounds/
 
-# ICON SETTINGS - LOGO CROP NAHI HOGA
 flutter_launcher_icons:
   android: "launcher_icon"
   ios: true
-  image_path: "app_logo.png"
+  image_path: "app_logo_square.png"
   min_sdk_android: 21
   adaptive_icon_background: "#1A0408"
-  adaptive_icon_foreground: "app_logo.png"
-  adaptive_icon_foreground_inset: 16
+  adaptive_icon_foreground: "app_logo_square.png"
+  adaptive_icon_foreground_inset: 0
+  remove_alpha_ios: true

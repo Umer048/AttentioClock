@@ -77,7 +77,7 @@ class _PassageScreenState extends State<PassageScreen> {
             children: [
               Container(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                    const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                 decoration: BoxDecoration(
                     color: AppColors.primary,
                     borderRadius: BorderRadius.circular(30)),
@@ -118,12 +118,12 @@ class _PassageScreenState extends State<PassageScreen> {
                         context,
                         MaterialPageRoute(
                             builder: (_) => QuizScreen(
-                              passage: widget.passage,
-                              domain: widget.domain,
-                              soundId: widget.soundId,
-                              customSoundPath: widget.customSoundPath,
-                              label: widget.label,
-                            )));
+                                  passage: widget.passage,
+                                  domain: widget.domain,
+                                  soundId: widget.soundId,
+                                  customSoundPath: widget.customSoundPath,
+                                  label: widget.label,
+                                )));
                   },
                   child: const Text("CONTINUE TO QUIZ"),
                 ),

@@ -61,7 +61,8 @@ class _AlarmSessionScreenState extends State<AlarmSessionScreen> {
     try {
       await _audioPlayer.setReleaseMode(ReleaseMode.loop);
 
-      if (widget.customSoundPath != null && widget.customSoundPath!.isNotEmpty) {
+      if (widget.customSoundPath != null &&
+          widget.customSoundPath!.isNotEmpty) {
         if (await File(widget.customSoundPath!).exists()) {
           await _audioPlayer.play(DeviceFileSource(widget.customSoundPath!));
           return;
@@ -117,10 +118,11 @@ class _AlarmSessionScreenState extends State<AlarmSessionScreen> {
       backgroundColor: const Color(0xFFFAF9F6),
       body: SafeArea(
         child: _loading
-            ? const Center(child: CircularProgressIndicator(color: Colors.black))
+            ? const Center(
+                child: CircularProgressIndicator(color: Colors.black))
             : _passage == null
-            ? const Center(child: Text("Passage not found."))
-            : _buildContent(),
+                ? const Center(child: Text("Passage not found."))
+                : _buildContent(),
       ),
     );
   }
@@ -132,7 +134,11 @@ class _AlarmSessionScreenState extends State<AlarmSessionScreen> {
         child: Column(
           children: [
             const SizedBox(height: 30),
-            const Text("ALARM RINGING", style: TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.bold, letterSpacing: 1.5)),
+            const Text("ALARM RINGING",
+                style: TextStyle(
+                    color: Colors.blueAccent,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.5)),
             const SizedBox(height: 20),
             Expanded(
               child: Container(
@@ -142,7 +148,8 @@ class _AlarmSessionScreenState extends State<AlarmSessionScreen> {
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: SingleChildScrollView(
-                  child: Text('"${_passage!.body}"', style: const TextStyle(fontSize: 18, height: 1.6)),
+                  child: Text('"${_passage!.body}"',
+                      style: const TextStyle(fontSize: 18, height: 1.6)),
                 ),
               ),
             ),
@@ -154,9 +161,11 @@ class _AlarmSessionScreenState extends State<AlarmSessionScreen> {
                 onPressed: () => setState(() => _isQuizMode = true),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.black,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16)),
                 ),
-                child: const Text("Continue to quiz", style: TextStyle(color: Colors.white, fontSize: 16)),
+                child: const Text("Continue to quiz",
+                    style: TextStyle(color: Colors.white, fontSize: 16)),
               ),
             ),
           ],
@@ -171,9 +180,13 @@ class _AlarmSessionScreenState extends State<AlarmSessionScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 20),
-          const Text("Quick check", style: TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
+          const Text("Quick check",
+              style:
+                  TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
           const SizedBox(height: 10),
-          Text(q.question, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+          Text(q.question,
+              style:
+                  const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
           const SizedBox(height: 20),
           Expanded(
             child: ListView.builder(
@@ -199,16 +212,19 @@ class _AlarmSessionScreenState extends State<AlarmSessionScreen> {
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: Colors.grey.shade300),
                     ),
-                    child: Text(q.options[index], style: const TextStyle(fontSize: 16)),
+                    child: Text(q.options[index],
+                        style: const TextStyle(fontSize: 16)),
                   ),
                 );
               },
             ),
           ),
           if (_answerSubmitted && !_isCorrect)
-            const Text("Not quite. Here's a new passage...", style: TextStyle(color: Colors.red)),
+            const Text("Not quite. Here's a new passage...",
+                style: TextStyle(color: Colors.red)),
           if (_answerSubmitted && _isCorrect)
-            const Text("Correct — turning off alarm...", style: TextStyle(color: Colors.green)),
+            const Text("Correct — turning off alarm...",
+                style: TextStyle(color: Colors.green)),
         ],
       ),
     );

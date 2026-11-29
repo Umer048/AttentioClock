@@ -35,7 +35,8 @@ class AlarmModel {
     if (repeatDays.length == 7) return 'Every day';
 
     const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    final sortedDays = repeatDays.where((day) => day >= 0 && day < 7).toList()..sort();
+    final sortedDays = repeatDays.where((day) => day >= 0 && day < 7).toList()
+      ..sort();
     return sortedDays.map((day) => days[day]).join(' · ');
   }
 
@@ -58,7 +59,8 @@ class AlarmModel {
     final rawMinute = map['minute'];
     final id = rawId is num ? rawId.toInt() : int.parse('$rawId');
     final hour = rawHour is num ? rawHour.toInt() : int.parse('$rawHour');
-    final minute = rawMinute is num ? rawMinute.toInt() : int.parse('$rawMinute');
+    final minute =
+        rawMinute is num ? rawMinute.toInt() : int.parse('$rawMinute');
     final rawDays = map['repeatDays'] as List? ?? const [];
     final repeatDays = rawDays
         .whereType<num>()
@@ -73,7 +75,8 @@ class AlarmModel {
 
     return AlarmModel(
       id: id,
-      time: TimeOfDay(hour: hour.clamp(0, 23).toInt(), minute: minute.clamp(0, 59).toInt()),
+      time: TimeOfDay(
+          hour: hour.clamp(0, 23).toInt(), minute: minute.clamp(0, 59).toInt()),
       label: map['label'] as String? ?? '',
       repeatDays: repeatDays,
       enabled: map['enabled'] as bool? ?? true,

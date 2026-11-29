@@ -38,14 +38,13 @@ class PassageService {
         }
       }
 
-      int selectedIndex = availableIndices[Random().nextInt(availableIndices.length)];
+      int selectedIndex =
+          availableIndices[Random().nextInt(availableIndices.length)];
       seenIndices.add(selectedIndex.toString());
       await prefs.setStringList(key, seenIndices);
 
       return passages[selectedIndex];
-
     } catch (e) {
-
       const fallbackPath = 'assets/data/islamic/passages.json';
 
       final jsonString = await rootBundle.loadString(fallbackPath);

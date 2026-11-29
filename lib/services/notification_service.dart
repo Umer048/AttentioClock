@@ -5,29 +5,25 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
+/// Schedules exact Android notifications that launch the alarm activity using
+/// a full-screen intent. Android still controls whether full-screen launch is
+/// permitted (especially on Android 14+ and by device manufacturers).
 class NotificationService {
-  static final NotificationService instance = NotificationService._();
-
   NotificationService._();
 
+  static final NotificationService instance = NotificationService._();
+
   final FlutterLocalNotificationsPlugin _plugin =
-  FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlugin();
 
   bool _initialized = false;
+  static const String _channelId = 'attentio_alarm_channel_v6';
+  static const String _channelName = 'AttentioClock alarms';
 
-  static const String _channelId = 'attentio_alarm_channel_v3';
-  static const String _channelName = 'Attentio Alarms';
-
-  // FIX: this method was outside the class, so `_plugin` was not accessible.
-  AndroidFlutterLocalNotificationsPlugin? getAndroidPlugin() {
-    return _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-  }
-
-  Future<void> openNotificationSettings() async {
-    await init();
-    // app_settings package home_screen mein directly use ho raha hai
-  }
+  /// A repeating alarm needs a different OS notification ID for each weekday.
+  /// The original app alarm ID is kept in the payload and in local storage.
+  int _weekdayNotificationId(int alarmId, int weekdayIndex) =>
+      (alarmId * 8) + weekdayIndex + 1;
 
   Future<void> init({
     void Function(NotificationResponse)? onTap,
@@ -35,7 +31,6 @@ class NotificationService {
     if (_initialized) return;
 
     tz_data.initializeTimeZones();
-
     final timezoneInfo = await FlutterTimezone.getLocalTimezone();
     tz.setLocalLocation(tz.getLocation(timezoneInfo.identifier));
 
@@ -47,7 +42,6 @@ class NotificationService {
       settings,
       onDidReceiveNotificationResponse: onTap,
     );
-
     _initialized = true;
   }
 
@@ -58,11 +52,11 @@ class NotificationService {
 
   Future<bool> requestPermissions() async {
     await init();
-
-    final android = getAndroidPlugin();
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
     if (android == null) return false;
 
-    final notificationGranted = await android.requestNotificationsPermission();
+    final notificationsGranted = await android.requestNotificationsPermission();
 
     var exactGranted = await android.canScheduleExactNotifications();
     if (exactGranted != true) {
@@ -70,26 +64,23 @@ class NotificationService {
       exactGranted = await android.canScheduleExactNotifications();
     }
 
-    // Full Screen Intent Permission (Android 14+)
+    // On Android versions that support this API, ask the user to allow
+    // full-screen alarm notifications. The OS may still restrict this.
     await android.requestFullScreenIntentPermission();
 
-    return (notificationGranted ?? false) && (exactGranted == true);
+    return (notificationsGranted ?? false) && exactGranted == true;
   }
 
   Future<bool> canScheduleExactAlarms() async {
     await init();
-
-    final android = getAndroidPlugin();
+    final android = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
     if (android == null) return false;
 
     final notificationsEnabled = await android.areNotificationsEnabled();
     final exactAllowed = await android.canScheduleExactNotifications();
-
     return notificationsEnabled == true && exactAllowed == true;
   }
-
-  int _notificationId(int alarmId, int suffix) =>
-      alarmId + (suffix + 1) * 100000000;
 
   Future<void> schedule({
     required int id,
@@ -103,13 +94,24 @@ class NotificationService {
   }) async {
     await init();
 
+    if (hour < 0 || hour > 23 || minute < 0 || minute > 59) {
+      throw ArgumentError('Invalid alarm time: $hour:$minute');
+    }
+
     if (!await canScheduleExactAlarms()) {
       throw StateError(
-        'Android notification or exact-alarm permission is not enabled.',
+        'Notifications or exact-alarm permission is disabled. '
+        'Enable them in Android Settings and try again.',
       );
     }
 
     await cancel(id);
+
+    final validDays = repeatDays
+        .where((day) => day >= 0 && day <= 6)
+        .toSet()
+        .toList()
+      ..sort();
 
     final payload = jsonEncode({
       'id': id,
@@ -117,14 +119,15 @@ class NotificationService {
       'soundId': soundId,
       'label': label,
       'customSoundPath': customSoundPath,
-      'repeatDays': repeatDays,
+      'repeatDays': validDays,
     });
 
     const details = NotificationDetails(
       android: AndroidNotificationDetails(
         _channelId,
         _channelName,
-        channelDescription: 'AttentioClock learning alarm notifications',
+        channelDescription:
+            'Exact AttentioClock alarms and full-screen ringing screen',
         importance: Importance.max,
         priority: Priority.max,
         category: AndroidNotificationCategory.alarm,
@@ -134,19 +137,14 @@ class NotificationService {
         visibility: NotificationVisibility.public,
         autoCancel: true,
         ongoing: false,
+        showWhen: true,
       ),
     );
 
     final now = tz.TZDateTime.now(tz.local);
 
-    final validDays = repeatDays
-        .where((day) => day >= 0 && day <= 6)
-        .toSet()
-        .toList()
-      ..sort();
-
     if (validDays.isEmpty) {
-      var scheduledDate = tz.TZDateTime(
+      var next = tz.TZDateTime(
         tz.local,
         now.year,
         now.month,
@@ -154,27 +152,26 @@ class NotificationService {
         hour,
         minute,
       );
-
-      if (!scheduledDate.isAfter(now)) {
-        scheduledDate = scheduledDate.add(const Duration(days: 1));
+      if (!next.isAfter(now)) {
+        next = next.add(const Duration(days: 1));
       }
 
       await _plugin.zonedSchedule(
-        _notificationId(id, 7),
+        id,
         'AttentioClock',
         label.isEmpty ? 'Time to learn!' : label,
-        scheduledDate,
+        next,
         details,
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-        // Remove the next line if you use flutter_local_notifications 19+
         uiLocalNotificationDateInterpretation:
-        UILocalNotificationDateInterpretation.absoluteTime,
+            UILocalNotificationDateInterpretation.absoluteTime,
         payload: payload,
       );
-
       return;
     }
 
+    // AlarmModel uses Monday=0 ... Sunday=6. DateTime.weekday uses
+    // Monday=1 ... Sunday=7.
     for (final dayIndex in validDays) {
       final targetWeekday = dayIndex + 1;
       tz.TZDateTime? nextOccurrence;
@@ -188,7 +185,6 @@ class NotificationService {
           hour,
           minute,
         );
-
         if (candidate.weekday == targetWeekday && candidate.isAfter(now)) {
           nextOccurrence = candidate;
           break;
@@ -198,26 +194,73 @@ class NotificationService {
       if (nextOccurrence == null) continue;
 
       await _plugin.zonedSchedule(
-        _notificationId(id, dayIndex),
+        _weekdayNotificationId(id, dayIndex),
         'AttentioClock',
         label.isEmpty ? 'Time to learn!' : label,
         nextOccurrence,
         details,
         androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-        // Remove the next line if you use flutter_local_notifications 19+
         uiLocalNotificationDateInterpretation:
-        UILocalNotificationDateInterpretation.absoluteTime,
+            UILocalNotificationDateInterpretation.absoluteTime,
         matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
         payload: payload,
       );
     }
   }
 
+  Future<void> showFullScreenNotification({
+    required int id,
+    required String domain,
+    required String soundId,
+    required String label,
+    String? customSoundPath,
+  }) async {
+    await init();
+    final payload = jsonEncode({
+      'id': id,
+      'domain': domain,
+      'soundId': soundId,
+      'label': label,
+      'customSoundPath': customSoundPath,
+    });
+
+    const details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        _channelId,
+        _channelName,
+        channelDescription: 'AttentioClock alarm ringing',
+        importance: Importance.max,
+        priority: Priority.max,
+        category: AndroidNotificationCategory.alarm,
+        fullScreenIntent: true,
+        playSound: true,
+        enableVibration: true,
+        visibility: NotificationVisibility.public,
+        autoCancel: true,
+        ongoing: false,
+      ),
+    );
+
+    await _plugin.show(
+      id,
+      'AttentioClock',
+      label.isEmpty ? 'Time to learn!' : label,
+      details,
+      payload: payload,
+    );
+  }
+
   Future<void> cancel(int id) async {
     await init();
     await _plugin.cancel(id);
-    for (var suffix = 0; suffix <= 7; suffix++) {
-      await _plugin.cancel(_notificationId(id, suffix));
+    // Cancel every weekday slot too; this is harmless for one-time alarms.
+    for (var day = 0; day < 7; day++) {
+      await _plugin.cancel(_weekdayNotificationId(id, day));
     }
+  }
+
+  Future<void> cancelAll() async {
+    await init();
+    await _plugin.cancelAll();
   }
 }

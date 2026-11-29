@@ -4,14 +4,20 @@ class Passage {
   final String body;
   final List<PassageQuestion> questions;
 
-  Passage({required this.id, required this.title, required this.body, required this.questions});
+  Passage(
+      {required this.id,
+      required this.title,
+      required this.body,
+      required this.questions});
 
   factory Passage.fromJson(Map<String, dynamic> json) {
     return Passage(
       id: json['id'] ?? '',
       title: json['title'] ?? '',
       body: json['body'] ?? '',
-      questions: (json['questions'] as List? ?? []).map((q) => PassageQuestion.fromJson(q)).toList(),
+      questions: (json['questions'] as List? ?? [])
+          .map((q) => PassageQuestion.fromJson(q))
+          .toList(),
     );
   }
 }
@@ -24,8 +30,11 @@ class PassageQuestion {
   final List<String> references;
 
   PassageQuestion({
-    required this.question, required this.options, required this.correctIndex,
-    required this.explanation, required this.references,
+    required this.question,
+    required this.options,
+    required this.correctIndex,
+    required this.explanation,
+    required this.references,
   });
 
   factory PassageQuestion.fromJson(Map<String, dynamic> json) {
