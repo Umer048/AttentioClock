@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import '../models/alarm_model.dart';
@@ -51,6 +52,28 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
     }
   }
 
+  int _generateUniqueAlarmId(List<Map<String, dynamic>> alarms) {
+    final usedIds = alarms
+        .map((alarm) => alarm['id'])
+        .whereType<num>()
+        .map((id) => id.toInt())
+        .toSet();
+
+    var candidate = DateTime.now().millisecondsSinceEpoch % 100000;
+
+    if (candidate <= 0) candidate = 1;
+
+    while (usedIds.contains(candidate)) {
+      candidate++;
+
+      if (candidate > 99999) {
+        candidate = 1;
+      }
+    }
+
+    return candidate;
+  }
+
   Future<void> _save() async {
     if (_isSaving) return;
 
@@ -59,34 +82,41 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
     });
 
     try {
-      final hasPermission =
-          await NotificationService.instance.requestPermissions();
-
-      if (!hasPermission) {
-        throw StateError(
-          'Please enable notification and exact alarm permissions.',
-        );
-      }
+      final alarms = await storage.loadAlarms();
 
       final alarmId = widget.existingAlarm?.id ??
-          DateTime.now().millisecondsSinceEpoch % 100000;
+          _generateUniqueAlarmId(alarms);
 
-      final alarms = await storage.loadAlarms();
+      // Editing an alarm preserves its existing enabled/disabled state.
+      // A newly created alarm is enabled by default.
+      final bool isEnabled =
+          widget.existingAlarm?.enabled ?? true;
+
+      if (isEnabled) {
+        final hasPermission =
+        await NotificationService.instance.requestPermissions();
+
+        if (!hasPermission) {
+          throw StateError(
+            'Please enable notification and exact alarm permissions.',
+          );
+        }
+      }
 
       final newAlarm = AlarmModel(
         id: alarmId,
         time: time,
         label: label.trim(),
         repeatDays: List<int>.from(repeatDays),
+        enabled: isEnabled,
         domain: domain,
         soundId: soundId,
         customSoundPath: customSoundPath,
         customSoundName: customSoundName,
       );
 
-      // Save the alarm details locally.
       final index = alarms.indexWhere(
-        (alarm) => alarm['id'] == alarmId,
+            (alarm) => alarm['id'] == alarmId,
       );
 
       if (index != -1) {
@@ -97,17 +127,20 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
 
       await storage.saveAlarms(alarms);
 
-      // Schedule the actual notification.
-      await NotificationService.instance.schedule(
-        id: alarmId,
-        hour: time.hour,
-        minute: time.minute,
-        domain: domain,
-        soundId: soundId,
-        label: label.trim(),
-        customSoundPath: customSoundPath,
-        repeatDays: List<int>.from(repeatDays),
-      );
+      if (newAlarm.enabled) {
+        await NotificationService.instance.schedule(
+          id: alarmId,
+          hour: time.hour,
+          minute: time.minute,
+          domain: domain,
+          soundId: soundId,
+          label: label.trim(),
+          customSoundPath: customSoundPath,
+          repeatDays: List<int>.from(repeatDays),
+        );
+      } else {
+        await NotificationService.instance.cancel(alarmId);
+      }
 
       if (!mounted) return;
 
@@ -153,6 +186,7 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                       ),
                     ),
                     const SizedBox(height: 10),
+
                     GestureDetector(
                       onTap: () async {
                         final selectedTime = await showTimePicker(
@@ -185,8 +219,8 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                               time.hourOfPeriod == 0
                                   ? '12'
                                   : time.hourOfPeriod
-                                      .toString()
-                                      .padLeft(2, '0'),
+                                  .toString()
+                                  .padLeft(2, '0'),
                               style: const TextStyle(
                                 fontSize: 42,
                                 fontWeight: FontWeight.bold,
@@ -230,7 +264,9 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                         ),
                       ),
                     ),
+
                     const SizedBox(height: 30),
+
                     const Text(
                       'Domain',
                       style: TextStyle(
@@ -240,6 +276,7 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                       ),
                     ),
                     const SizedBox(height: 10),
+
                     GridView.count(
                       crossAxisCount: 2,
                       shrinkWrap: true,
@@ -248,25 +285,15 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                       mainAxisSpacing: 12,
                       childAspectRatio: 2.5,
                       children: [
-                        _domainBtn(
-                          'Islamic',
-                          Icons.nightlight_round,
-                        ),
-                        _domainBtn(
-                          'Motivation',
-                          Icons.bolt,
-                        ),
-                        _domainBtn(
-                          'Sports',
-                          Icons.sports_basketball,
-                        ),
-                        _domainBtn(
-                          'More',
-                          Icons.more_horiz,
-                        ),
+                        _domainBtn('Islamic', Icons.nightlight_round),
+                        _domainBtn('Motivation', Icons.bolt),
+                        _domainBtn('Sports', Icons.sports_basketball),
+                        _domainBtn('More', Icons.more_horiz),
                       ],
                     ),
+
                     const SizedBox(height: 30),
+
                     const Text(
                       'Repeat',
                       style: TextStyle(
@@ -276,18 +303,11 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                       ),
                     ),
                     const SizedBox(height: 10),
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: List.generate(7, (i) {
-                        const days = [
-                          'M',
-                          'T',
-                          'W',
-                          'T',
-                          'F',
-                          'S',
-                          'S',
-                        ];
+                        const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
                         final isSelected = repeatDays.contains(i);
 
@@ -313,8 +333,9 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                               border: Border.all(
                                 color: isSelected
                                     ? AppColors.primary
-                                    : AppColors.textMuted
-                                        .withValues(alpha: 0.3),
+                                    : AppColors.textMuted.withValues(
+                                  alpha: 0.3,
+                                ),
                               ),
                             ),
                             alignment: Alignment.center,
@@ -331,7 +352,9 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                         );
                       }),
                     ),
+
                     const SizedBox(height: 30),
+
                     const Text(
                       'Sound',
                       style: TextStyle(
@@ -341,6 +364,7 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                       ),
                     ),
                     const SizedBox(height: 10),
+
                     ListTile(
                       tileColor: AppColors.surface,
                       shape: RoundedRectangleBorder(
@@ -367,7 +391,7 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                       ),
                       onTap: () async {
                         final result =
-                            await Navigator.push<Map<String, String>>(
+                        await Navigator.push<Map<String, String>>(
                           context,
                           MaterialPageRoute(
                             builder: (_) => SoundSelectionScreen(
@@ -391,6 +415,7 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                 ),
               ),
             ),
+
             Padding(
               padding: EdgeInsets.only(
                 left: 24,
@@ -405,8 +430,8 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
                   onPressed: _isSaving ? null : _save,
                   child: _isSaving
                       ? const CircularProgressIndicator(
-                          color: Colors.white,
-                        )
+                    color: Colors.white,
+                  )
                       : const Text('SAVE ALARM'),
                 ),
               ),
@@ -470,7 +495,8 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
               title,
               style: TextStyle(
                 color: isSelected ? Colors.white : AppColors.textMuted,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                fontWeight:
+                isSelected ? FontWeight.bold : FontWeight.normal,
               ),
             ),
           ],

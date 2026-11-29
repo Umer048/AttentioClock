@@ -1,11 +1,15 @@
+
 import 'dart:async';
+
 import 'package:flutter/material.dart';
+
 import '../models/passage.dart';
 import '../services/audio_service.dart';
 import 'quiz_screen.dart';
 import '../main.dart';
 
 class PassageScreen extends StatefulWidget {
+  final int alarmId;
   final Passage passage;
   final String domain;
   final String soundId;
@@ -14,6 +18,7 @@ class PassageScreen extends StatefulWidget {
 
   const PassageScreen({
     super.key,
+    required this.alarmId,
     required this.passage,
     required this.domain,
     required this.soundId,
@@ -28,25 +33,88 @@ class PassageScreen extends StatefulWidget {
 class _PassageScreenState extends State<PassageScreen> {
   int _secondsRemaining = 120;
   Timer? _timer;
+  bool _isNavigating = false;
 
   @override
   void initState() {
     super.initState();
-    AudioService.instance.muteAudio();
-    _startTimer();
+    _muteAndStartTimer();
+  }
+
+  Future<void> _muteAndStartTimer() async {
+    try {
+      await AudioService.instance.muteAudio();
+    } catch (e) {
+      debugPrint('Audio mute error: $e');
+    }
+
+    if (mounted && !_isNavigating) {
+      _startTimer();
+    }
   }
 
   void _startTimer() {
-    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-      if (!mounted) return;
-      if (_secondsRemaining > 0) {
-        setState(() => _secondsRemaining--);
-      } else {
-        _timer?.cancel();
-        AudioService.instance.resumeVolume();
-        Navigator.pop(context);
-      }
-    });
+    _timer = Timer.periodic(
+      const Duration(seconds: 1),
+          (timer) {
+        if (!mounted || _isNavigating) {
+          timer.cancel();
+          return;
+        }
+
+        if (_secondsRemaining > 0) {
+          setState(() {
+            _secondsRemaining--;
+          });
+        } else {
+          timer.cancel();
+          _returnToRingingScreen();
+        }
+      },
+    );
+  }
+
+  Future<void> _returnToRingingScreen() async {
+    if (_isNavigating) return;
+    _isNavigating = true;
+
+    try {
+      await AudioService.instance.resumeVolume();
+    } catch (e) {
+      debugPrint('Audio resume error: $e');
+    }
+
+    if (mounted) {
+      Navigator.pop(context);
+    }
+  }
+
+  Future<void> _continueToQuiz() async {
+    if (_isNavigating) return;
+    _isNavigating = true;
+    _timer?.cancel();
+
+    try {
+      await AudioService.instance.resumeVolume();
+    } catch (e) {
+      debugPrint('Audio resume error: $e');
+    }
+
+    if (!mounted) return;
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => QuizScreen(
+          alarmId: widget.alarmId,
+          passage: widget.passage,
+          domain: widget.domain,
+          soundId: widget.soundId,
+          customSoundPath: widget.customSoundPath,
+          label: widget.label,
+        ),
+      ),
+    );
   }
 
   @override
@@ -57,17 +125,24 @@ class _PassageScreenState extends State<PassageScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final minutes = (_secondsRemaining ~/ 60).toString().padLeft(2, '0');
-    final seconds = (_secondsRemaining % 60).toString().padLeft(2, '0');
+    final minutes =
+    (_secondsRemaining ~/ 60).toString().padLeft(2, '0');
+    final seconds =
+    (_secondsRemaining % 60).toString().padLeft(2, '0');
 
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text("$minutes:$seconds",
-            style: TextStyle(
-                color: _secondsRemaining <= 10 ? Colors.red : AppColors.primary,
-                fontWeight: FontWeight.bold,
-                fontSize: 20)),
+        title: Text(
+          '$minutes:$seconds',
+          style: TextStyle(
+            color: _secondsRemaining <= 10
+                ? Colors.red
+                : AppColors.primary,
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+          ),
+        ),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -76,16 +151,22 @@ class _PassageScreenState extends State<PassageScreen> {
           child: Column(
             children: [
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(30)),
-                child: Text("${widget.domain.toUpperCase()} READING",
-                    style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 1.5)),
+                  color: AppColors.primary,
+                  borderRadius: BorderRadius.circular(30),
+                ),
+                child: Text(
+                  '${widget.domain.toUpperCase()} READING',
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 1.5,
+                  ),
+                ),
               ),
               const SizedBox(height: 20),
               Expanded(
@@ -96,14 +177,18 @@ class _PassageScreenState extends State<PassageScreen> {
                     color: AppColors.surface,
                     borderRadius: BorderRadius.circular(30),
                     border: Border.all(
-                        color: AppColors.primary.withValues(alpha: 0.3)),
+                      color: AppColors.primary.withValues(alpha: 0.3),
+                    ),
                   ),
                   child: SingleChildScrollView(
-                    child: Text(widget.passage.body,
-                        style: const TextStyle(
-                            fontSize: 20,
-                            height: 1.8,
-                            color: AppColors.textWhite)),
+                    child: Text(
+                      widget.passage.body,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        height: 1.8,
+                        color: AppColors.textWhite,
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -112,20 +197,8 @@ class _PassageScreenState extends State<PassageScreen> {
                 width: double.infinity,
                 height: 60,
                 child: ElevatedButton(
-                  onPressed: () {
-                    _timer?.cancel();
-                    Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                            builder: (_) => QuizScreen(
-                                  passage: widget.passage,
-                                  domain: widget.domain,
-                                  soundId: widget.soundId,
-                                  customSoundPath: widget.customSoundPath,
-                                  label: widget.label,
-                                )));
-                  },
-                  child: const Text("CONTINUE TO QUIZ"),
+                  onPressed: _isNavigating ? null : _continueToQuiz,
+                  child: const Text('CONTINUE TO QUIZ'),
                 ),
               ),
             ],

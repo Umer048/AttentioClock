@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -6,7 +7,8 @@ import 'screens/welcome_screen.dart';
 import 'screens/alarm_ringing_screen.dart';
 import 'services/notification_service.dart';
 
-final GlobalKey<NavigatorState> navKey = GlobalKey<NavigatorState>();
+final GlobalKey<NavigatorState> navKey =
+GlobalKey<NavigatorState>();
 
 class AppColors {
   static const Color background = Color(0xFF10090C);
@@ -33,9 +35,11 @@ Future<void> main() async {
     },
   );
 
-  final launchDetails = await NotificationService.instance.getLaunchDetails();
+  final launchDetails =
+  await NotificationService.instance.getLaunchDetails();
 
-  final launchPayload = launchDetails?.notificationResponse?.payload;
+  final launchPayload =
+      launchDetails?.notificationResponse?.payload;
 
   if (launchDetails?.didNotificationLaunchApp == true &&
       launchPayload != null &&
@@ -57,11 +61,25 @@ void _openRingingScreen(String payload) {
   if (_ringingScreenOpened) return;
 
   try {
-    final data = jsonDecode(payload) as Map<String, dynamic>;
+    final decoded = jsonDecode(payload);
+
+    if (decoded is! Map<String, dynamic>) {
+      debugPrint('Invalid alarm notification payload.');
+      return;
+    }
+
+    final data = decoded;
 
     final rawId = data['id'];
 
-    final alarmId = rawId is int ? rawId : int.parse(rawId.toString());
+    final int? alarmId = rawId is int
+        ? rawId
+        : int.tryParse(rawId?.toString() ?? '');
+
+    if (alarmId == null) {
+      debugPrint('Invalid alarm ID in notification payload.');
+      return;
+    }
 
     _ringingScreenOpened = true;
 
@@ -72,8 +90,10 @@ void _openRingingScreen(String payload) {
         builder: (_) => AlarmRingingScreen(
           alarmId: alarmId,
           domain: data['domain'] as String? ?? 'Islamic',
-          soundId: data['soundId'] as String? ?? 'gentle_chimes',
-          customSoundPath: data['customSoundPath'] as String?,
+          soundId:
+          data['soundId'] as String? ?? 'gentle_chimes',
+          customSoundPath:
+          data['customSoundPath'] as String?,
           label: data['label'] as String? ?? '',
         ),
       ),
@@ -131,7 +151,9 @@ class _MyAppState extends State<MyApp> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           centerTitle: true,
-          iconTheme: IconThemeData(color: AppColors.textWhite),
+          iconTheme: IconThemeData(
+            color: AppColors.textWhite,
+          ),
           titleTextStyle: TextStyle(
             color: AppColors.textWhite,
             fontSize: 22,
@@ -154,8 +176,12 @@ class _MyAppState extends State<MyApp> {
           ),
         ),
         textTheme: const TextTheme(
-          bodyLarge: TextStyle(color: AppColors.textWhite),
-          bodyMedium: TextStyle(color: AppColors.textWhite),
+          bodyLarge: TextStyle(
+            color: AppColors.textWhite,
+          ),
+          bodyMedium: TextStyle(
+            color: AppColors.textWhite,
+          ),
           titleLarge: TextStyle(
             color: AppColors.textWhite,
             fontWeight: FontWeight.bold,

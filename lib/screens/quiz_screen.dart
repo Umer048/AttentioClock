@@ -1,3 +1,4 @@
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -10,6 +11,7 @@ import 'alarm_ringing_screen.dart';
 import '../main.dart';
 
 class QuizScreen extends StatefulWidget {
+  final int alarmId;
   final Passage passage;
   final String domain;
   final String soundId;
@@ -18,6 +20,7 @@ class QuizScreen extends StatefulWidget {
 
   const QuizScreen({
     super.key,
+    required this.alarmId,
     required this.passage,
     required this.domain,
     required this.soundId,
@@ -37,6 +40,7 @@ class _QuizScreenState extends State<QuizScreen> {
   bool _submitted = false;
   bool _isCorrect = false;
   bool _isLoadingNextPassage = false;
+  bool _isFinishing = false;
 
   int _secondsRemaining = 60;
 
@@ -51,19 +55,21 @@ class _QuizScreenState extends State<QuizScreen> {
     }
   }
 
-  // --------------------------------------------------
   // TIMER
-  // --------------------------------------------------
 
   void _startTimer() {
     _timer?.cancel();
+
+    if (!mounted || _isLoadingNextPassage || _isFinishing) {
+      return;
+    }
 
     _secondsRemaining = 60;
 
     _timer = Timer.periodic(
       const Duration(seconds: 1),
-      (timer) {
-        if (!mounted) {
+          (timer) {
+        if (!mounted || _isFinishing) {
           timer.cancel();
           return;
         }
@@ -80,22 +86,29 @@ class _QuizScreenState extends State<QuizScreen> {
     );
   }
 
-  // --------------------------------------------------
   // CHECK ANSWER
-  // --------------------------------------------------
 
   void _checkAnswer(int index) {
-    if (_submitted || _isLoadingNextPassage) return;
+    if (_submitted ||
+        _isLoadingNextPassage ||
+        _isFinishing) {
+      return;
+    }
 
-    if (index < 0 ||
-        index >=
-            widget.passage.questions[_currentQuestionIndex].options.length) {
+    final questions = widget.passage.questions;
+
+    if (_currentQuestionIndex >= questions.length) {
+      return;
+    }
+
+    final question = questions[_currentQuestionIndex];
+
+    if (index < 0 || index >= question.options.length) {
       return;
     }
 
     _timer?.cancel();
 
-    final question = widget.passage.questions[_currentQuestionIndex];
     final correct = index == question.correctIndex;
 
     setState(() {
@@ -111,41 +124,47 @@ class _QuizScreenState extends State<QuizScreen> {
     }
   }
 
-  // --------------------------------------------------
   // CORRECT ANSWER
-  // --------------------------------------------------
 
-  void _handleCorrectAnswer() {
-    Future.delayed(const Duration(seconds: 1), () async {
-      if (!mounted) return;
+  Future<void> _handleCorrectAnswer() async {
+    if (_isFinishing) return;
 
+    _isFinishing = true;
+    _timer?.cancel();
+
+    await Future.delayed(const Duration(seconds: 1));
+
+    if (!mounted) return;
+
+    try {
       await AudioService.instance.stop();
+    } catch (e) {
+      debugPrint('Alarm stop error: $e');
+    }
 
-      if (!mounted) return;
+    if (!mounted) return;
 
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(
-          builder: (_) => AlarmDismissedScreen(
-            attempts: _wrongAttempts + 1,
-          ),
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => AlarmDismissedScreen(
+          attempts: _wrongAttempts + 1,
         ),
-      );
-    });
+      ),
+    );
   }
 
-  // --------------------------------------------------
   // WRONG ANSWER
-  // --------------------------------------------------
 
   void _handleWrongAnswer() {
     _wrongAttempts++;
 
     Future.delayed(const Duration(seconds: 2), () {
-      if (!mounted) return;
+      if (!mounted || _isFinishing) return;
 
       if (_wrongAttempts >= 3 ||
-          _currentQuestionIndex >= widget.passage.questions.length - 1) {
+          _currentQuestionIndex >=
+              widget.passage.questions.length - 1) {
         _loadNewPassageAndRestart();
       } else {
         setState(() {
@@ -160,20 +179,25 @@ class _QuizScreenState extends State<QuizScreen> {
     });
   }
 
-  // --------------------------------------------------
   // LOAD NEW PASSAGE AND RESTART ALARM
-  // --------------------------------------------------
 
   Future<void> _loadNewPassageAndRestart() async {
-    if (_isLoadingNextPassage || !mounted) return;
+    if (_isLoadingNextPassage || _isFinishing || !mounted) {
+      return;
+    }
 
     _isLoadingNextPassage = true;
     _timer?.cancel();
 
-    try {
-      AudioService.instance.resumeVolume();
+    if (mounted) {
+      setState(() {});
+    }
 
-      final newPassage = await PassageService().getNextPassage(widget.domain);
+    try {
+      await AudioService.instance.resumeVolume();
+
+      final newPassage =
+      await PassageService().getNextPassage(widget.domain);
 
       if (!mounted) return;
 
@@ -185,7 +209,7 @@ class _QuizScreenState extends State<QuizScreen> {
         context,
         MaterialPageRoute(
           builder: (_) => AlarmRingingScreen(
-            alarmId: 0,
+            alarmId: widget.alarmId,
             domain: widget.domain,
             soundId: widget.soundId,
             customSoundPath: widget.customSoundPath,
@@ -195,6 +219,8 @@ class _QuizScreenState extends State<QuizScreen> {
         ),
       );
     } catch (e) {
+      debugPrint('New passage loading error: $e');
+
       if (!mounted) return;
 
       _isLoadingNextPassage = false;
@@ -208,12 +234,11 @@ class _QuizScreenState extends State<QuizScreen> {
       );
 
       _startTimer();
+      setState(() {});
     }
   }
 
-  // --------------------------------------------------
   // DISPOSE
-  // --------------------------------------------------
 
   @override
   void dispose() {
@@ -221,9 +246,7 @@ class _QuizScreenState extends State<QuizScreen> {
     super.dispose();
   }
 
-  // --------------------------------------------------
   // BUILD UI
-  // --------------------------------------------------
 
   @override
   Widget build(BuildContext context) {
@@ -313,7 +336,8 @@ class _QuizScreenState extends State<QuizScreen> {
 
               ...List.generate(question.options.length, (i) {
                 Color backgroundColor = AppColors.surface;
-                Color borderColor = AppColors.primary.withValues(alpha: 0.3);
+                Color borderColor =
+                AppColors.primary.withValues(alpha: 0.3);
 
                 IconData? icon;
                 Color? iconColor;
@@ -386,7 +410,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   ),
                   child: Text(
                     (_wrongAttempts >= 3 ||
-                            _currentQuestionIndex >= totalQuestions - 1)
+                        _currentQuestionIndex >= totalQuestions - 1)
                         ? "3 attempts finished. Here's a new passage..."
                         : 'Not quite. Try the next question...',
                     style: const TextStyle(
