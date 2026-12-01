@@ -8,37 +8,40 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
-import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.MediaPlayer
+import android.net.Uri
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import java.io.File
 
 class AlarmAudioService : Service() {
 
     companion object {
-        const val ACTION_START =
-            "com.muqaddas.attentio_clock.START_ALARM"
+        private const val TAG = "AttentioAlarmAudio"
 
-        const val ACTION_MUTE =
-            "com.muqaddas.attentio_clock.MUTE_ALARM"
-
-        const val ACTION_RESUME =
-            "com.muqaddas.attentio_clock.RESUME_ALARM"
-
-        const val ACTION_STOP =
-            "com.muqaddas.attentio_clock.STOP_ALARM"
+        const val ACTION_START = "com.muqaddas.attentio_clock.ACTION_START"
+        const val ACTION_MUTE = "com.muqaddas.attentio_clock.ACTION_MUTE"
+        const val ACTION_RESUME = "com.muqaddas.attentio_clock.ACTION_RESUME"
+        const val ACTION_STOP = "com.muqaddas.attentio_clock.ACTION_STOP"
 
         private const val CHANNEL_ID = "attentio_native_alarm"
-        private const val NOTIFICATION_ID = 7312
+        private const val CHANNEL_NAME = "AttentioClock Alarm Audio"
+        private const val NOTIFICATION_ID = 739999
     }
 
-    private var player: MediaPlayer? = null
-    private var currentSoundId: String? = null
-    private var currentCustomPath: String? = null
+    private var mediaPlayer: MediaPlayer? = null
+    private var wakeLock: PowerManager.WakeLock? = null
+
+    private var currentAlarmId = -1
+    private var currentOccurrenceKey = ""
+    private var currentTriggerAtMillis = 0L
+    private var currentSoundId = "gentle_chimes"
+    private var currentCustomSoundPath: String? = null
+
     private var isMuted = false
 
     override fun onCreate() {
@@ -51,350 +54,300 @@ class AlarmAudioService : Service() {
         flags: Int,
         startId: Int
     ): Int {
-
         when (intent?.action) {
-
-            ACTION_START -> {
-                val soundId =
-                    intent.getStringExtra("soundId")
-                        ?: "gentle_chimes"
-
-                val customPath =
-                    intent.getStringExtra("customSoundPath")
-
-                try {
-                    startForegroundCompat()
-
-                    if (
-                        player != null &&
-                        currentSoundId == soundId &&
-                        currentCustomPath == customPath &&
-                        player?.isPlaying == true
-                    ) {
-                        return START_NOT_STICKY
-                    }
-
-                    startLoopingAudio(soundId, customPath)
-
-                } catch (error: Exception) {
-                    Log.e(
-                        "AttentioClock",
-                        "Could not start alarm service.",
-                        error
-                    )
-
-                    stopAudio()
-                    stopForegroundCompat()
-                    stopSelf(startId)
-                }
-            }
-
-            ACTION_MUTE -> {
-                if (player == null) {
-                    stopForegroundCompat()
-                    stopSelf(startId)
-                    return START_NOT_STICKY
-                }
-
-                isMuted = true
-                player?.setVolume(0f, 0f)
-            }
-
-            ACTION_RESUME -> {
-                if (player == null) {
-                    stopForegroundCompat()
-                    stopSelf(startId)
-                    return START_NOT_STICKY
-                }
-
-                isMuted = false
-                player?.setVolume(1f, 1f)
-            }
-
-            ACTION_STOP -> {
-                stopAudio()
-                stopForegroundCompat()
-                stopSelf()
-            }
-
+            ACTION_START -> handleStart(intent)
+            ACTION_MUTE -> muteAlarm()
+            ACTION_RESUME -> resumeAlarm()
+            ACTION_STOP -> stopAlarm()
             else -> {
-                if (player == null) {
-                    stopForegroundCompat()
-                    stopSelf(startId)
-                }
+                Log.w(TAG, "Unknown or missing service action")
+                stopSelf()
             }
         }
 
         return START_NOT_STICKY
     }
 
-    private fun startForegroundCompat() {
-        val notification = buildNotification()
+    private fun handleStart(intent: Intent) {
+        if (intent.hasExtra("alarmId")) {
+            currentAlarmId = intent.getIntExtra("alarmId", -1)
+        }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        if (intent.hasExtra("occurrenceKey")) {
+            currentOccurrenceKey =
+                intent.getStringExtra("occurrenceKey") ?: ""
+        }
+
+        if (intent.hasExtra("triggerAtMillis")) {
+            currentTriggerAtMillis =
+                intent.getLongExtra("triggerAtMillis", 0L)
+        }
+
+        if (intent.hasExtra("soundId")) {
+            currentSoundId =
+                intent.getStringExtra("soundId") ?: "gentle_chimes"
+        }
+
+        if (intent.hasExtra("customSoundPath")) {
+            currentCustomSoundPath =
+                intent.getStringExtra("customSoundPath")
+        }
+
+        isMuted = false
+
+        try {
             startForeground(
                 NOTIFICATION_ID,
-                notification,
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+                buildServiceNotification()
             )
-        } else {
-            startForeground(NOTIFICATION_ID, notification)
+
+            acquireWakeLock()
+            playAlarmSound()
+
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not start alarm audio", error)
+            stopAlarm()
         }
     }
 
-    private fun stopForegroundCompat() {
+    private fun playAlarmSound() {
+        releaseMediaPlayer()
+
+        try {
+            mediaPlayer = createMediaPlayer()
+
+            val player = mediaPlayer
+
+            if (player == null) {
+                Log.e(TAG, "Could not create alarm MediaPlayer")
+                return
+            }
+
+            player.isLooping = true
+
+            player.setOnErrorListener { _, what, extra ->
+                Log.e(
+                    TAG,
+                    "MediaPlayer error: what=$what extra=$extra"
+                )
+                true
+            }
+
+            if (isMuted) {
+                player.setVolume(0f, 0f)
+            } else {
+                player.setVolume(1f, 1f)
+            }
+
+            player.start()
+
+        } catch (error: Exception) {
+            Log.e(TAG, "Alarm playback failed", error)
+            releaseMediaPlayer()
+        }
+    }
+
+    private fun createMediaPlayer(): MediaPlayer? {
+        val audioAttributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ALARM)
+            .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+            .build()
+
+        val customPath = currentCustomSoundPath
+
+        if (!customPath.isNullOrBlank()) {
+            val customFile = File(customPath)
+
+            if (customFile.exists() && customFile.isFile) {
+                return try {
+                    MediaPlayer().apply {
+                        setAudioAttributes(audioAttributes)
+                        setDataSource(
+                            applicationContext,
+                            Uri.fromFile(customFile)
+                        )
+                        isLooping = true
+                        prepare()
+                    }
+                } catch (error: Exception) {
+                    Log.e(TAG, "Custom sound failed", error)
+                    null
+                }
+            }
+        }
+
+        val resourceId = resources.getIdentifier(
+            currentSoundId,
+            "raw",
+            packageName
+        )
+
+        if (resourceId != 0) {
+            return createPlayerFromResource(resourceId, audioAttributes)
+        }
+
+        Log.w(
+            TAG,
+            "Sound '$currentSoundId' not found. Using fallback."
+        )
+
+        val fallbackId = resources.getIdentifier(
+            "gentle_chimes",
+            "raw",
+            packageName
+        )
+
+        if (fallbackId != 0) {
+            return createPlayerFromResource(fallbackId, audioAttributes)
+        }
+
+        return null
+    }
+
+    private fun createPlayerFromResource(
+        resourceId: Int,
+        audioAttributes: AudioAttributes
+    ): MediaPlayer? {
+        return try {
+            MediaPlayer().apply {
+                setAudioAttributes(audioAttributes)
+
+                val afd = resources.openRawResourceFd(resourceId)
+                    ?: throw IllegalStateException("Audio resource unavailable")
+
+                afd.use {
+                    setDataSource(
+                        it.fileDescriptor,
+                        it.startOffset,
+                        it.length
+                    )
+                }
+
+                isLooping = true
+                prepare()
+            }
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not load audio resource: $resourceId", error)
+            null
+        }
+    }
+
+    private fun muteAlarm() {
+        isMuted = true
+
+        try {
+            mediaPlayer?.setVolume(0f, 0f)
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not mute alarm", error)
+        }
+    }
+
+    private fun resumeAlarm() {
+        isMuted = false
+
+        try {
+            if (mediaPlayer == null) {
+                playAlarmSound()
+            } else {
+                mediaPlayer?.setVolume(1f, 1f)
+
+                if (mediaPlayer?.isPlaying == false) {
+                    mediaPlayer?.start()
+                }
+            }
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not resume alarm", error)
+            playAlarmSound()
+        }
+    }
+
+    private fun stopAlarm() {
+        releaseMediaPlayer()
+        releaseWakeLock()
+
+        try {
+            val manager =
+                getSystemService(Context.NOTIFICATION_SERVICE)
+                        as NotificationManager
+
+            manager.cancel(NOTIFICATION_ID)
+
+            if (currentAlarmId in 0..99999) {
+                manager.cancel(740000 + currentAlarmId)
+            }
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not cancel alarm notification", error)
+        }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             stopForeground(STOP_FOREGROUND_REMOVE)
         } else {
             @Suppress("DEPRECATION")
             stopForeground(true)
         }
+
+        stopSelf()
     }
 
-    private fun createAlarmAudioAttributes(): AudioAttributes {
-        return AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_ALARM)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build()
-    }
-
-    private fun startLoopingAudio(
-        soundId: String,
-        customPath: String?
-    ) {
-        stopAudio()
-
-        currentSoundId = soundId
-        currentCustomPath = customPath
-
-        val newPlayer = MediaPlayer()
-
+    private fun releaseMediaPlayer() {
         try {
-            newPlayer.setAudioAttributes(
-                createAlarmAudioAttributes()
-            )
-
-            newPlayer.setWakeMode(
-                applicationContext,
-                PowerManager.PARTIAL_WAKE_LOCK
-            )
-
-            var loadedCustomFile = false
-
-            if (!customPath.isNullOrBlank()) {
-                try {
-                    newPlayer.setDataSource(customPath)
-                    loadedCustomFile = true
-                } catch (error: Exception) {
-                    Log.w(
-                        "AttentioClock",
-                        "Custom sound could not be loaded. Using selected built-in sound.",
-                        error
-                    )
-
-                    newPlayer.reset()
-
-                    newPlayer.setAudioAttributes(
-                        createAlarmAudioAttributes()
-                    )
-
-                    newPlayer.setWakeMode(
-                        applicationContext,
-                        PowerManager.PARTIAL_WAKE_LOCK
-                    )
+            mediaPlayer?.let { player ->
+                if (player.isPlaying) {
+                    player.stop()
                 }
+
+                player.reset()
+                player.release()
             }
+        } catch (error: Exception) {
+            Log.e(TAG, "MediaPlayer cleanup error", error)
+        } finally {
+            mediaPlayer = null
+        }
+    }
 
-            if (!loadedCustomFile) {
-                val resourceId = resources.getIdentifier(
-                    soundId,
-                    "raw",
-                    packageName
-                )
+    private fun acquireWakeLock() {
+        try {
+            if (wakeLock?.isHeld == true) return
 
-                val selectedResource =
-                    if (resourceId != 0) {
-                        resourceId
-                    } else {
-                        R.raw.gentle_chimes
-                    }
+            val powerManager =
+                getSystemService(Context.POWER_SERVICE) as PowerManager
 
-                resources.openRawResourceFd(selectedResource).use { descriptor ->
-                    newPlayer.setDataSource(
-                        descriptor.fileDescriptor,
-                        descriptor.startOffset,
-                        descriptor.length
-                    )
-                }
+            wakeLock = powerManager.newWakeLock(
+                PowerManager.PARTIAL_WAKE_LOCK,
+                "AttentioClock:AlarmAudioWakeLock"
+            ).apply {
+                acquire(12 * 60 * 60 * 1000L)
             }
-
-            newPlayer.isLooping = true
-
-            newPlayer.setOnErrorListener { mp, what, extra ->
-                Log.e(
-                    "AttentioClock",
-                    "MediaPlayer error: what=$what, extra=$extra"
-                )
-
-                try {
-                    mp.release()
-                } catch (_: Exception) {
-                    // Ignore release errors.
-                }
-
-                if (player === mp) {
-                    player = null
-                    currentSoundId = null
-                    currentCustomPath = null
-                    stopForegroundCompat()
-                    stopSelf()
-                }
-
-                true
-            }
-
-            newPlayer.prepare()
-
-            newPlayer.setVolume(
-                if (isMuted) 0f else 1f,
-                if (isMuted) 0f else 1f
-            )
-
-            newPlayer.start()
-
-            player = newPlayer
 
         } catch (error: Exception) {
-            Log.e(
-                "AttentioClock",
-                "Could not play selected alarm sound. Trying fallback.",
-                error
-            )
-
-            try {
-                newPlayer.release()
-            } catch (_: Exception) {
-                // Ignore release errors.
-            }
-
-            player = null
-
-            try {
-                startFallbackAudio()
-            } catch (fallbackError: Exception) {
-                Log.e(
-                    "AttentioClock",
-                    "Fallback alarm sound also failed.",
-                    fallbackError
-                )
-
-                stopAudio()
-                stopForegroundCompat()
-                stopSelf()
-            }
+            Log.e(TAG, "Could not acquire wake lock", error)
         }
     }
 
-    private fun startFallbackAudio() {
-        val fallback = MediaPlayer()
-
+    private fun releaseWakeLock() {
         try {
-            fallback.setAudioAttributes(
-                createAlarmAudioAttributes()
-            )
-
-            fallback.setWakeMode(
-                applicationContext,
-                PowerManager.PARTIAL_WAKE_LOCK
-            )
-
-            resources.openRawResourceFd(R.raw.gentle_chimes).use { descriptor ->
-                fallback.setDataSource(
-                    descriptor.fileDescriptor,
-                    descriptor.startOffset,
-                    descriptor.length
-                )
-            }
-
-            fallback.isLooping = true
-
-            fallback.setOnErrorListener { mp, what, extra ->
-                Log.e(
-                    "AttentioClock",
-                    "Fallback player error: what=$what, extra=$extra"
-                )
-
-                try {
-                    mp.release()
-                } catch (_: Exception) {
-                    // Ignore release errors.
+            wakeLock?.let {
+                if (it.isHeld) {
+                    it.release()
                 }
-
-                if (player === mp) {
-                    player = null
-                    currentSoundId = null
-                    currentCustomPath = null
-                    stopForegroundCompat()
-                    stopSelf()
-                }
-
-                true
             }
-
-            fallback.prepare()
-
-            fallback.setVolume(
-                if (isMuted) 0f else 1f,
-                if (isMuted) 0f else 1f
-            )
-
-            fallback.start()
-
-            player = fallback
-            currentSoundId = "gentle_chimes"
-            currentCustomPath = null
-
         } catch (error: Exception) {
-            try {
-                fallback.release()
-            } catch (_: Exception) {
-                // Ignore release errors.
-            }
-
-            throw error
+            Log.e(TAG, "Wake lock cleanup error", error)
+        } finally {
+            wakeLock = null
         }
-    }
-
-    private fun stopAudio() {
-        try {
-            player?.let {
-                if (it.isPlaying) {
-                    it.stop()
-                }
-
-                it.reset()
-                it.release()
-            }
-        } catch (_: Exception) {
-            // Player may already have stopped.
-        }
-
-        player = null
-        currentSoundId = null
-        currentCustomPath = null
-        isMuted = false
     }
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "AttentioClock Alarm Audio",
+                CHANNEL_NAME,
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "Keeps the alarm audio running."
+                description = "Keeps alarm audio running"
                 setSound(null, null)
-                enableVibration(false)
                 setShowBadge(false)
             }
 
@@ -406,19 +359,26 @@ class AlarmAudioService : Service() {
         }
     }
 
-    private fun buildNotification(): Notification {
+    private fun buildServiceNotification(): Notification {
         val openAppIntent = Intent(
             this,
             MainActivity::class.java
         ).apply {
             flags =
-                Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP or
                         Intent.FLAG_ACTIVITY_CLEAR_TOP
+
+            putExtra("nativeAlarmId", currentAlarmId)
+            putExtra("nativeSoundId", currentSoundId)
+            putExtra("nativeCustomSoundPath", currentCustomSoundPath)
+            putExtra("nativeOccurrenceKey", currentOccurrenceKey)
+            putExtra("nativeTriggerAtMillis", currentTriggerAtMillis)
         }
 
         val pendingIntent = PendingIntent.getActivity(
             this,
-            7313,
+            2000000 + currentAlarmId.coerceAtLeast(0),
             openAppIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or
                     PendingIntent.FLAG_IMMUTABLE
@@ -427,8 +387,8 @@ class AlarmAudioService : Service() {
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(applicationInfo.icon)
             .setContentTitle("AttentioClock")
-            .setContentText("Alarm is ringing")
-            .setCategory(NotificationCompat.CATEGORY_ALARM)
+            .setContentText("Alarm audio is active")
+            .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
             .setSilent(true)
@@ -437,9 +397,12 @@ class AlarmAudioService : Service() {
     }
 
     override fun onDestroy() {
-        stopAudio()
+        releaseMediaPlayer()
+        releaseWakeLock()
         super.onDestroy()
     }
 
-    override fun onBind(intent: Intent?): IBinder? = null
+    override fun onBind(intent: Intent?): IBinder? {
+        return null
+    }
 }

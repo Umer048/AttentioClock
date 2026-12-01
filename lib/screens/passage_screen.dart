@@ -15,6 +15,7 @@ class PassageScreen extends StatefulWidget {
   final String soundId;
   final String label;
   final String? customSoundPath;
+  final String? occurrenceKey;
 
   const PassageScreen({
     super.key,
@@ -24,6 +25,7 @@ class PassageScreen extends StatefulWidget {
     required this.soundId,
     required this.label,
     this.customSoundPath,
+    this.occurrenceKey,
   });
 
   @override
@@ -54,6 +56,8 @@ class _PassageScreenState extends State<PassageScreen> {
   }
 
   void _startTimer() {
+    _timer?.cancel();
+
     _timer = Timer.periodic(
       const Duration(seconds: 1),
           (timer) {
@@ -76,21 +80,7 @@ class _PassageScreenState extends State<PassageScreen> {
 
   Future<void> _returnToRingingScreen() async {
     if (_isNavigating) return;
-    _isNavigating = true;
 
-    try {
-      await AudioService.instance.resumeVolume();
-    } catch (e) {
-      debugPrint('Audio resume error: $e');
-    }
-
-    if (mounted) {
-      Navigator.pop(context);
-    }
-  }
-
-  Future<void> _continueToQuiz() async {
-    if (_isNavigating) return;
     _isNavigating = true;
     _timer?.cancel();
 
@@ -99,6 +89,21 @@ class _PassageScreenState extends State<PassageScreen> {
     } catch (e) {
       debugPrint('Audio resume error: $e');
     }
+
+    if (!mounted) return;
+
+    // RingingScreen remains underneath PassageScreen.
+    Navigator.pop(context);
+  }
+
+  Future<void> _continueToQuiz() async {
+    if (_isNavigating) return;
+
+    _isNavigating = true;
+    _timer?.cancel();
+
+    // Do NOT resume alarm audio here.
+    // Quiz must remain silent.
 
     if (!mounted) return;
 
@@ -112,6 +117,7 @@ class _PassageScreenState extends State<PassageScreen> {
           soundId: widget.soundId,
           customSoundPath: widget.customSoundPath,
           label: widget.label,
+          occurrenceKey: widget.occurrenceKey,
         ),
       ),
     );
@@ -127,6 +133,7 @@ class _PassageScreenState extends State<PassageScreen> {
   Widget build(BuildContext context) {
     final minutes =
     (_secondsRemaining ~/ 60).toString().padLeft(2, '0');
+
     final seconds =
     (_secondsRemaining % 60).toString().padLeft(2, '0');
 
@@ -197,7 +204,8 @@ class _PassageScreenState extends State<PassageScreen> {
                 width: double.infinity,
                 height: 60,
                 child: ElevatedButton(
-                  onPressed: _isNavigating ? null : _continueToQuiz,
+                  onPressed:
+                  _isNavigating ? null : _continueToQuiz,
                   child: const Text('CONTINUE TO QUIZ'),
                 ),
               ),

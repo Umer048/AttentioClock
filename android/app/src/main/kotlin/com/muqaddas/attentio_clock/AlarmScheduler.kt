@@ -10,10 +10,13 @@ import android.util.Log
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Calendar
+import java.util.Locale
 
 object AlarmScheduler {
 
+    private const val TAG = "AttentioAlarmScheduler"
     private const val PREFS = "attentio_native_alarms"
+    private const val KEY_ALARMS = "alarms"
 
     fun schedule(
         context: Context,
@@ -23,127 +26,219 @@ object AlarmScheduler {
         repeatDays: List<Int>,
         soundId: String,
         customSoundPath: String?
-    ) {
-        require(alarmId in 0..99999) { "Invalid alarm ID" }
-        require(hour in 0..23) { "Invalid alarm hour" }
-        require(minute in 0..59) { "Invalid alarm minute" }
-        require(repeatDays.all { it in 1..7 }) {
-            "Repeat days must be Monday=1 through Sunday=7"
+    ): Boolean {
+        if (alarmId !in 0..99999 ||
+            hour !in 0..23 ||
+            minute !in 0..59
+        ) {
+            Log.e(TAG, "Invalid alarm details")
+            return false
         }
 
-        val data = JSONObject().apply {
-            put("alarmId", alarmId)
-            put("hour", hour)
-            put("minute", minute)
-            put("repeatDays", JSONArray(repeatDays.distinct().sorted()))
-            put("soundId", soundId)
-            put("customSoundPath", customSoundPath ?: "")
+        if (repeatDays.any { it !in 1..7 }) {
+            Log.e(TAG, "Invalid repeat days")
+            return false
         }
 
-        // Schedule first. Save only if Android accepts the alarm.
-        scheduleNext(context, data)
+        if (!canScheduleExactAlarms(context)) {
+            Log.e(TAG, "Exact alarm permission unavailable")
+            return false
+        }
 
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit()
-            .putString(alarmId.toString(), data.toString())
-            .apply()
+        return try {
+            cancelPendingIntent(context, alarmId)
+
+            val normalizedDays = repeatDays.distinct().sorted()
+
+            val alarmData = JSONObject().apply {
+                put("alarmId", alarmId)
+                put("hour", hour)
+                put("minute", minute)
+                put("repeatDays", JSONArray(normalizedDays))
+                put("soundId", soundId)
+                put("customSoundPath", customSoundPath ?: JSONObject.NULL)
+            }
+
+            val prefs = context.getSharedPreferences(
+                PREFS,
+                Context.MODE_PRIVATE
+            )
+
+            val allAlarms = readAlarms(prefs)
+            allAlarms.put(alarmId.toString(), alarmData)
+
+            prefs.edit()
+                .putString(KEY_ALARMS, allAlarms.toString())
+                .apply()
+
+            scheduleNext(context, alarmData)
+            true
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not schedule alarm $alarmId", error)
+            false
+        }
     }
 
-    fun cancel(context: Context, alarmId: Int) {
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    fun cancel(context: Context, alarmId: Int): Boolean {
+        return try {
+            cancelPendingIntent(context, alarmId)
 
-        val manager =
-            context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val prefs = context.getSharedPreferences(
+                PREFS,
+                Context.MODE_PRIVATE
+            )
 
-        val intent = Intent(context, AlarmReceiver::class.java)
+            val allAlarms = readAlarms(prefs)
+            allAlarms.remove(alarmId.toString())
 
-        val pendingIntent = PendingIntent.getBroadcast(
-            context,
-            alarmId,
-            intent,
-            PendingIntent.FLAG_NO_CREATE or PendingIntent.FLAG_IMMUTABLE
-        )
+            prefs.edit()
+                .putString(KEY_ALARMS, allAlarms.toString())
+                .apply()
 
-        if (pendingIntent != null) {
-            manager.cancel(pendingIntent)
-            pendingIntent.cancel()
+            true
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not cancel alarm $alarmId", error)
+            false
         }
-
-        prefs.edit().remove(alarmId.toString()).apply()
     }
 
-    fun cancelAll(context: Context) {
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    fun cancelAll(context: Context): Boolean {
+        return try {
+            val prefs = context.getSharedPreferences(
+                PREFS,
+                Context.MODE_PRIVATE
+            )
 
-        val alarmIds = prefs.all.keys.mapNotNull { it.toIntOrNull() }
+            val allAlarms = readAlarms(prefs)
+            val ids = allAlarms.keys()
 
-        alarmIds.forEach { alarmId ->
-            cancel(context, alarmId)
+            while (ids.hasNext()) {
+                val id = ids.next().toIntOrNull() ?: continue
+                cancelPendingIntent(context, id)
+            }
+
+            prefs.edit()
+                .remove(KEY_ALARMS)
+                .apply()
+
+            true
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not cancel all alarms", error)
+            false
         }
     }
 
     fun scheduleAll(context: Context) {
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (!canScheduleExactAlarms(context)) {
+            Log.w(TAG, "Exact alarm permission unavailable during restore")
+            return
+        }
 
-        for ((key, value) in prefs.all) {
-            if (value !is String) continue
+        try {
+            val prefs = context.getSharedPreferences(
+                PREFS,
+                Context.MODE_PRIVATE
+            )
 
-            try {
-                val data = JSONObject(value)
-                scheduleNext(context, data)
-            } catch (error: Exception) {
-                Log.e(
-                    "AttentioClock",
-                    "Could not restore alarm $key",
-                    error
-                )
+            val allAlarms = readAlarms(prefs)
+            val ids = allAlarms.keys()
+
+            while (ids.hasNext()) {
+                val id = ids.next()
+                val alarmData = allAlarms.optJSONObject(id) ?: continue
+
+                try {
+                    scheduleNext(context, alarmData)
+                } catch (error: Exception) {
+                    Log.e(TAG, "Could not restore alarm $id", error)
+                }
             }
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not restore alarms", error)
         }
     }
 
     fun scheduleNextRepeat(context: Context, alarmId: Int) {
-        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val saved = prefs.getString(alarmId.toString(), null) ?: return
-
         try {
-            val data = JSONObject(saved)
-            val days = data.getJSONArray("repeatDays")
+            val prefs = context.getSharedPreferences(
+                PREFS,
+                Context.MODE_PRIVATE
+            )
 
-            if (days.length() == 0) {
-                prefs.edit().remove(alarmId.toString()).apply()
+            val allAlarms = readAlarms(prefs)
+            val alarmData = allAlarms.optJSONObject(
+                alarmId.toString()
+            ) ?: return
+
+            val repeatDays = alarmData.optJSONArray("repeatDays")
+                ?: JSONArray()
+
+            if (repeatDays.length() == 0) {
+                allAlarms.remove(alarmId.toString())
+
+                prefs.edit()
+                    .putString(KEY_ALARMS, allAlarms.toString())
+                    .apply()
+
                 return
             }
 
-            scheduleNext(context, data)
+            scheduleNext(context, alarmData)
         } catch (error: Exception) {
-            Log.e(
-                "AttentioClock",
-                "Repeat scheduling failed",
-                error
-            )
+            Log.e(TAG, "Could not schedule next repeat for $alarmId", error)
         }
     }
 
-    private fun scheduleNext(context: Context, data: JSONObject) {
-        val alarmId = data.getInt("alarmId")
-        require(alarmId in 0..99999) { "Invalid alarm ID" }
+    private fun scheduleNext(
+        context: Context,
+        alarmData: JSONObject
+    ) {
+        val alarmId = alarmData.getInt("alarmId")
+        val hour = alarmData.getInt("hour")
+        val minute = alarmData.getInt("minute")
 
-        val hour = data.getInt("hour")
-        val minute = data.getInt("minute")
-        val days = data.getJSONArray("repeatDays")
+        val repeatDaysJson = alarmData.optJSONArray("repeatDays")
+            ?: JSONArray()
 
-        val triggerAt = findNextTime(hour, minute, days)
+        val repeatDays = mutableListOf<Int>()
 
-        val intent = Intent(context, AlarmReceiver::class.java).apply {
+        for (i in 0 until repeatDaysJson.length()) {
+            repeatDays.add(repeatDaysJson.getInt(i))
+        }
+
+        val nextTime = findNextTime(
+            hour,
+            minute,
+            repeatDays
+        ) ?: return
+
+        val occurrenceKey = String.format(
+            Locale.US,
+            "%04d-%02d-%02d",
+            nextTime.get(Calendar.YEAR),
+            nextTime.get(Calendar.MONTH) + 1,
+            nextTime.get(Calendar.DAY_OF_MONTH)
+        )
+
+        val triggerAtMillis = nextTime.timeInMillis
+
+        val intent = Intent(
+            context,
+            AlarmReceiver::class.java
+        ).apply {
             putExtra("alarmId", alarmId)
             putExtra(
                 "soundId",
-                data.optString("soundId", "gentle_chimes")
+                alarmData.optString("soundId", "gentle_chimes")
             )
-            putExtra(
-                "customSoundPath",
-                data.optString("customSoundPath", "")
-            )
+
+            val customPath = alarmData.opt("customSoundPath")
+            if (customPath != null && customPath != JSONObject.NULL) {
+                putExtra("customSoundPath", customPath.toString())
+            }
+
+            putExtra("occurrenceKey", occurrenceKey)
+            putExtra("triggerAtMillis", triggerAtMillis)
         }
 
         val pendingIntent = PendingIntent.getBroadcast(
@@ -154,68 +249,54 @@ object AlarmScheduler {
                     PendingIntent.FLAG_IMMUTABLE
         )
 
-        val manager =
-            context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val alarmManager = context.getSystemService(
+            Context.ALARM_SERVICE
+        ) as AlarmManager
 
-        if (
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-            !manager.canScheduleExactAlarms()
-        ) {
-            throw SecurityException(
-                "Exact alarm permission is not granted."
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            alarmManager.setExactAndAllowWhileIdle(
+                AlarmManager.RTC_WAKEUP,
+                triggerAtMillis,
+                pendingIntent
+            )
+        } else {
+            alarmManager.setExact(
+                AlarmManager.RTC_WAKEUP,
+                triggerAtMillis,
+                pendingIntent
             )
         }
 
-        manager.setExactAndAllowWhileIdle(
-            AlarmManager.RTC_WAKEUP,
-            triggerAt,
-            pendingIntent
+        Log.d(
+            TAG,
+            "Alarm $alarmId scheduled for $occurrenceKey at $triggerAtMillis"
         )
     }
 
     private fun findNextTime(
         hour: Int,
         minute: Int,
-        repeatDays: JSONArray
-    ): Long {
-        require(hour in 0..23) { "Invalid alarm hour" }
-        require(minute in 0..59) { "Invalid alarm minute" }
-
+        repeatDays: List<Int>
+    ): Calendar? {
         val now = Calendar.getInstance()
 
-        if (repeatDays.length() == 0) {
-            val target = Calendar.getInstance().apply {
+        if (repeatDays.isEmpty()) {
+            return Calendar.getInstance().apply {
                 set(Calendar.HOUR_OF_DAY, hour)
                 set(Calendar.MINUTE, minute)
                 set(Calendar.SECOND, 0)
                 set(Calendar.MILLISECOND, 0)
-            }
 
-            if (!target.after(now)) {
-                target.add(Calendar.DAY_OF_YEAR, 1)
-            }
-
-            return target.timeInMillis
-        }
-
-        val selectedDays = mutableSetOf<Int>()
-
-        for (i in 0 until repeatDays.length()) {
-            val day = repeatDays.optInt(i)
-
-            if (day in 1..7) {
-                // Monday=1 ... Sunday=7
-                // Android Calendar: Sunday=1 ... Saturday=7
-                selectedDays.add(if (day == 7) 1 else day + 1)
+                if (timeInMillis <= now.timeInMillis) {
+                    add(Calendar.DAY_OF_YEAR, 1)
+                }
             }
         }
 
-        require(selectedDays.isNotEmpty()) {
-            "No valid repeat day selected"
-        }
+        val validDays = repeatDays.toSet()
 
         for (offset in 0..7) {
-            val target = Calendar.getInstance().apply {
+            val candidate = Calendar.getInstance().apply {
                 add(Calendar.DAY_OF_YEAR, offset)
                 set(Calendar.HOUR_OF_DAY, hour)
                 set(Calendar.MINUTE, minute)
@@ -223,14 +304,76 @@ object AlarmScheduler {
                 set(Calendar.MILLISECOND, 0)
             }
 
-            if (
-                target.get(Calendar.DAY_OF_WEEK) in selectedDays &&
-                target.after(now)
+            val androidDay = candidate.get(Calendar.DAY_OF_WEEK)
+
+            // Flutter: Monday=0 ... Sunday=6
+            // Native:  Monday=1 ... Sunday=7
+            val nativeDay = when (androidDay) {
+                Calendar.SUNDAY -> 7
+                else -> androidDay - 1
+            }
+
+            if (nativeDay in validDays &&
+                candidate.timeInMillis > now.timeInMillis
             ) {
-                return target.timeInMillis
+                return candidate
             }
         }
 
-        throw IllegalArgumentException("Could not find next alarm time")
+        return null
+    }
+
+    private fun cancelPendingIntent(
+        context: Context,
+        alarmId: Int
+    ) {
+        val intent = Intent(
+            context,
+            AlarmReceiver::class.java
+        )
+
+        val pendingIntent = PendingIntent.getBroadcast(
+            context,
+            alarmId,
+            intent,
+            PendingIntent.FLAG_NO_CREATE or
+                    PendingIntent.FLAG_IMMUTABLE
+        )
+
+        if (pendingIntent != null) {
+            val alarmManager = context.getSystemService(
+                Context.ALARM_SERVICE
+            ) as AlarmManager
+
+            alarmManager.cancel(pendingIntent)
+            pendingIntent.cancel()
+        }
+    }
+
+    private fun canScheduleExactAlarms(
+        context: Context
+    ): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            return true
+        }
+
+        val alarmManager = context.getSystemService(
+            Context.ALARM_SERVICE
+        ) as AlarmManager
+
+        return alarmManager.canScheduleExactAlarms()
+    }
+
+    private fun readAlarms(
+        prefs: android.content.SharedPreferences
+    ): JSONObject {
+        return try {
+            JSONObject(
+                prefs.getString(KEY_ALARMS, "{}") ?: "{}"
+            )
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not read saved alarms", error)
+            JSONObject()
+        }
     }
 }

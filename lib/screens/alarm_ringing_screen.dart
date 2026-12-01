@@ -13,6 +13,7 @@ class AlarmRingingScreen extends StatefulWidget {
   final String soundId;
   final String label;
   final String? customSoundPath;
+  final String? occurrenceKey;
   final Passage? initialPassage;
 
   const AlarmRingingScreen({
@@ -22,6 +23,7 @@ class AlarmRingingScreen extends StatefulWidget {
     required this.soundId,
     required this.label,
     this.customSoundPath,
+    this.occurrenceKey,
     this.initialPassage,
   });
 
@@ -41,15 +43,13 @@ class _AlarmRingingScreenState extends State<AlarmRingingScreen> {
   }
 
   Future<void> _start() async {
+    // Native AlarmReceiver has already started the alarm audio.
+    // Do not call AudioService.play() again here because that would
+    // restart the native service and could overwrite occurrence data.
     try {
-      await AudioService.instance.play(
-        widget.soundId,
-        widget.customSoundPath,
-      );
-
       await AudioService.instance.lockVolume();
     } catch (e) {
-      debugPrint('Alarm audio error: $e');
+      debugPrint('Alarm volume lock error: $e');
     }
 
     try {
@@ -134,7 +134,7 @@ class _AlarmRingingScreenState extends State<AlarmRingingScreen> {
                   onPressed: (isLoading || passage == null)
                       ? null
                       : () {
-                    Navigator.pushReplacement(
+                    Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (_) => PassageScreen(
@@ -145,6 +145,8 @@ class _AlarmRingingScreenState extends State<AlarmRingingScreen> {
                           customSoundPath:
                           widget.customSoundPath,
                           label: widget.label,
+                          occurrenceKey:
+                          widget.occurrenceKey,
                         ),
                       ),
                     );

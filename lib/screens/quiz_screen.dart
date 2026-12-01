@@ -17,6 +17,7 @@ class QuizScreen extends StatefulWidget {
   final String soundId;
   final String label;
   final String? customSoundPath;
+  final String? occurrenceKey;
 
   const QuizScreen({
     super.key,
@@ -26,6 +27,7 @@ class QuizScreen extends StatefulWidget {
     required this.soundId,
     required this.label,
     this.customSoundPath,
+    this.occurrenceKey,
   });
 
   @override
@@ -46,12 +48,37 @@ class _QuizScreenState extends State<QuizScreen> {
 
   Timer? _timer;
 
+  late final String _occurrenceKey;
+
   @override
   void initState() {
     super.initState();
 
+    _occurrenceKey =
+        widget.occurrenceKey ?? _createOccurrenceKey();
+
+    _muteQuizAudio();
+
     if (widget.passage.questions.isNotEmpty) {
       _startTimer();
+    }
+  }
+
+  String _createOccurrenceKey() {
+    final now = DateTime.now();
+
+    final year = now.year.toString().padLeft(4, '0');
+    final month = now.month.toString().padLeft(2, '0');
+    final day = now.day.toString().padLeft(2, '0');
+
+    return '$year-$month-$day';
+  }
+
+  Future<void> _muteQuizAudio() async {
+    try {
+      await AudioService.instance.muteAudio();
+    } catch (e) {
+      debugPrint('Quiz audio mute error: $e');
     }
   }
 
@@ -149,6 +176,8 @@ class _QuizScreenState extends State<QuizScreen> {
       MaterialPageRoute(
         builder: (_) => AlarmDismissedScreen(
           attempts: _wrongAttempts + 1,
+          alarmId: widget.alarmId,
+          occurrenceKey: _occurrenceKey,
         ),
       ),
     );
@@ -174,6 +203,7 @@ class _QuizScreenState extends State<QuizScreen> {
           _isCorrect = false;
         });
 
+        // Quiz remains muted while answering.
         _startTimer();
       }
     });
@@ -189,13 +219,10 @@ class _QuizScreenState extends State<QuizScreen> {
     _isLoadingNextPassage = true;
     _timer?.cancel();
 
-    if (mounted) {
-      setState(() {});
-    }
+    setState(() {});
 
     try {
-      await AudioService.instance.resumeVolume();
-
+      // Keep audio muted while fetching the next passage.
       final newPassage =
       await PassageService().getNextPassage(widget.domain);
 
@@ -204,6 +231,11 @@ class _QuizScreenState extends State<QuizScreen> {
       if (newPassage.questions.isEmpty) {
         throw Exception('The new passage has no questions.');
       }
+
+      // Resume only after the new passage has loaded successfully.
+      await AudioService.instance.resumeVolume();
+
+      if (!mounted) return;
 
       Navigator.pushReplacement(
         context,
@@ -214,6 +246,7 @@ class _QuizScreenState extends State<QuizScreen> {
             soundId: widget.soundId,
             customSoundPath: widget.customSoundPath,
             label: widget.label,
+            occurrenceKey: _occurrenceKey,
             initialPassage: newPassage,
           ),
         ),
@@ -233,7 +266,9 @@ class _QuizScreenState extends State<QuizScreen> {
         ),
       );
 
+      // Audio remains muted if loading fails.
       _startTimer();
+
       setState(() {});
     }
   }

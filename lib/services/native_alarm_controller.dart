@@ -19,13 +19,13 @@ class NativeAlarmController {
     String? customSoundPath,
   }) async {
     // Flutter: Monday = 0 ... Sunday = 6
-    // Kotlin:  Monday = 1 ... Sunday = 7
-    final nativeRepeatDays = repeatDays
-        .map((day) => day + 1)
+    // Android: Sunday = 1 ... Saturday = 7
+    final List<int> nativeRepeatDays = repeatDays
+        .map((day) => day == 6 ? 1 : day + 2)
         .toList();
 
-    await _channel.invokeMethod<bool>('scheduleAlarm', {
-      'id': id,
+    await _channel.invokeMethod('scheduleAlarm', {
+      'alarmId': id,
       'hour': hour,
       'minute': minute,
       'repeatDays': nativeRepeatDays,
@@ -35,32 +35,34 @@ class NativeAlarmController {
   }
 
   Future<void> cancelAlarm(int id) async {
-    await _channel.invokeMethod<bool>('cancelAlarm', {
-      'id': id,
+    await _channel.invokeMethod('cancelAlarm', {
+      'alarmId': id,
     });
+  }
+
+  Future<void> cancelAllAlarms() async {
+    await _channel.invokeMethod('cancelAllAlarms');
   }
 
   Future<void> startAlarm({
     required String soundId,
     String? customSoundPath,
   }) async {
-    await _channel.invokeMethod<bool>('startAlarm', {
+    await _channel.invokeMethod('startAlarm', {
       'soundId': soundId,
       'customSoundPath': customSoundPath,
     });
   }
 
   Future<void> muteAlarm() async {
-    await _channel.invokeMethod<bool>('muteAlarm');
+    await _channel.invokeMethod('muteAlarm');
   }
 
   Future<void> resumeAlarm() async {
-    await _channel.invokeMethod<bool>('resumeAlarm');
+    await _channel.invokeMethod('resumeAlarm');
   }
-  Future<void> cancelAllAlarms() async {
-    await _channel.invokeMethod<bool>('cancelAllAlarms');
-  }
+
   Future<void> stopAlarm() async {
-    await _channel.invokeMethod<bool>('stopAlarm');
+    await _channel.invokeMethod('stopAlarm');
   }
 }

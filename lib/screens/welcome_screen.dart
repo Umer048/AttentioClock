@@ -1,4 +1,7 @@
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
 import 'home_screen.dart';
 import '../main.dart';
 
@@ -15,6 +18,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
   late Animation<Offset> _slideAnimation;
+
+  bool _isStarting = false;
 
   @override
   void initState() {
@@ -70,6 +75,59 @@ class _WelcomeScreenState extends State<WelcomeScreen>
     _controller.forward();
   }
 
+  Future<void> _getStarted() async {
+    if (_isStarting) return;
+
+    setState(() {
+      _isStarting = true;
+    });
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+
+      final saved = await prefs.setBool(
+        'attentio_welcome_completed',
+        true,
+      );
+
+      if (!saved) {
+        throw StateError('Welcome status could not be saved.');
+      }
+
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        PageRouteBuilder(
+          pageBuilder: (_, __, ___) => const HomeScreen(),
+          transitionsBuilder: (_, animation, __, child) {
+            return FadeTransition(
+              opacity: animation,
+              child: child,
+            );
+          },
+          transitionDuration: const Duration(milliseconds: 800),
+        ),
+      );
+    } catch (e) {
+      debugPrint('Welcome screen error: $e');
+
+      if (!mounted) return;
+
+      setState(() {
+        _isStarting = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Unable to save settings. Please try again.',
+          ),
+        ),
+      );
+    }
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -103,6 +161,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                 const Spacer(flex: 2),
 
                 // ICON
+
                 ScaleTransition(
                   scale: _scaleAnimation,
                   child: FadeTransition(
@@ -120,7 +179,9 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primary.withValues(alpha: 0.4),
+                            color: AppColors.primary.withValues(
+                              alpha: 0.4,
+                            ),
                             blurRadius: 40,
                             spreadRadius: 10,
                           ),
@@ -138,6 +199,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                 SizedBox(height: screenHeight < 700 ? 20 : 40),
 
                 // TEXT
+
                 SlideTransition(
                   position: _slideAnimation,
                   child: FadeTransition(
@@ -195,6 +257,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                 const Spacer(flex: 3),
 
                 // BUTTON
+
                 SlideTransition(
                   position: _slideAnimation,
                   child: FadeTransition(
@@ -203,23 +266,16 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                       width: double.infinity,
                       height: 60,
                       child: ElevatedButton(
-                        onPressed: () {
-                          Navigator.pushReplacement(
-                            context,
-                            PageRouteBuilder(
-                              pageBuilder: (_, __, ___) => const HomeScreen(),
-                              transitionsBuilder: (_, animation, __, child) {
-                                return FadeTransition(
-                                  opacity: animation,
-                                  child: child,
-                                );
-                              },
-                              transitionDuration:
-                                  const Duration(milliseconds: 800),
-                            ),
-                          );
-                        },
-                        child: const Text(
+                        onPressed: _isStarting ? null : _getStarted,
+                        child: _isStarting
+                            ? const SizedBox(
+                          height: 24,
+                          width: 24,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                          ),
+                        )
+                            : const Text(
                           "GET STARTED",
                           style: TextStyle(
                             fontSize: 18,
