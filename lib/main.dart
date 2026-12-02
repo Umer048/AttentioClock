@@ -31,6 +31,8 @@ String? _pendingAlarmPayload;
 Map<String, dynamic>? _pendingNativeAlarmData;
 
 bool _ringingScreenOpened = false;
+bool _openingAlarm = false;
+String? _activeNativeOccurrenceKey;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -39,7 +41,6 @@ Future<void> main() async {
 
   try {
     final prefs = await SharedPreferences.getInstance();
-
     showWelcome =
     !(prefs.getBool('attentio_welcome_completed') ?? false);
   } catch (e) {
@@ -65,7 +66,7 @@ Future<void> _initializeNativeAlarmBridge() async {
       }
     });
 
-    // Retrieve an alarm received while Flutter was not running.
+    // Retrieve alarm data received before Flutter was ready.
     final pending = await _alarmChannel.invokeMethod<dynamic>(
       'getPendingAlarm',
     );
@@ -87,7 +88,7 @@ Future<void> _initializeNotifications() async {
         final payload = response.payload;
 
         if (payload != null && payload.isNotEmpty) {
-          _openRingingScreen(payload);
+          unawaited(_openRingingScreen(payload));
         }
       },
     );
@@ -104,12 +105,7 @@ Future<void> _initializeNotifications() async {
       _pendingAlarmPayload = launchPayload;
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        final payload = _pendingAlarmPayload;
-        _pendingAlarmPayload = null;
-
-        if (payload != null) {
-          _openRingingScreen(payload);
-        }
+        _processPendingAlarms();
       });
     }
   } catch (e, stackTrace) {
@@ -195,11 +191,22 @@ DateTime? _getNotificationOccurrence(
   return occurrence;
 }
 
+Future<void> _acknowledgeNativeAlarm(
+    String occurrenceKey,
+    ) async {
+  try {
+    await _alarmChannel.invokeMethod(
+      'acknowledgeAlarm',
+      {'occurrenceKey': occurrenceKey},
+    );
+  } catch (e) {
+    debugPrint('Native alarm acknowledgement error: $e');
+  }
+}
+
 Future<void> _openNativeAlarm(
     Map<String, dynamic> data,
     ) async {
-  if (_ringingScreenOpened) return;
-
   final rawId = data['alarmId'];
 
   final int? alarmId = rawId is int
@@ -217,10 +224,24 @@ Future<void> _openNativeAlarm(
     return;
   }
 
+  // Ignore duplicate events while the same screen is already open.
+  if (_ringingScreenOpened &&
+      _activeNativeOccurrenceKey == occurrenceKey) {
+    await _acknowledgeNativeAlarm(occurrenceKey);
+    return;
+  }
+
+  // Do not lose an alarm if another alarm is being opened.
+  if (_openingAlarm || _ringingScreenOpened) {
+    _pendingNativeAlarmData = data;
+    return;
+  }
+
+  // Lock immediately, before any asynchronous storage operation.
+  _openingAlarm = true;
+
   try {
     final storage = AlarmStorageService();
-
-    // Retrieve the original saved alarm settings.
     final alarms = await storage.loadAlarms();
 
     Map<String, dynamic>? savedAlarm;
@@ -233,11 +254,10 @@ Future<void> _openNativeAlarm(
     }
 
     if (savedAlarm == null) {
-      debugPrint('Native alarm $alarmId was not found in storage.');
+      debugPrint('Alarm $alarmId was not found in storage.');
       return;
     }
 
-    // Do not open the ringing screen for a disabled alarm.
     if (savedAlarm['enabled'] != true) {
       debugPrint('Ignoring disabled alarm $alarmId.');
       return;
@@ -249,7 +269,8 @@ Future<void> _openNativeAlarm(
     );
 
     if (alreadyDismissed) {
-      debugPrint('Native alarm occurrence was already dismissed.');
+      debugPrint('Alarm occurrence was already dismissed.');
+      await _acknowledgeNativeAlarm(occurrenceKey);
       return;
     }
 
@@ -257,51 +278,65 @@ Future<void> _openNativeAlarm(
 
     if (navigator == null) {
       _pendingNativeAlarmData = data;
-
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final pending = _pendingNativeAlarmData;
-        _pendingNativeAlarmData = null;
-
-        if (pending != null) {
-          _openNativeAlarm(pending);
-        }
-      });
-
       return;
     }
 
-    if (_ringingScreenOpened) return;
-
     _ringingScreenOpened = true;
+    _activeNativeOccurrenceKey = occurrenceKey;
 
-    try {
-      await navigator.push(
-        MaterialPageRoute(
-          fullscreenDialog: true,
-          builder: (_) => AlarmRingingScreen(
-            alarmId: alarmId,
-            domain: savedAlarm!['domain'] as String? ?? 'Islamic',
-            soundId: savedAlarm['soundId'] as String? ??
-                'gentle_chimes',
-            customSoundPath:
-            savedAlarm['customSoundPath'] as String?,
-            label: savedAlarm['label'] as String? ?? '',
-            occurrenceKey: occurrenceKey,
-          ),
+    // Push the ringing screen immediately.
+    final routeFuture = navigator.push<void>(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => AlarmRingingScreen(
+          alarmId: alarmId,
+          domain: savedAlarm!['domain'] as String? ?? 'Islamic',
+          soundId:
+          savedAlarm['soundId'] as String? ?? 'gentle_chimes',
+          customSoundPath:
+          savedAlarm['customSoundPath'] as String?,
+          label: savedAlarm['label'] as String? ?? '',
+          occurrenceKey: occurrenceKey,
         ),
-      );
-    } finally {
+      ),
+    );
+
+    // Acknowledge only after the route has been pushed.
+    await _acknowledgeNativeAlarm(occurrenceKey);
+
+    routeFuture.whenComplete(() {
       _ringingScreenOpened = false;
-    }
+      _activeNativeOccurrenceKey = null;
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _processPendingAlarms();
+      });
+    });
   } catch (e, stackTrace) {
     _ringingScreenOpened = false;
+    _activeNativeOccurrenceKey = null;
+
     debugPrint('Native alarm screen error: $e');
     debugPrintStack(stackTrace: stackTrace);
+  } finally {
+    _openingAlarm = false;
+
+    // Process a different alarm that arrived while opening this one.
+    if (!_ringingScreenOpened) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _processPendingAlarms();
+      });
+    }
   }
 }
 
 Future<void> _openRingingScreen(String payload) async {
-  if (_ringingScreenOpened) return;
+  if (_openingAlarm || _ringingScreenOpened) {
+    _pendingAlarmPayload = payload;
+    return;
+  }
+
+  _openingAlarm = true;
 
   try {
     final decoded = jsonDecode(payload);
@@ -326,15 +361,28 @@ Future<void> _openRingingScreen(String payload) async {
     final occurrence = _getNotificationOccurrence(data);
 
     if (occurrence == null) {
-      debugPrint(
-        'Ignoring an expired or invalid alarm notification.',
-      );
+      debugPrint('Ignoring expired or invalid alarm notification.');
       return;
     }
 
     final occurrenceKey = _formatOccurrenceKey(occurrence);
 
     final storage = AlarmStorageService();
+    final alarms = await storage.loadAlarms();
+
+    Map<String, dynamic>? savedAlarm;
+
+    for (final alarm in alarms) {
+      if (alarm['id'] == alarmId) {
+        savedAlarm = alarm;
+        break;
+      }
+    }
+
+    if (savedAlarm == null || savedAlarm['enabled'] != true) {
+      debugPrint('Notification belongs to an unavailable alarm.');
+      return;
+    }
 
     final alreadyDismissed = await storage.isAlarmDismissed(
       alarmId: alarmId,
@@ -353,33 +401,69 @@ Future<void> _openRingingScreen(String payload) async {
       return;
     }
 
-    if (_ringingScreenOpened) return;
-
     _ringingScreenOpened = true;
 
-    try {
-      await navigator.push(
-        MaterialPageRoute(
-          fullscreenDialog: true,
-          builder: (_) => AlarmRingingScreen(
-            alarmId: alarmId,
-            domain: data['domain'] as String? ?? 'Islamic',
-            soundId:
-            data['soundId'] as String? ?? 'gentle_chimes',
-            customSoundPath:
-            data['customSoundPath'] as String?,
-            label: data['label'] as String? ?? '',
-            occurrenceKey: occurrenceKey,
-          ),
+    final routeFuture = navigator.push<void>(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => AlarmRingingScreen(
+          alarmId: alarmId,
+          domain: savedAlarm!['domain'] as String? ??
+              data['domain'] as String? ??
+              'Islamic',
+          soundId: savedAlarm['soundId'] as String? ??
+              data['soundId'] as String? ??
+              'gentle_chimes',
+          customSoundPath:
+          savedAlarm['customSoundPath'] as String? ??
+              data['customSoundPath'] as String?,
+          label: savedAlarm['label'] as String? ??
+              data['label'] as String? ??
+              '',
+          occurrenceKey: occurrenceKey,
         ),
-      );
-    } finally {
+      ),
+    );
+
+    routeFuture.whenComplete(() {
       _ringingScreenOpened = false;
-    }
+
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _processPendingAlarms();
+      });
+    });
   } catch (e, stackTrace) {
     _ringingScreenOpened = false;
+
     debugPrint('Alarm screen error: $e');
     debugPrintStack(stackTrace: stackTrace);
+  } finally {
+    _openingAlarm = false;
+
+    if (!_ringingScreenOpened) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _processPendingAlarms();
+      });
+    }
+  }
+}
+
+void _processPendingAlarms() {
+  if (_openingAlarm || _ringingScreenOpened) return;
+
+  final nativeData = _pendingNativeAlarmData;
+
+  if (nativeData != null) {
+    _pendingNativeAlarmData = null;
+    unawaited(_openNativeAlarm(nativeData));
+    return;
+  }
+
+  final payload = _pendingAlarmPayload;
+
+  if (payload != null) {
+    _pendingAlarmPayload = null;
+    unawaited(_openRingingScreen(payload));
   }
 }
 
@@ -401,19 +485,7 @@ class _MyAppState extends State<MyApp> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final payload = _pendingAlarmPayload;
-      _pendingAlarmPayload = null;
-
-      if (payload != null) {
-        _openRingingScreen(payload);
-      }
-
-      final nativeData = _pendingNativeAlarmData;
-      _pendingNativeAlarmData = null;
-
-      if (nativeData != null) {
-        _openNativeAlarm(nativeData);
-      }
+      _processPendingAlarms();
     });
   }
 

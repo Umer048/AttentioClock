@@ -1,4 +1,3 @@
-
 package com.muqaddas.attentio_clock
 
 import android.app.AlarmManager
@@ -18,24 +17,18 @@ import org.json.JSONObject
 class MainActivity : FlutterActivity() {
 
     companion object {
-        private const val CHANNEL =
-            "com.muqaddas.attentio_clock/alarm"
-
-        private const val PREFS =
-            "attentio_pending_native_alarm"
-
-        private const val PENDING_KEY =
-            "pending_alarm"
+        private const val CHANNEL = "com.muqaddas.attentio_clock/alarm"
+        private const val PREFS = "attentio_pending_native_alarm"
+        private const val PENDING_KEY = "pending_alarm"
+        private const val ALARM_NOTIFICATION_BASE = 740000
     }
 
     private var alarmChannel: MethodChannel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Save alarm information BEFORE Flutter starts.
+        // Save alarm data before Flutter starts initializing.
         saveAlarmIntent(intent)
-
         super.onCreate(savedInstanceState)
-
         applyAlarmWindowFlags()
     }
 
@@ -43,28 +36,16 @@ class MainActivity : FlutterActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
 
-        // Save first so the event is not lost if Flutter is not ready.
+        // Keep data saved until Flutter confirms the screen is open.
         saveAlarmIntent(intent)
 
         val alarmData = extractAlarmData(intent)
-
         if (alarmData != null) {
-            val channel = alarmChannel
-
-            if (channel != null) {
-                channel.invokeMethod("alarmTriggered", alarmData)
-
-                // Flutter is already listening; remove the pending copy.
-                clearPendingAlarm()
-            }
+            alarmChannel?.invokeMethod("alarmTriggered", alarmData)
         }
-
-        applyAlarmWindowFlags()
     }
 
-    override fun configureFlutterEngine(
-        flutterEngine: FlutterEngine
-    ) {
+    override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
 
         alarmChannel = MethodChannel(
@@ -73,46 +54,39 @@ class MainActivity : FlutterActivity() {
         )
 
         alarmChannel?.setMethodCallHandler { call, result ->
-
             when (call.method) {
 
                 "getPendingAlarm" -> {
                     try {
-                        val prefs = getSharedPreferences(
-                            PREFS,
-                            MODE_PRIVATE
-                        )
+                        val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
+                        val pending = prefs.getString(PENDING_KEY, null)
 
-                        val pendingAlarm =
-                            prefs.getString(PENDING_KEY, null)
-
-                        if (pendingAlarm == null) {
+                        if (pending == null) {
                             result.success(null)
                         } else {
-                            val json = JSONObject(pendingAlarm)
-                            val data = HashMap<String, Any?>()
-                            val keys = json.keys()
+                            val json = JSONObject(pending)
 
-                            while (keys.hasNext()) {
-                                val key = keys.next()
-                                val value = json.get(key)
+                            val data = hashMapOf<String, Any?>(
+                                "alarmId" to json.optInt("alarmId", -1),
+                                "soundId" to json.optString(
+                                    "soundId",
+                                    "gentle_chimes"
+                                ),
+                                "customSoundPath" to
+                                        if (json.isNull("customSoundPath")) {
+                                            null
+                                        } else {
+                                            json.optString("customSoundPath")
+                                        },
+                                "occurrenceKey" to
+                                        json.optString("occurrenceKey", ""),
+                                "triggerAtMillis" to
+                                        json.optLong("triggerAtMillis", 0L)
+                            )
 
-                                data[key] =
-                                    if (value == JSONObject.NULL) {
-                                        null
-                                    } else {
-                                        value
-                                    }
-                            }
-
-                            // Remove only after successfully reading it.
-                            prefs.edit()
-                                .remove(PENDING_KEY)
-                                .commit()
-
+                            // IMPORTANT: Do not remove pending data here.
                             result.success(data)
                         }
-
                     } catch (error: Exception) {
                         result.error(
                             "ALARM_DATA_ERROR",
@@ -122,22 +96,66 @@ class MainActivity : FlutterActivity() {
                     }
                 }
 
+                "acknowledgeAlarm" -> {
+                    val occurrenceKey =
+                        call.argument<String>("occurrenceKey")
+
+                    if (occurrenceKey.isNullOrBlank()) {
+                        result.error(
+                            "INVALID_ARGUMENT",
+                            "Missing occurrence key",
+                            null
+                        )
+                    } else {
+                        val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
+                        val pending = prefs.getString(PENDING_KEY, null)
+
+                        try {
+                            if (pending != null) {
+                                val json = JSONObject(pending)
+
+                                // Only clear the exact alarm Flutter opened.
+                                if (
+                                    json.optString("occurrenceKey") ==
+                                    occurrenceKey
+                                ) {
+                                    val alarmId = json.optInt("alarmId", -1)
+
+                                    prefs.edit()
+                                        .remove(PENDING_KEY)
+                                        .commit()
+
+                                    // Dismiss the actual ringing notification.
+                                    if (alarmId in 0..99999) {
+                                        val manager =
+                                            getSystemService(
+                                                NOTIFICATION_SERVICE
+                                            ) as NotificationManager
+
+                                        manager.cancel(
+                                            ALARM_NOTIFICATION_BASE + alarmId
+                                        )
+                                    }
+                                }
+                            }
+
+                            result.success(true)
+                        } catch (error: Exception) {
+                            result.error(
+                                "ALARM_ACK_ERROR",
+                                error.message,
+                                null
+                            )
+                        }
+                    }
+                }
+
                 "scheduleAlarm" -> {
-                    val alarmId =
-                        call.argument<Int>("alarmId")
-
-                    val hour =
-                        call.argument<Int>("hour")
-
-                    val minute =
-                        call.argument<Int>("minute")
-
-                    val repeatDays =
-                        call.argument<List<Int>>("repeatDays")
-
-                    val soundId =
-                        call.argument<String>("soundId")
-
+                    val alarmId = call.argument<Int>("alarmId")
+                    val hour = call.argument<Int>("hour")
+                    val minute = call.argument<Int>("minute")
+                    val repeatDays = call.argument<List<Int>>("repeatDays")
+                    val soundId = call.argument<String>("soundId")
                     val customSoundPath =
                         call.argument<String>("customSoundPath")
 
@@ -177,8 +195,7 @@ class MainActivity : FlutterActivity() {
                 }
 
                 "cancelAlarm" -> {
-                    val alarmId =
-                        call.argument<Int>("alarmId")
+                    val alarmId = call.argument<Int>("alarmId")
 
                     if (alarmId == null) {
                         result.error(
@@ -187,41 +204,31 @@ class MainActivity : FlutterActivity() {
                             null
                         )
                     } else {
-                        result.success(
-                            AlarmScheduler.cancel(this, alarmId)
-                        )
+                        result.success(AlarmScheduler.cancel(this, alarmId))
                     }
                 }
 
                 "cancelAllAlarms" -> {
-                    result.success(
-                        AlarmScheduler.cancelAll(this)
-                    )
+                    result.success(AlarmScheduler.cancelAll(this))
                 }
 
                 "canScheduleExactAlarms" -> {
-                    result.success(
-                        canScheduleExactAlarms()
-                    )
+                    result.success(canScheduleExactAlarms())
                 }
 
                 "requestExactAlarmPermission" -> {
                     try {
                         if (
-                            Build.VERSION.SDK_INT >=
-                            Build.VERSION_CODES.S &&
+                            Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
                             !canScheduleExactAlarms()
                         ) {
                             val settingsIntent = Intent(
                                 Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
                                 Uri.parse("package:$packageName")
                             )
-
                             startActivity(settingsIntent)
                         }
-
                         result.success(true)
-
                     } catch (error: Exception) {
                         result.error(
                             "EXACT_ALARM_PERMISSION_ERROR",
@@ -232,9 +239,7 @@ class MainActivity : FlutterActivity() {
                 }
 
                 "canPostNotifications" -> {
-                    result.success(
-                        canPostNotifications()
-                    )
+                    result.success(canPostNotifications())
                 }
 
                 "openNotificationSettings" -> {
@@ -247,10 +252,8 @@ class MainActivity : FlutterActivity() {
                                 packageName
                             )
                         }
-
                         startActivity(settingsIntent)
                         result.success(true)
-
                     } catch (error: Exception) {
                         result.error(
                             "NOTIFICATION_SETTINGS_ERROR",
@@ -261,9 +264,7 @@ class MainActivity : FlutterActivity() {
                 }
 
                 "canUseFullScreenIntent" -> {
-                    result.success(
-                        canUseFullScreenIntent()
-                    )
+                    result.success(canUseFullScreenIntent())
                 }
 
                 "requestFullScreenIntentPermission" -> {
@@ -276,12 +277,9 @@ class MainActivity : FlutterActivity() {
                                 Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
                                 Uri.parse("package:$packageName")
                             )
-
                             startActivity(settingsIntent)
                         }
-
                         result.success(true)
-
                     } catch (error: Exception) {
                         result.error(
                             "FULL_SCREEN_PERMISSION_ERROR",
@@ -293,35 +291,24 @@ class MainActivity : FlutterActivity() {
 
                 "startAlarm" -> {
                     val soundId =
-                        call.argument<String>("soundId")
-                            ?: "gentle_chimes"
-
+                        call.argument<String>("soundId") ?: "gentle_chimes"
                     val customPath =
                         call.argument<String>("customSoundPath")
 
                     val serviceIntent =
-                        Intent(
-                            this,
-                            AlarmAudioService::class.java
-                        ).apply {
+                        Intent(this, AlarmAudioService::class.java).apply {
                             action = AlarmAudioService.ACTION_START
-
                             putExtra("soundId", soundId)
                             putExtra("customSoundPath", customPath)
                         }
 
                     try {
-                        if (
-                            Build.VERSION.SDK_INT >=
-                            Build.VERSION_CODES.O
-                        ) {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                             startForegroundService(serviceIntent)
                         } else {
                             startService(serviceIntent)
                         }
-
                         result.success(true)
-
                     } catch (error: Exception) {
                         result.error(
                             "AUDIO_START_FAILED",
@@ -332,24 +319,15 @@ class MainActivity : FlutterActivity() {
                 }
 
                 "muteAlarm" -> {
-                    sendAudioAction(
-                        AlarmAudioService.ACTION_MUTE,
-                        result
-                    )
+                    sendAudioAction(AlarmAudioService.ACTION_MUTE, result)
                 }
 
                 "resumeAlarm" -> {
-                    sendAudioAction(
-                        AlarmAudioService.ACTION_RESUME,
-                        result
-                    )
+                    sendAudioAction(AlarmAudioService.ACTION_RESUME, result)
                 }
 
                 "stopAlarm" -> {
-                    sendAudioAction(
-                        AlarmAudioService.ACTION_STOP,
-                        result
-                    )
+                    sendAudioAction(AlarmAudioService.ACTION_STOP, result)
                 }
 
                 else -> result.notImplemented()
@@ -358,20 +336,14 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun canScheduleExactAlarms(): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
-            return true
-        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true
 
-        val alarmManager =
-            getSystemService(ALARM_SERVICE) as AlarmManager
-
+        val alarmManager = getSystemService(ALARM_SERVICE) as AlarmManager
         return alarmManager.canScheduleExactAlarms()
     }
 
     private fun canPostNotifications(): Boolean {
-        if (Build.VERSION.SDK_INT < 33) {
-            return true
-        }
+        if (Build.VERSION.SDK_INT < 33) return true
 
         return checkSelfPermission(
             android.Manifest.permission.POST_NOTIFICATIONS
@@ -379,15 +351,12 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun canUseFullScreenIntent(): Boolean {
-        if (Build.VERSION.SDK_INT < 34) {
-            return true
-        }
+        if (Build.VERSION.SDK_INT < 34) return true
 
-        val notificationManager =
-            getSystemService(NOTIFICATION_SERVICE)
-                    as NotificationManager
+        val manager =
+            getSystemService(NOTIFICATION_SERVICE) as NotificationManager
 
-        return notificationManager.canUseFullScreenIntent()
+        return manager.canUseFullScreenIntent()
     }
 
     private fun sendAudioAction(
@@ -396,16 +365,12 @@ class MainActivity : FlutterActivity() {
     ) {
         try {
             val serviceIntent =
-                Intent(
-                    this,
-                    AlarmAudioService::class.java
-                ).apply {
+                Intent(this, AlarmAudioService::class.java).apply {
                     this.action = action
                 }
 
             startService(serviceIntent)
             result.success(true)
-
         } catch (error: Exception) {
             result.error(
                 "AUDIO_ACTION_FAILED",
@@ -418,86 +383,45 @@ class MainActivity : FlutterActivity() {
     private fun saveAlarmIntent(intent: Intent?) {
         val data = extractAlarmData(intent) ?: return
 
-        val saved = getSharedPreferences(
-            PREFS,
-            MODE_PRIVATE
-        ).edit()
-            .putString(
-                PENDING_KEY,
-                JSONObject(data).toString()
-            )
-            .commit()
-
-        if (!saved) {
-            android.util.Log.e(
-                "AttentioClock",
-                "Could not persist pending alarm data"
-            )
-        }
-    }
-
-    private fun clearPendingAlarm() {
-        getSharedPreferences(
-            PREFS,
-            MODE_PRIVATE
-        ).edit()
-            .remove(PENDING_KEY)
+        getSharedPreferences(PREFS, MODE_PRIVATE)
+            .edit()
+            .putString(PENDING_KEY, JSONObject(data).toString())
             .commit()
     }
 
     private fun extractAlarmData(
         intent: Intent?
     ): HashMap<String, Any?>? {
-
-        if (
-            intent == null ||
-            !intent.hasExtra("nativeAlarmId")
-        ) {
+        if (intent == null || !intent.hasExtra("nativeAlarmId")) {
             return null
         }
 
-        val alarmId =
-            intent.getIntExtra("nativeAlarmId", -1)
-
+        val alarmId = intent.getIntExtra("nativeAlarmId", -1)
         val occurrenceKey =
             intent.getStringExtra("nativeOccurrenceKey") ?: ""
 
-        if (
-            alarmId !in 0..99999 ||
-            occurrenceKey.isBlank()
-        ) {
+        if (alarmId !in 0..99999 || occurrenceKey.isBlank()) {
             return null
         }
 
         return hashMapOf(
             "alarmId" to alarmId,
-
             "soundId" to (
                     intent.getStringExtra("nativeSoundId")
                         ?: "gentle_chimes"
                     ),
-
             "customSoundPath" to
                     intent.getStringExtra("nativeCustomSoundPath"),
-
             "occurrenceKey" to occurrenceKey,
-
             "triggerAtMillis" to
-                    intent.getLongExtra(
-                        "nativeTriggerAtMillis",
-                        0L
-                    )
+                    intent.getLongExtra("nativeTriggerAtMillis", 0L)
         )
     }
 
     private fun applyAlarmWindowFlags() {
-        if (
-            Build.VERSION.SDK_INT >=
-            Build.VERSION_CODES.O_MR1
-        ) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
-
         } else {
             @Suppress("DEPRECATION")
             window.addFlags(
@@ -506,8 +430,6 @@ class MainActivity : FlutterActivity() {
             )
         }
 
-        window.addFlags(
-            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
-        )
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 }
