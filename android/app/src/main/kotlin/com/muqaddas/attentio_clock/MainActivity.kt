@@ -1,3 +1,4 @@
+
 package com.muqaddas.attentio_clock
 
 import android.app.AlarmManager
@@ -8,6 +9,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.util.Log
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -17,6 +19,7 @@ import org.json.JSONObject
 class MainActivity : FlutterActivity() {
 
     companion object {
+        private const val TAG = "AttentioMainActivity"
         private const val CHANNEL = "com.muqaddas.attentio_clock/alarm"
         private const val PREFS = "attentio_pending_native_alarm"
         private const val PENDING_KEY = "pending_alarm"
@@ -26,9 +29,12 @@ class MainActivity : FlutterActivity() {
     private var alarmChannel: MethodChannel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Save alarm data before Flutter starts initializing.
+        Log.i(TAG, "onCreate: checking launch intent")
+
         saveAlarmIntent(intent)
+
         super.onCreate(savedInstanceState)
+
         applyAlarmWindowFlags()
     }
 
@@ -36,17 +42,31 @@ class MainActivity : FlutterActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
 
-        // Keep data saved until Flutter confirms the screen is open.
+        Log.i(TAG, "onNewIntent received")
+
+        // Persist alarm information even if Flutter is not ready.
         saveAlarmIntent(intent)
 
         val alarmData = extractAlarmData(intent)
+
         if (alarmData != null) {
-            alarmChannel?.invokeMethod("alarmTriggered", alarmData)
+            Log.i(TAG, "Alarm intent received: ${alarmData["alarmId"]}")
+
+            if (alarmChannel != null) {
+                Log.i(TAG, "Sending alarmTriggered to Flutter")
+                alarmChannel?.invokeMethod("alarmTriggered", alarmData)
+            } else {
+                Log.w(TAG, "Flutter channel not ready; alarm remains pending")
+            }
+        } else {
+            Log.w(TAG, "Intent did not contain valid native alarm data")
         }
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+
+        Log.i(TAG, "Configuring alarm MethodChannel")
 
         alarmChannel = MethodChannel(
             flutterEngine.dartExecutor.binaryMessenger,
@@ -54,6 +74,7 @@ class MainActivity : FlutterActivity() {
         )
 
         alarmChannel?.setMethodCallHandler { call, result ->
+
             when (call.method) {
 
                 "getPendingAlarm" -> {
@@ -62,6 +83,7 @@ class MainActivity : FlutterActivity() {
                         val pending = prefs.getString(PENDING_KEY, null)
 
                         if (pending == null) {
+                            Log.i(TAG, "getPendingAlarm: no pending alarm")
                             result.success(null)
                         } else {
                             val json = JSONObject(pending)
@@ -84,10 +106,18 @@ class MainActivity : FlutterActivity() {
                                         json.optLong("triggerAtMillis", 0L)
                             )
 
-                            // IMPORTANT: Do not remove pending data here.
+                            Log.i(
+                                TAG,
+                                "getPendingAlarm: returning alarm ${data["alarmId"]}, occurrence ${data["occurrenceKey"]}"
+                            )
+
+                            // Do not remove pending data here.
+                            // Flutter removes it after opening the ringing screen.
                             result.success(data)
                         }
                     } catch (error: Exception) {
+                        Log.e(TAG, "getPendingAlarm failed", error)
+
                         result.error(
                             "ALARM_DATA_ERROR",
                             error.message,
@@ -125,7 +155,6 @@ class MainActivity : FlutterActivity() {
                                         .remove(PENDING_KEY)
                                         .commit()
 
-                                    // Dismiss the actual ringing notification.
                                     if (alarmId in 0..99999) {
                                         val manager =
                                             getSystemService(
@@ -136,11 +165,23 @@ class MainActivity : FlutterActivity() {
                                             ALARM_NOTIFICATION_BASE + alarmId
                                         )
                                     }
+
+                                    Log.i(
+                                        TAG,
+                                        "Alarm $alarmId acknowledged; ringing notification dismissed"
+                                    )
+                                } else {
+                                    Log.w(
+                                        TAG,
+                                        "Acknowledgement occurrence did not match pending alarm"
+                                    )
                                 }
                             }
 
                             result.success(true)
                         } catch (error: Exception) {
+                            Log.e(TAG, "acknowledgeAlarm failed", error)
+
                             result.error(
                                 "ALARM_ACK_ERROR",
                                 error.message,
@@ -185,6 +226,8 @@ class MainActivity : FlutterActivity() {
                                 )
                             )
                         } catch (error: Exception) {
+                            Log.e(TAG, "scheduleAlarm failed", error)
+
                             result.error(
                                 "SCHEDULE_FAILED",
                                 error.message,
@@ -226,8 +269,10 @@ class MainActivity : FlutterActivity() {
                                 Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
                                 Uri.parse("package:$packageName")
                             )
+
                             startActivity(settingsIntent)
                         }
+
                         result.success(true)
                     } catch (error: Exception) {
                         result.error(
@@ -252,6 +297,7 @@ class MainActivity : FlutterActivity() {
                                 packageName
                             )
                         }
+
                         startActivity(settingsIntent)
                         result.success(true)
                     } catch (error: Exception) {
@@ -277,8 +323,10 @@ class MainActivity : FlutterActivity() {
                                 Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
                                 Uri.parse("package:$packageName")
                             )
+
                             startActivity(settingsIntent)
                         }
+
                         result.success(true)
                     } catch (error: Exception) {
                         result.error(
@@ -292,6 +340,7 @@ class MainActivity : FlutterActivity() {
                 "startAlarm" -> {
                     val soundId =
                         call.argument<String>("soundId") ?: "gentle_chimes"
+
                     val customPath =
                         call.argument<String>("customSoundPath")
 
@@ -308,6 +357,7 @@ class MainActivity : FlutterActivity() {
                         } else {
                             startService(serviceIntent)
                         }
+
                         result.success(true)
                     } catch (error: Exception) {
                         result.error(
@@ -333,6 +383,8 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+
+        Log.i(TAG, "Alarm MethodChannel configured successfully")
     }
 
     private fun canScheduleExactAlarms(): Boolean {
@@ -383,10 +435,15 @@ class MainActivity : FlutterActivity() {
     private fun saveAlarmIntent(intent: Intent?) {
         val data = extractAlarmData(intent) ?: return
 
-        getSharedPreferences(PREFS, MODE_PRIVATE)
+        val saved = getSharedPreferences(PREFS, MODE_PRIVATE)
             .edit()
             .putString(PENDING_KEY, JSONObject(data).toString())
             .commit()
+
+        Log.i(
+            TAG,
+            "saveAlarmIntent: alarm ${data["alarmId"]}, saved=$saved"
+        )
     }
 
     private fun extractAlarmData(
@@ -397,10 +454,12 @@ class MainActivity : FlutterActivity() {
         }
 
         val alarmId = intent.getIntExtra("nativeAlarmId", -1)
+
         val occurrenceKey =
             intent.getStringExtra("nativeOccurrenceKey") ?: ""
 
         if (alarmId !in 0..99999 || occurrenceKey.isBlank()) {
+            Log.w(TAG, "Invalid alarm ID or occurrence key in intent")
             return null
         }
 
@@ -430,6 +489,8 @@ class MainActivity : FlutterActivity() {
             )
         }
 
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        window.addFlags(
+            WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+        )
     }
 }
