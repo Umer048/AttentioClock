@@ -1,6 +1,7 @@
 
 package com.muqaddas.attentio_clock
 
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -47,22 +48,9 @@ class AlarmReceiver : BroadcastReceiver() {
             return
         }
 
-        // Show a high-priority alarm notification carrying
-        // the exact scheduled occurrence information.
-        try {
-            showAlarmNotification(
-                context = context,
-                alarmId = alarmId,
-                soundId = soundId,
-                customPath = customPath,
-                occurrenceKey = occurrenceKey,
-                triggerAtMillis = triggerAtMillis
-            )
-        } catch (error: Exception) {
-            Log.e(TAG, "Could not show alarm notification", error)
-        }
+        Log.d(TAG, "Alarm $alarmId received: $occurrenceKey")
 
-        // Start native looping alarm audio.
+        // Start the native alarm audio foreground service.
         val serviceIntent =
             Intent(context, AlarmAudioService::class.java).apply {
                 action = AlarmAudioService.ACTION_START
@@ -79,8 +67,24 @@ class AlarmReceiver : BroadcastReceiver() {
             } else {
                 context.startService(serviceIntent)
             }
+
+            Log.d(TAG, "Alarm audio service start requested")
         } catch (error: Exception) {
             Log.e(TAG, "Could not start alarm audio service", error)
+        }
+
+        // Show alarm notification independently of audio startup.
+        try {
+            showAlarmNotification(
+                context = context,
+                alarmId = alarmId,
+                soundId = soundId,
+                customPath = customPath,
+                occurrenceKey = occurrenceKey,
+                triggerAtMillis = triggerAtMillis
+            )
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not show alarm notification", error)
         }
 
         // Schedule the next occurrence for repeating alarms.
@@ -103,21 +107,7 @@ class AlarmReceiver : BroadcastReceiver() {
             context.getSystemService(Context.NOTIFICATION_SERVICE)
                     as NotificationManager
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                CHANNEL_ID,
-                CHANNEL_NAME,
-                NotificationManager.IMPORTANCE_HIGH
-            ).apply {
-                description = "Full-screen notifications for ringing alarms"
-                setSound(null, null)
-                enableVibration(true)
-                lockscreenVisibility =
-                    android.app.Notification.VISIBILITY_PUBLIC
-            }
-
-            manager.createNotificationChannel(channel)
-        }
+        createNotificationChannel(manager)
 
         val openAppIntent = Intent(
             context,
@@ -143,7 +133,7 @@ class AlarmReceiver : BroadcastReceiver() {
                     PendingIntent.FLAG_IMMUTABLE
         )
 
-        val notification = NotificationCompat.Builder(
+        val notificationBuilder = NotificationCompat.Builder(
             context,
             CHANNEL_ID
         )
@@ -153,16 +143,55 @@ class AlarmReceiver : BroadcastReceiver() {
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .setFullScreenIntent(pendingIntent, true)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
             .setAutoCancel(false)
             .setSilent(true)
-            .build()
+            .setWhen(triggerAtMillis)
+            .setShowWhen(true)
+
+        // Android 14+ requires special Full-Screen Intent access.
+        val canUseFullScreen = if (Build.VERSION.SDK_INT >= 34) {
+            manager.canUseFullScreenIntent()
+        } else {
+            true
+        }
+
+        if (canUseFullScreen) {
+            notificationBuilder.setFullScreenIntent(
+                pendingIntent,
+                true
+            )
+        }
 
         manager.notify(
             NOTIFICATION_ID_BASE + alarmId,
-            notification
+            notificationBuilder.build()
         )
+
+        Log.d(
+            TAG,
+            "Alarm notification posted for alarm $alarmId; " +
+                    "fullScreenAllowed=$canUseFullScreen"
+        )
+    }
+
+    private fun createNotificationChannel(
+        manager: NotificationManager
+    ) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                CHANNEL_NAME,
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "Full-screen notifications for ringing alarms"
+                setSound(null, null)
+                enableVibration(true)
+                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+            }
+
+            manager.createNotificationChannel(channel)
+        }
     }
 }

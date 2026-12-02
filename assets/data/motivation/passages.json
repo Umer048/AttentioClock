@@ -31,6 +31,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "What does the passage say true resilience combines?",
+        "options": [
+          "Fast conclusions with strict loyalty to the original plan",
+          "Unwavering certainty with a refusal to revisit early assumptions",
+          "Constant doubt with no fixed direction at all",
+          "A clear direction with enough intellectual room to notice when reality contradicts your map"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says resilience comes from holding a clear direction while leaving room to notice when reality contradicts your map.",
+        "references": [
+          "Cognitive Bias & Decision-Making"
+        ]
       }
     ]
   },
@@ -66,6 +80,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "According to the passage, what happens when you answer every immediate call?",
+        "options": [
+          "You become more efficient at long-term planning",
+          "You gain control over other people's schedules",
+          "You protect time for your most meaningful work",
+          "You surrender authorship of your days by default"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage states that answering every immediate call means surrendering authorship of your days by default.",
+        "references": [
+          "Prioritization & Attention"
+        ]
       }
     ]
   },
@@ -86,6 +114,34 @@
         "explanation": "The passage notes that unfamiliarity makes every small decision a negotiation, whereas familiarity lowers the mental cost.",
         "references": [
           "Skill Acquisition"
+        ]
+      },
+      {
+        "question": "What does the passage say friction often signals?",
+        "options": [
+          "A clear sign that the project should be abandoned",
+          "Information about where a system lacks clarity or skill",
+          "Proof that you lack natural talent for the work",
+          "A warning that the goal is unrealistic"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says friction is often just information about where a system lacks clarity or skill, not a signal to stop.",
+        "references": [
+          "Skill Acquisition"
+        ]
+      },
+      {
+        "question": "How does the passage advise you to treat early resistance?",
+        "options": [
+          "As evidence that the task is unnecessary",
+          "As the tuition of becoming capable",
+          "As a reason to wait for a better moment",
+          "As a verdict on your potential"
+        ],
+        "correctIndex": 1,
+        "explanation": "The closing sentence tells the reader to treat early resistance as the tuition of becoming capable rather than a verdict on potential.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -122,6 +178,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "What does the passage say hesitation disguised as caution often protects?",
+        "options": [
+          "Accuracy at the expense of speed",
+          "Relationships at the expense of income",
+          "Safety at the expense of reputation",
+          "Comfort at the expense of growth"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says hesitation disguised as caution often protects comfort at the expense of growth.",
+        "references": [
+          "Action & Decision-Making"
+        ]
       }
     ]
   },
@@ -156,6 +226,20 @@
         "explanation": "A bow kept constantly drawn loses its spring, paralleling how perpetual strain erodes discernment.",
         "references": [
           "Passage Analysis"
+        ]
+      },
+      {
+        "question": "According to the passage, what does a mind kept under perpetual strain lose?",
+        "options": [
+          "Discernment",
+          "Ambition",
+          "Physical strength",
+          "Memory"
+        ],
+        "correctIndex": 0,
+        "explanation": "The bow analogy ends by saying a mind under perpetual strain loses discernment, just as a constantly drawn bow loses its spring.",
+        "references": [
+          "Sustained Effort & Recovery"
         ]
       }
     ]
@@ -192,6 +276,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "According to the passage, what do standards define?",
+        "options": [
+          "How much enthusiasm you must show",
+          "How inspired you feel on a given day",
+          "What you do regardless of how the weather looks outside",
+          "Which days you are allowed to rest"
+        ],
+        "correctIndex": 2,
+        "explanation": "Standards are described as defining what you do regardless of changing moods, which the passage compares to weather.",
+        "references": [
+          "Self-Regulation"
+        ]
       }
     ]
   },
@@ -212,6 +310,34 @@
         "explanation": "The passage points out that unseen revisions and context are missed, and a beginning is compared against someone else's middle.",
         "references": [
           "Self-Evaluation"
+        ]
+      },
+      {
+        "question": "What does the passage say you overlook when you see someone's polished result?",
+        "options": [
+          "Their unseen revisions, timing, and circumstances",
+          "Their natural talent and genetic advantages",
+          "The amount of money they invested",
+          "The audience that eventually judged their work"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage notes that you see their visible outcome while overlooking their unseen revisions, timing, and circumstances.",
+        "references": [
+          "Self-Evaluation"
+        ]
+      },
+      {
+        "question": "What does honest comparison examine, according to the passage?",
+        "options": [
+          "Final results rather than process",
+          "Speed rather than direction",
+          "Public approval rather than private effort",
+          "Trajectory rather than snapshots"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says honest comparison looks at trajectory instead of snapshots.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -248,6 +374,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "What question does calm accountability ask, according to the passage?",
+        "options": [
+          "Who is to blame for falling short?",
+          "How harshly should I punish this lapse?",
+          "Why am I always failing at this?",
+          "What caused the gap, and what adjustment closes it next time?"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says calm accountability asks what caused the gap and what adjustment closes it next time.",
+        "references": [
+          "Accountability & Motivation"
+        ]
       }
     ]
   },
@@ -268,6 +408,34 @@
         "explanation": "The passage explains that resolutions often fail because the opening threshold is too steep, prompting exits like procrastination.",
         "references": [
           "Initiation & Habit Design"
+        ]
+      },
+      {
+        "question": "What does a small entry point do, according to the passage?",
+        "options": [
+          "It lowers the threshold just enough to cross from intention into reality",
+          "It replaces the larger goal with a smaller one permanently",
+          "It guarantees the entire goal will be completed",
+          "It removes the need for any further planning"
+        ],
+        "correctIndex": 0,
+        "explanation": "A small entry point lowers the threshold just enough to move from intention to action.",
+        "references": [
+          "Initiation & Habit Design"
+        ]
+      },
+      {
+        "question": "What does the brain look for when a task feels intimidating?",
+        "options": [
+          "More detailed instructions to follow",
+          "Exits such as procrastination, distraction, or endless planning",
+          "Extra motivation from other people",
+          "A longer deadline to work with"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says an intimidating task makes the brain look for exits like procrastination, distraction, or endless planning.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -304,6 +472,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "What does the passage say you cannot do about yesterday's missteps?",
+        "options": [
+          "Admit that they happened",
+          "Learn anything from them",
+          "Rewrite them",
+          "Use them in your planning"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage opens by noting that you cannot rewrite yesterday's missteps.",
+        "references": [
+          "Present Execution"
+        ]
       }
     ]
   },
@@ -324,6 +506,34 @@
         "explanation": "The passage argues that focus comes from subtraction—dropping low-value commitments rather than squeezing more in.",
         "references": [
           "Prioritization & Focus"
+        ]
+      },
+      {
+        "question": "What kind of commitments does the passage suggest dropping?",
+        "options": [
+          "Any commitment that involves other people",
+          "Only commitments that have already failed",
+          "Low-value commitments that quietly consume your best hours",
+          "The most difficult commitments on your list"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage advises identifying the low-value commitments that quietly consume your best hours and dropping them.",
+        "references": [
+          "Prioritization & Focus"
+        ]
+      },
+      {
+        "question": "How do most people try to improve their lives, according to the passage?",
+        "options": [
+          "By addition, piling on more routines, tools, or obligations",
+          "By subtraction, removing low-value tasks",
+          "By delegation, handing work to others",
+          "By rest, taking long breaks from work"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage opens by saying most people try to improve their lives by addition.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -360,6 +570,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "According to the passage, when does strength develop in physical training?",
+        "options": [
+          "Only during the hardest part of the workout",
+          "Afterward, invisibly, while the body repairs",
+          "Immediately as each repetition is completed",
+          "Only when applause or recognition arrives"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says strength develops after the workout, invisibly, while the body repairs.",
+        "references": [
+          "Skill Development & Compounding"
+        ]
       }
     ]
   },
@@ -380,6 +604,34 @@
         "explanation": "The passage explains that courage is acting while uncertainty is loud, whereas confidence is the 'receipt' collected afterward.",
         "references": [
           "Self-Efficacy & Action"
+        ]
+      },
+      {
+        "question": "How does the passage describe confidence?",
+        "options": [
+          "As the reward for avoiding all risks",
+          "As a feeling that must exist before any bold action",
+          "As a fixed trait people are born with",
+          "As the receipt you collect after surviving what you once feared"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage calls confidence the receipt collected after surviving what you once feared.",
+        "references": [
+          "Self-Efficacy & Action"
+        ]
+      },
+      {
+        "question": "How does the passage define courage?",
+        "options": [
+          "The habit of waiting until success is certain",
+          "The ability to feel fully prepared",
+          "The willingness to act while uncertainty is still loud",
+          "The absence of fear before acting"
+        ],
+        "correctIndex": 2,
+        "explanation": "Courage is described as the willingness to act while uncertainty is still loud.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -416,6 +668,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "Which of the following does the passage give as an example of a sophisticated excuse?",
+        "options": [
+          "'I simply do not feel like doing it.'",
+          "'I want to research one more angle.'",
+          "'Nobody has asked me to do it.'",
+          "'I am too tired to even begin.'"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage lists 'I want to research one more angle' among excuses that sound like wisdom but mask reluctance.",
+        "references": [
+          "Self-Awareness & Procrastination"
+        ]
       }
     ]
   },
@@ -436,6 +702,34 @@
         "explanation": "The passage states that breaking promises to yourself trains you not to believe your own word.",
         "references": [
           "Self-Trust & Integrity"
+        ]
+      },
+      {
+        "question": "What does every promise you keep or break to yourself shape, according to the passage?",
+        "options": [
+          "Your internal credibility",
+          "Your physical energy",
+          "Your financial prospects",
+          "Your social reputation"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says each promise you keep or break quietly shapes your internal credibility.",
+        "references": [
+          "Self-Trust & Integrity"
+        ]
+      },
+      {
+        "question": "What does keeping small, specific commitments when nobody is watching build?",
+        "options": [
+          "A public image of discipline",
+          "A private reputation for follow-through",
+          "A reliance on external praise",
+          "A habit of avoiding large goals"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says such commitments build a private reputation for follow-through that makes larger goals feel believable.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -458,6 +752,34 @@
         "references": [
           "Reflective Practice"
         ]
+      },
+      {
+        "question": "What does curiosity look for after a plan goes wrong?",
+        "options": [
+          "Reasons why the failure was unavoidable",
+          "Someone to blame so the ego stays intact",
+          "A way to forget the event quickly",
+          "The exact mechanism that failed, so the mistake need not be repeated"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says curiosity looks for the exact mechanism that failed.",
+        "references": [
+          "Reflective Practice"
+        ]
+      },
+      {
+        "question": "What does self-defense look for after a plan goes wrong?",
+        "options": [
+          "A new plan to try immediately",
+          "Advice from more experienced people",
+          "The precise cause of the failure",
+          "Someone or something to blame so the ego stays intact"
+        ],
+        "correctIndex": 3,
+        "explanation": "Self-defense, per the passage, seeks someone or something to blame to protect the ego.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -478,6 +800,34 @@
         "explanation": "The final sentence states that real ambition is measured by reliably returning after novelty wears off.",
         "references": [
           "Consistency & Endurance"
+        ]
+      },
+      {
+        "question": "According to the passage, what does sustainable excellence usually look like on any single Tuesday?",
+        "options": [
+          "Highly visible and admired",
+          "Almost unremarkable",
+          "Dramatic and intense",
+          "Exhausting and chaotic"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says sustainable excellence looks almost unremarkable on any single Tuesday.",
+        "references": [
+          "Consistency & Endurance"
+        ]
+      },
+      {
+        "question": "Which comparison does the passage make about pace?",
+        "options": [
+          "A three-week sprint beats a three-year routine",
+          "Intensity matters more than consistency",
+          "A pace you can maintain for three years beats an intensity abandoned after three weeks",
+          "A slow pace is always inferior to a fast one"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage explicitly contrasts a three-year sustainable pace with a three-week burst of intensity.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -514,6 +864,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "According to the passage, what does treating critique as a personal attack leave you blind to?",
+        "options": [
+          "Fixable flaws",
+          "Your own strengths",
+          "Other people's motives",
+          "Your long-term goals"
+        ],
+        "correctIndex": 0,
+        "explanation": "Because people choose your comfort over honesty, you stay blind to fixable flaws.",
+        "references": [
+          "Growth & Feedback"
+        ]
       }
     ]
   },
@@ -534,6 +898,34 @@
         "explanation": "The passage notes that time management fails when it treats every hour as equal, ignoring differences in rest and focus.",
         "references": [
           "Cognitive Energy Management"
+        ]
+      },
+      {
+        "question": "According to the passage, what can an hour of rested, undivided attention accomplish?",
+        "options": [
+          "Less than a full day of multitasking",
+          "Exactly the same as any other hour",
+          "What four exhausted, fragmented hours cannot",
+          "Only simple, trivial chores"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage compares one rested, undivided hour favorably to four exhausted, fragmented ones.",
+        "references": [
+          "Cognitive Energy Management"
+        ]
+      },
+      {
+        "question": "How does the passage advise matching work to your energy?",
+        "options": [
+          "Save your best energy for trivial chores",
+          "Do the easiest tasks when you are most alert",
+          "Spread demanding work evenly across the day",
+          "Match your hardest cognitive work to your sharpest hours"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says to give your best energy to the hardest work rather than leftovers.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -556,6 +948,34 @@
         "references": [
           "Stoic Composure & Preparation"
         ]
+      },
+      {
+        "question": "What does the passage say composure under pressure is rarely?",
+        "options": [
+          "A skill that can be learned",
+          "A product of rehearsal",
+          "An accident of temperament",
+          "A result of clear principles"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says composure is rarely an accident of temperament and usually results from rehearsal and principles.",
+        "references": [
+          "Stoic Composure & Preparation"
+        ]
+      },
+      {
+        "question": "What does deciding standards in advance spare you from doing?",
+        "options": [
+          "Rehearsing for difficult situations",
+          "Facing setbacks or delays at all",
+          "Following any principles in a crisis",
+          "Inventing your character in the middle of a storm"
+        ],
+        "correctIndex": 3,
+        "explanation": "Advance standards mean you do not have to invent your character during a crisis.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -576,6 +996,34 @@
         "explanation": "The passage says such tasks feel productive because they offer rapid closure without risk.",
         "references": [
           "Deep Work & Effectiveness"
+        ]
+      },
+      {
+        "question": "What does the passage compare constant activity to?",
+        "options": [
+          "An anesthetic against hard choices",
+          "A cure for procrastination",
+          "A fuel for creativity",
+          "A reliable engine of progress"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says constant activity can act as an anesthetic against hard choices.",
+        "references": [
+          "Deep Work & Effectiveness"
+        ]
+      },
+      {
+        "question": "What does true effectiveness ask of you, according to the passage?",
+        "options": [
+          "To finish as many small tasks as possible",
+          "To stay constantly in motion",
+          "To sit with a complex problem long enough to solve its root",
+          "To avoid uncomfortable problems"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says effectiveness requires sitting with a problem long enough to solve its root rather than tidying its surface.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -598,6 +1046,34 @@
         "references": [
           "Mastery & Learning Curve"
         ]
+      },
+      {
+        "question": "What defines the 'awkward middle phase' of learning a skill?",
+        "options": [
+          "Your execution is better than your taste",
+          "Your taste is sharper than your execution",
+          "You have no awareness of your flaws",
+          "You have mastered every technique"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the awkward phase is when your taste outpaces your execution.",
+        "references": [
+          "Mastery & Learning Curve"
+        ]
+      },
+      {
+        "question": "What do many learners mistake heightened awareness for?",
+        "options": [
+          "Mastery",
+          "Regression",
+          "Laziness",
+          "Natural talent"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says many learners mistake heightened awareness for regression.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -618,6 +1094,34 @@
         "explanation": "The passage states that indiscriminate yeses lead to resentment and unreliability while crowding out health and core responsibilities.",
         "references": [
           "Personal Boundaries"
+        ]
+      },
+      {
+        "question": "What does every commitment you accept carry, according to the passage?",
+        "options": [
+          "A reduction in future obligations",
+          "A guaranteed reward",
+          "An implicit no to something else",
+          "A stronger reputation"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says every yes carries an implicit no to something else, such as health or core responsibilities.",
+        "references": [
+          "Personal Boundaries"
+        ]
+      },
+      {
+        "question": "What do clear boundaries allow your yes to be?",
+        "options": [
+          "Stretched across many obligations",
+          "Wholehearted and dependable",
+          "Automatic and unexamined",
+          "Rare and meaningless"
+        ],
+        "correctIndex": 1,
+        "explanation": "Boundaries allow your yes to remain wholehearted and dependable.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -640,6 +1144,34 @@
         "references": [
           "Lifelong Learning"
         ]
+      },
+      {
+        "question": "What does pride resist, according to the passage?",
+        "options": [
+          "Working with experts",
+          "Taking on responsibility",
+          "Looking clumsy",
+          "Receiving praise"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says pride resists looking clumsy in a new domain.",
+        "references": [
+          "Lifelong Learning"
+        ]
+      },
+      {
+        "question": "What was every admired expert once willing to do?",
+        "options": [
+          "Endure visible awkwardness long enough to become fluent",
+          "Learn only in private",
+          "Avoid beginner mistakes entirely",
+          "Skip the early stages of learning"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says every expert once endured visible awkwardness until fluent.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -660,6 +1192,34 @@
         "explanation": "The passage explains that pausing to verify alignment feels almost lazy in a speed-obsessed culture, yet prevents wasting months on the wrong path.",
         "references": [
           "Strategic Clarity"
+        ]
+      },
+      {
+        "question": "What does climbing a ladder leaned against the wrong wall illustrate?",
+        "options": [
+          "Vigorous effort spent in the wrong direction",
+          "The danger of heights in work",
+          "The value of working faster",
+          "The importance of having many ladders"
+        ],
+        "correctIndex": 0,
+        "explanation": "The ladder image shows months of effort wasted when daily actions do not serve the real objective.",
+        "references": [
+          "Strategic Clarity"
+        ]
+      },
+      {
+        "question": "What can one hour spent checking alignment save, according to the passage?",
+        "options": [
+          "Time spent resting",
+          "Money spent on tools",
+          "A few minutes of planning",
+          "Months of vigorous effort"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says an hour checking alignment can save months of effort on the wrong path.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -682,6 +1242,34 @@
         "references": [
           "Behavioral Design & Agency"
         ]
+      },
+      {
+        "question": "According to the passage, what does autonomy begin with?",
+        "options": [
+          "Abandoning all habits and routines",
+          "Seeking approval from your social circle",
+          "Making dramatic life changes at once",
+          "Auditing what you keep doing simply because it was already in motion"
+        ],
+        "correctIndex": 3,
+        "explanation": "Autonomy begins when you audit what you do merely because it was already in motion.",
+        "references": [
+          "Behavioral Design & Agency"
+        ]
+      },
+      {
+        "question": "How does the passage describe defaults?",
+        "options": [
+          "Dramatic decisions made under pressure",
+          "Rules set by employers only",
+          "Habits, schedules, and social circles inherited rather than chosen",
+          "Carefully chosen strategies"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage describes defaults as inherited rather than chosen.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -703,6 +1291,34 @@
         "references": [
           "Creative Constraints"
         ]
+      },
+      {
+        "question": "What happens when every option remains available, according to the passage?",
+        "options": [
+          "People scatter attention across half-built possibilities",
+          "People work harder on each option",
+          "People become more disciplined",
+          "People choose the best option quickly"
+        ],
+        "correctIndex": 0,
+        "explanation": "Open-ended options scatter attention across half-built possibilities.",
+        "references": [
+          "Creative Constraints"
+        ]
+      },
+      {
+        "question": "What do constraints compel you to separate?",
+        "options": [
+          "What is easy from what is hard",
+          "What is merely interesting from what is essential",
+          "What is profitable from what is free",
+          "What is old from what is new"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says constraints force trade-offs that separate the interesting from the essential.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -723,6 +1339,34 @@
         "explanation": "The passage explains that empty calendars rarely arrive automatically, and priorities not protected during imperfect conditions rarely survive future ones.",
         "references": [
           "Temporal Discounting & Priority"
+        ]
+      },
+      {
+        "question": "How do many people treat their current life, according to the passage?",
+        "options": [
+          "As a period best spent resting",
+          "As a series of fixed obligations",
+          "As a final performance",
+          "As a rehearsal for a calmer, less crowded season"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says many treat the present as a rehearsal for a calmer season.",
+        "references": [
+          "Temporal Discounting & Priority"
+        ]
+      },
+      {
+        "question": "What does the passage say adulthood rarely delivers?",
+        "options": [
+          "Reliable mentors",
+          "Simple choices",
+          "Empty calendars on its own",
+          "Unexpected opportunities"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage notes that adulthood rarely delivers empty calendars on its own.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -759,6 +1403,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "According to the passage, what does treating every choice as permanent and catastrophic cause?",
+        "options": [
+          "Impulsive behavior",
+          "Overconfidence",
+          "Faster learning",
+          "Indecision"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage opens by saying indecision often stems from treating every choice as permanent and catastrophic.",
+        "references": [
+          "Decision Architecture"
+        ]
       }
     ]
   },
@@ -779,6 +1437,34 @@
         "explanation": "The passage explains that social praise mimics the reward of actual progress, creating a premature sense of accomplishment that lowers drive.",
         "references": [
           "Goal Psychology"
+        ]
+      },
+      {
+        "question": "What does social praise mimic, according to the passage?",
+        "options": [
+          "The cost of failure",
+          "The reward of actual progress",
+          "The pressure of a deadline",
+          "The feedback of an expert"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says social praise for announcing a goal mimics the reward of real progress.",
+        "references": [
+          "Goal Psychology"
+        ]
+      },
+      {
+        "question": "What does the passage suggest should speak first?",
+        "options": [
+          "Your future ambitions",
+          "Your supporters",
+          "Your completed work",
+          "Your announced plans"
+        ],
+        "correctIndex": 2,
+        "explanation": "Letting completed work speak first preserves the tension that turns intention into execution.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -801,6 +1487,34 @@
         "references": [
           "Active Learning"
         ]
+      },
+      {
+        "question": "What does the passage say skimming dozens of summaries creates?",
+        "options": [
+          "Deep and lasting comprehension",
+          "Strong skill in writing",
+          "A reliable base of counterexamples",
+          "The sensation of mastery without its substance"
+        ],
+        "correctIndex": 3,
+        "explanation": "Skimming gives a sensation of mastery without its substance.",
+        "references": [
+          "Active Learning"
+        ]
+      },
+      {
+        "question": "According to the passage, which reshapes thinking more?",
+        "options": [
+          "Dozens of summaries read quickly",
+          "Two hundred pages read passively",
+          "Reading as fast as possible",
+          "Ten pages engaged with rigor"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says ten rigorous pages beat two hundred passive ones.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -822,6 +1536,34 @@
         "references": [
           "Emotional Regulation"
         ]
+      },
+      {
+        "question": "What can anger signal, according to the passage?",
+        "options": [
+          "That you are always right",
+          "That you should act immediately",
+          "That you lack discipline",
+          "That a boundary was crossed"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says anger can signal that a boundary was crossed.",
+        "references": [
+          "Emotional Regulation"
+        ]
+      },
+      {
+        "question": "What does acknowledging a feeling without obeying its first impulse create?",
+        "options": [
+          "A brief pause where judgment lives",
+          "A delay that makes decisions worse",
+          "A permanent suppression of emotion",
+          "A guaranteed calm state"
+        ],
+        "correctIndex": 0,
+        "explanation": "Acknowledging without obeying creates the pause where judgment lives.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -842,6 +1584,34 @@
         "explanation": "The passage states that what you tolerate in practice almost always surfaces under pressure, linking unseen rigor to real performance.",
         "references": [
           "Character & Preparation"
+        ]
+      },
+      {
+        "question": "How does the passage describe public performance?",
+        "options": [
+          "A matter of natural talent",
+          "The only measure of ability",
+          "The visible tip of private preparation",
+          "A separate skill from practice"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage calls public performance the visible tip of private preparation.",
+        "references": [
+          "Character & Preparation"
+        ]
+      },
+      {
+        "question": "According to the passage, where does character show?",
+        "options": [
+          "In performance under supervision",
+          "In the rigor applied when no score is being kept",
+          "In the intensity shown before applause",
+          "In how loudly goals are announced"
+        ],
+        "correctIndex": 1,
+        "explanation": "Character shows in rigor when no score is kept.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -878,6 +1648,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "What rule does resilience rely on, according to the passage?",
+        "options": [
+          "Never miss a single day",
+          "Restart the habit from scratch after a miss",
+          "Never let one slip compound into two",
+          "Take a long break after any slip"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says resilience relies on never letting one slip compound into two.",
+        "references": [
+          "Habit Resilience"
+        ]
       }
     ]
   },
@@ -898,6 +1682,34 @@
         "explanation": "The text states that shallow grazing weakens tolerance for sustained complexity, making difficult problems feel intolerable.",
         "references": [
           "Attention & Cognitive Endurance"
+        ]
+      },
+      {
+        "question": "What does rebuilding attention require, according to the passage?",
+        "options": [
+          "Deliberate intervals of single-tasking where boredom is endured",
+          "Avoiding all difficult problems",
+          "Switching tasks more often",
+          "Escaping boredom with new stimulation"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says attention is rebuilt through single-tasking and enduring boredom.",
+        "references": [
+          "Attention & Cognitive Endurance"
+        ]
+      },
+      {
+        "question": "According to the passage, how do difficult problems begin to feel after shallow grazing?",
+        "options": [
+          "More exciting and novel",
+          "Simple but time-consuming",
+          "Intolerable rather than merely challenging",
+          "Easier and more routine"
+        ],
+        "correctIndex": 2,
+        "explanation": "Shallow grazing weakens tolerance, making hard problems feel intolerable.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -920,6 +1732,34 @@
         "references": [
           "Cognitive Load"
         ]
+      },
+      {
+        "question": "What does making a clean decision do, according to the passage?",
+        "options": [
+          "Eliminates the need for later refinement",
+          "Guarantees the best possible outcome",
+          "Closes the mental drain and restores energy for execution",
+          "Increases time spent deliberating"
+        ],
+        "correctIndex": 2,
+        "explanation": "A clean decision closes the drain and restores energy for execution.",
+        "references": [
+          "Cognitive Load"
+        ]
+      },
+      {
+        "question": "What kind of decision can still help, according to the passage?",
+        "options": [
+          "An imperfect one that will later be refined",
+          "Only an irreversible one",
+          "Only one approved by others",
+          "Only a perfectly researched one"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says even an imperfect decision that is refined later still helps.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -940,6 +1780,34 @@
         "explanation": "The passage highlights that closely examining how strong practitioners decide, recover from errors, and allocate attention provides deep mentorship.",
         "references": [
           "Self-Directed Mastery"
+        ]
+      },
+      {
+        "question": "What can you learn by closely studying strong practitioners?",
+        "options": [
+          "How to avoid all mistakes",
+          "Only surface-level advice",
+          "Which formal mentors to approach",
+          "How they structure decisions, recover from errors, and allocate attention"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says studying skilled people teaches principles about decisions, error recovery, and attention.",
+        "references": [
+          "Self-Directed Mastery"
+        ]
+      },
+      {
+        "question": "What must you learn to do to find abundant guidance?",
+        "options": [
+          "Ask for advice more often",
+          "Avoid copying anyone",
+          "Read craft rather than wait for permission",
+          "Wait for a formal mentor's roadmap"
+        ],
+        "correctIndex": 2,
+        "explanation": "Guidance is abundant once you learn to read craft rather than wait for permission.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -962,6 +1830,34 @@
         "references": [
           "Craftsmanship & Quality"
         ]
+      },
+      {
+        "question": "How do grand breakthroughs usually arrive, according to the passage?",
+        "options": [
+          "As results of luck alone",
+          "As sudden flashes of inspiration",
+          "As isolated miracles",
+          "As the culmination of hundreds of small, unglamorous refinements"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says breakthroughs are the visible culmination of many small refinements.",
+        "references": [
+          "Craftsmanship & Quality"
+        ]
+      },
+      {
+        "question": "According to the passage, where does excellence live?",
+        "options": [
+          "In raw talent",
+          "In speed of delivery",
+          "In dramatic gestures",
+          "In cumulative care"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says excellence lives in cumulative care.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -983,6 +1879,34 @@
         "references": [
           "Identity & Behavioral Change"
         ]
+      },
+      {
+        "question": "What do labels meant to summarize past patterns harden into?",
+        "options": [
+          "Accurate predictions of ability",
+          "Prophecies that excuse present inaction",
+          "Permanent personality traits",
+          "Helpful motivation"
+        ],
+        "correctIndex": 1,
+        "explanation": "Labels harden into prophecies that excuse present inaction.",
+        "references": [
+          "Identity & Behavioral Change"
+        ]
+      },
+      {
+        "question": "How should past behavior be treated, according to the passage?",
+        "options": [
+          "As proof of your limits",
+          "As a reliable forecast",
+          "As something to hide",
+          "As history rather than destiny"
+        ],
+        "correctIndex": 3,
+        "explanation": "Updating identity means treating past behavior as history rather than destiny.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1003,6 +1927,34 @@
         "explanation": "The passage contrasts short projects fueled by excitement with multi-year goals where dramatic emotional swings become exhausting fuel.",
         "references": [
           "Long-Term Perseverance"
+        ]
+      },
+      {
+        "question": "What do short projects run on, compared with multi-year ambitions?",
+        "options": [
+          "Steadiness, versus excitement",
+          "Fear, versus confidence",
+          "Excitement, versus steadiness",
+          "Money, versus talent"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says short projects run on excitement while multi-year ambitions run on steadiness.",
+        "references": [
+          "Long-Term Perseverance"
+        ]
+      },
+      {
+        "question": "What do people who reach distant horizons learn to normalize?",
+        "options": [
+          "Ordinary days",
+          "Theatrical leaps",
+          "Dramatic emotional highs",
+          "Frequent changes of direction"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says they learn to normalize ordinary days, showing up without fanfare.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1039,6 +1991,20 @@
         "references": [
           "Passage Analysis"
         ]
+      },
+      {
+        "question": "Why can collecting tools and designing elaborate schedules feel productive?",
+        "options": [
+          "They are rewarded by others",
+          "They require great effort",
+          "They always lead to faster results",
+          "They carry zero risk of failure"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says such activities feel productive because they carry no risk of failure.",
+        "references": [
+          "Action & Avoidance"
+        ]
       }
     ]
   },
@@ -1059,6 +2025,34 @@
         "explanation": "The passage defines selective blindness as deliberately deciding what does not deserve mental space so reasoning remains intact for enduring work.",
         "references": [
           "Attentional Control"
+        ]
+      },
+      {
+        "question": "According to the passage, what does treating every provocation as worthy of response leave you?",
+        "options": [
+          "Emotionally balanced",
+          "Very focused",
+          "Highly informed",
+          "Permanently reactive"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says responding to everything leaves you permanently reactive.",
+        "references": [
+          "Attentional Control"
+        ]
+      },
+      {
+        "question": "What does strong focus involve deciding?",
+        "options": [
+          "How to process more signals",
+          "How to respond to every trend",
+          "Which opinions are most popular",
+          "What does not deserve a seat at your mental table"
+        ],
+        "correctIndex": 3,
+        "explanation": "Focus is described as deciding deliberately what does not deserve a seat at your mental table.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1081,6 +2075,34 @@
         "references": [
           "Strategic Reasoning"
         ]
+      },
+      {
+        "question": "What does second-order thinking ask?",
+        "options": [
+          "What is most rewarding today",
+          "What others will think immediately",
+          "What feels easiest right now",
+          "What a choice will produce six months or three years later"
+        ],
+        "correctIndex": 3,
+        "explanation": "Second-order thinking asks about the longer-term consequences of a choice.",
+        "references": [
+          "Strategic Reasoning"
+        ]
+      },
+      {
+        "question": "What do skipping a difficult conversation or postponing maintenance deliver?",
+        "options": [
+          "Permanent solutions to the problem",
+          "Long-term benefits at a short-term cost",
+          "Immediate relief at the price of compounded future friction",
+          "Neutral outcomes with no consequences"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says such choices deliver immediate relief but compound future friction.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1101,6 +2123,34 @@
         "explanation": "The passage suggests pursuing aims you would still respect even if nobody ever knew you achieved them, distinguishing personal values from social contagion.",
         "references": [
           "Intrinsic Motivation"
+        ]
+      },
+      {
+        "question": "What does constant immersion in group chatter do, according to the passage?",
+        "options": [
+          "Makes your goals more authentic",
+          "Reduces social pressure",
+          "Sharpens your independent judgment",
+          "Aligns your ambitions with whatever the crowd applauds"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says group chatter subtly aligns ambitions with what the crowd applauds.",
+        "references": [
+          "Intrinsic Motivation"
+        ]
+      },
+      {
+        "question": "What do intervals of quiet reflection help you tell apart?",
+        "options": [
+          "Whether a goal reflects genuine values or social contagion",
+          "Which friends give the best advice",
+          "Which tasks are easiest",
+          "Which goals are most popular"
+        ],
+        "correctIndex": 0,
+        "explanation": "Reflection helps you tell genuine values from social contagion.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1123,6 +2173,34 @@
         "references": [
           "Consistency & Craft"
         ]
+      },
+      {
+        "question": "What does the passage say quietly erodes sloppy routines in ordinary weeks?",
+        "options": [
+          "Supervision",
+          "Applause",
+          "Boredom",
+          "Crisis"
+        ],
+        "correctIndex": 2,
+        "explanation": "When nothing is on fire and no one is watching, boredom erodes sloppy routines.",
+        "references": [
+          "Consistency & Craft"
+        ]
+      },
+      {
+        "question": "How do people who excel over decades treat routine maintenance?",
+        "options": [
+          "As something to automate and forget",
+          "As less important than crises",
+          "As a task for beginners",
+          "With the same seriousness others reserve for emergencies"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says they treat routine maintenance with the seriousness others reserve for emergencies.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1143,6 +2221,34 @@
         "explanation": "The passage defines asymmetric effort as being ruthlessly efficient with trivial routines in order to invest deep, unhurried care where quality compounds.",
         "references": [
           "Resource Allocation"
+        ]
+      },
+      {
+        "question": "What does perfectionism on low-stakes chores steal, according to the passage?",
+        "options": [
+          "Money from larger projects",
+          "Energy needed for rest",
+          "Hours from the few decisions that shape your trajectory",
+          "Attention from other people"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says it steals hours from decisions that genuinely shape your trajectory.",
+        "references": [
+          "Resource Allocation"
+        ]
+      },
+      {
+        "question": "How should trivial routines be handled, according to the passage?",
+        "options": [
+          "With ruthless efficiency",
+          "With frequent redesign",
+          "With maximum polish",
+          "With delegation to others only"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage advises being ruthlessly efficient with trivial routines.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1165,6 +2271,34 @@
         "references": [
           "Communication & Humility"
         ]
+      },
+      {
+        "question": "According to the passage, what often passes for listening?",
+        "options": [
+          "Taking careful notes",
+          "Agreeing with everything said",
+          "Asking many questions",
+          "Waiting for a pause to deliver a pre-built reply"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says much listening is just waiting for a pause to reply.",
+        "references": [
+          "Communication & Humility"
+        ]
+      },
+      {
+        "question": "What does genuine curiosity in conversation mean?",
+        "options": [
+          "Repeating the other person's words back",
+          "Winning the argument quickly",
+          "Suspending your rebuttal to understand the strongest version of the other's point",
+          "Staying silent throughout"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage describes curiosity as suspending rebuttal to grasp the strongest version of the other point.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1185,6 +2319,34 @@
         "explanation": "The passage explains that standards erode through small exceptions granted when tired, hurried, or unobserved, which collectively shift acceptable boundaries.",
         "references": [
           "Integrity & Self-Discipline"
+        ]
+      },
+      {
+        "question": "When are small exceptions to standards typically granted?",
+        "options": [
+          "When rewarded publicly",
+          "When fully rested and focused",
+          "When tired, hurried, or unobserved",
+          "During major crises"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says exceptions are granted when tired, hurried, or unobserved.",
+        "references": [
+          "Integrity & Self-Discipline"
+        ]
+      },
+      {
+        "question": "What does the passage say is easier than rebuilding a slipped standard?",
+        "options": [
+          "Guarding the first small exception",
+          "Waiting until the standard collapses",
+          "Lowering the standard in advance",
+          "Ignoring minor compromises"
+        ],
+        "correctIndex": 0,
+        "explanation": "Guarding the first exception is easier than rebuilding a standard.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1207,6 +2369,34 @@
         "references": [
           "Emotional Intelligence"
         ]
+      },
+      {
+        "question": "What is envy, once stripped of resentment?",
+        "options": [
+          "A reason to avoid others",
+          "A sign of bad character",
+          "A verdict on your inadequacy",
+          "An unedited signal pointing toward something you value"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage describes envy as a signal pointing to something we value.",
+        "references": [
+          "Emotional Intelligence"
+        ]
+      },
+      {
+        "question": "What do admired results lose once you inspect the price paid to earn them?",
+        "options": [
+          "Their difficulty",
+          "Their value",
+          "Their credibility",
+          "Their mystery"
+        ],
+        "correctIndex": 3,
+        "explanation": "Admired results lose their mystery when you inspect the price paid.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1227,6 +2417,34 @@
         "explanation": "The passage states that a dependable baseline eliminates repetitive daily negotiations and creates a stable floor for bold exploration.",
         "references": [
           "Routines & Creativity"
+        ]
+      },
+      {
+        "question": "What does a dependable baseline remove, according to the passage?",
+        "options": [
+          "Dozens of repetitive daily negotiations",
+          "All need for creativity",
+          "Every challenge in work",
+          "The chance for spontaneity"
+        ],
+        "correctIndex": 0,
+        "explanation": "A dependable baseline removes daily negotiations about when to work and where to start.",
+        "references": [
+          "Routines & Creativity"
+        ]
+      },
+      {
+        "question": "What does reliable structure build?",
+        "options": [
+          "A replacement for creativity",
+          "A cage that limits ideas",
+          "A stable floor from which bold exploration becomes possible",
+          "A way to avoid decisions"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says structure builds the stable floor for bold exploration.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1249,6 +2467,34 @@
         "references": [
           "Measurement & Mastery"
         ]
+      },
+      {
+        "question": "According to the passage, what does what you choose to measure dictate?",
+        "options": [
+          "How you behave",
+          "How others see you",
+          "How much you earn",
+          "How long you work"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says measurement quietly dictates behavior.",
+        "references": [
+          "Measurement & Mastery"
+        ]
+      },
+      {
+        "question": "Which is an example of a metric tied to real capability?",
+        "options": [
+          "Hours sat at a desk",
+          "Pages skimmed",
+          "Problems solved independently",
+          "Empty gestures completed"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage gives problems solved independently and errors permanently fixed as capability metrics.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1269,6 +2515,34 @@
         "explanation": "The passage explains that changing direction every few weeks resets the clock on compounding and leaves you perpetually starting over.",
         "references": [
           "Strategic Patience"
+        ]
+      },
+      {
+        "question": "What does impatience often disguise itself as?",
+        "options": [
+          "Ambition",
+          "Wisdom",
+          "Humility",
+          "Caution"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says impatience often disguises itself as ambition.",
+        "references": [
+          "Strategic Patience"
+        ]
+      },
+      {
+        "question": "What does true drive combine, according to the passage?",
+        "options": [
+          "Rigid plans with constant monitoring",
+          "Patience in daily work with urgency about the long term",
+          "Frequent strategy changes with fast results",
+          "Urgency in daily execution with patience toward long-term timelines"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says true drive pairs daily urgency with long-term patience.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1291,6 +2565,34 @@
         "references": [
           "Deliberate Practice"
         ]
+      },
+      {
+        "question": "How does growth usually arrive, according to the passage?",
+        "options": [
+          "As awkwardness, mild confusion, or the realization old methods no longer suffice",
+          "As public praise",
+          "As comfort and ease",
+          "As instant confidence"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says growth rarely announces itself with comfort.",
+        "references": [
+          "Deliberate Practice"
+        ]
+      },
+      {
+        "question": "What distinction helps you stay in the zone where capability grows?",
+        "options": [
+          "Public work versus private work",
+          "Destructive pain versus constructive stretch",
+          "Easy tasks versus hard tasks",
+          "Fast learning versus slow learning"
+        ],
+        "correctIndex": 1,
+        "explanation": "Learning to tell destructive pain from constructive stretch keeps you in the growth zone.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1311,6 +2613,34 @@
         "explanation": "The passage notes that rumination mimics problem-solving while keeping you stuck in emotional replay, whereas once the lesson and adjustment are noted, further brooding yields nothing.",
         "references": [
           "Cognitive Recovery"
+        ]
+      },
+      {
+        "question": "What does the passage say mimics problem-solving?",
+        "options": [
+          "Reflection",
+          "Practice",
+          "Planning",
+          "Rumination"
+        ],
+        "correctIndex": 3,
+        "explanation": "Rumination mimics problem-solving while trapping you in emotional replay.",
+        "references": [
+          "Cognitive Recovery"
+        ]
+      },
+      {
+        "question": "After identifying the problem and writing down the adjustment, what is the most constructive move?",
+        "options": [
+          "Pause until you feel completely ready",
+          "Seek others' opinions on the failure",
+          "Return your attention to present execution",
+          "Replay the setback to be sure"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says further brooding yields nothing; return to present execution.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1333,6 +2663,34 @@
         "references": [
           "Completion & Follow-Through"
         ]
+      },
+      {
+        "question": "What does starting carry, compared with finishing?",
+        "options": [
+          "Little excitement, while finishing is easy",
+          "Tedious work, while finishing brings glamour",
+          "Complete certainty, while finishing is optional",
+          "The thrill of possibility, while finishing demands endurance"
+        ],
+        "correctIndex": 3,
+        "explanation": "Starting carries thrill; finishing demands endurance through tedious middle stretches.",
+        "references": [
+          "Completion & Follow-Through"
+        ]
+      },
+      {
+        "question": "What habit does leaving projects at eighty percent build?",
+        "options": [
+          "Managing time efficiently",
+          "Delivering work early",
+          "Abandoning work right before its value becomes usable",
+          "Perfecting every detail"
+        ],
+        "correctIndex": 2,
+        "explanation": "Leaving projects at 80 percent builds a habit of abandoning work just before it becomes usable.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1353,6 +2711,34 @@
         "explanation": "The passage notes that piling on justifications often signals seeking permission for one's own choice rather than providing clarity.",
         "references": [
           "Self-Trust & Communication"
+        ]
+      },
+      {
+        "question": "What do we often pile onto a simple decision when uncertain or defensive?",
+        "options": [
+          "Others' approval",
+          "More deadlines",
+          "Additional options",
+          "Extra justifications, hoping volume will substitute for clarity"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says people stack justifications hoping volume replaces clarity.",
+        "references": [
+          "Self-Trust & Communication"
+        ]
+      },
+      {
+        "question": "Which carries more weight, according to the passage?",
+        "options": [
+          "A list of every possible objection",
+          "A lengthy defense built from anxiety",
+          "A concise, grounded statement of what you are doing and why",
+          "A vague answer that avoids commitment"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says a concise, grounded statement beats a lengthy anxious defense.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1375,6 +2761,34 @@
         "references": [
           "Execution & Perfectionism"
         ]
+      },
+      {
+        "question": "What does shipping invite, according to the passage?",
+        "options": [
+          "Easy praise",
+          "Guaranteed success",
+          "Real judgment",
+          "Endless polishing"
+        ],
+        "correctIndex": 2,
+        "explanation": "Shipping invites real judgment, which is why perfectionism hides behind polishing.",
+        "references": [
+          "Execution & Perfectionism"
+        ]
+      },
+      {
+        "question": "What does knowing when work is 'good enough to test' protect?",
+        "options": [
+          "Your time for endless edits",
+          "Your ability to avoid feedback",
+          "Your reputation for perfection",
+          "Your momentum, letting real-world feedback guide the next iteration"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says 'good enough to test' protects momentum and lets feedback guide iteration.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1395,6 +2809,34 @@
         "explanation": "The final sentence explicitly compares willpower to a finite battery and smart environment design to a steady power line.",
         "references": [
           "Environment & Focus"
+        ]
+      },
+      {
+        "question": "Which is cited as a structural choice that lowers the friction of focus?",
+        "options": [
+          "Relying on stronger willpower",
+          "Checking messages constantly",
+          "Placing your phone across the room",
+          "Keeping many tabs open"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage lists moving your phone, closing tabs, and setting message windows.",
+        "references": [
+          "Environment & Focus"
+        ]
+      },
+      {
+        "question": "How does the passage describe willpower?",
+        "options": [
+          "As a fixed trait",
+          "As a finite battery",
+          "As a steady power line",
+          "As an unlimited resource"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage calls willpower a finite battery and environment design a steady power line.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1417,6 +2859,34 @@
         "references": [
           "Adaptability & Resilience"
         ]
+      },
+      {
+        "question": "What does true toughness combine, according to the passage?",
+        "options": [
+          "Speed with avoidance of pressure",
+          "Flexibility with no firm values",
+          "A firm core of values with enough flexibility to absorb shock",
+          "Total rigidity with a refusal to bend"
+        ],
+        "correctIndex": 2,
+        "explanation": "True toughness pairs a firm core with flexibility.",
+        "references": [
+          "Adaptability & Resilience"
+        ]
+      },
+      {
+        "question": "What does confusing resilience with unbending stiffness make people?",
+        "options": [
+          "Stronger under pressure",
+          "Brittle when plans meet unexpected pressure",
+          "More adaptable",
+          "Less sensitive to stress"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says stiffness makes people brittle under unexpected pressure.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1437,6 +2907,34 @@
         "explanation": "The passage states that splitting attention across too many fronts starves each one of the sustained focus needed to reach traction.",
         "references": [
           "Focus & Execution"
+        ]
+      },
+      {
+        "question": "Why does starting five ambitious initiatives in a week feel exciting?",
+        "options": [
+          "Every beginning promises potential",
+          "They require little attention",
+          "Each one is easy to finish",
+          "Others will admire the effort"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says each beginning promises potential.",
+        "references": [
+          "Focus & Execution"
+        ]
+      },
+      {
+        "question": "What does finishing one meaningful thing before launching the next build?",
+        "options": [
+          "A larger pile of unfinished work",
+          "A faster sequence of launches",
+          "A way to avoid commitment",
+          "Real proof of capability rather than a graveyard of half-built starts"
+        ],
+        "correctIndex": 3,
+        "explanation": "Finishing one thing builds proof of capability instead of a graveyard of starts.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1459,6 +2957,34 @@
         "references": [
           "Problem Diagnosis"
         ]
+      },
+      {
+        "question": "What do people often rush to do before diagnosing why an approach is failing?",
+        "options": [
+          "Prescribe solutions such as new apps, stricter rules, or overhauls",
+          "Wait without acting",
+          "Ask others to take over",
+          "Abandon the goal altogether"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says people rush to prescribe solutions before diagnosing.",
+        "references": [
+          "Problem Diagnosis"
+        ]
+      },
+      {
+        "question": "What does clear diagnosis ask, according to the passage?",
+        "options": [
+          "Who is responsible for the failure",
+          "What tool is most popular",
+          "How harsh a rule is needed",
+          "What is actually blocking progress"
+        ],
+        "correctIndex": 3,
+        "explanation": "Clear diagnosis asks what is actually blocking progress before choosing an intervention.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1479,6 +3005,34 @@
         "explanation": "The passage describes shortcuts that remove effort today as charging interest tomorrow, buying comfort on credit, or borrowing peace from the future self.",
         "references": [
           "Delayed Gratification"
+        ]
+      },
+      {
+        "question": "What does the passage say every shortcut that removes effort today often does?",
+        "options": [
+          "Charges interest tomorrow",
+          "Builds foundational skill",
+          "Reduces future stress",
+          "Saves time permanently"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says shortcuts charge interest tomorrow.",
+        "references": [
+          "Delayed Gratification"
+        ]
+      },
+      {
+        "question": "What does mature self-direction involve noticing?",
+        "options": [
+          "When effort is not worth making",
+          "When comfort is always bad",
+          "When others are taking shortcuts",
+          "When an easy option is merely borrowing peace from your future self"
+        ],
+        "correctIndex": 3,
+        "explanation": "Mature self-direction means noticing when comfort borrows from the future.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1501,6 +3055,34 @@
         "references": [
           "Growth Mindset & Experimentation"
         ]
+      },
+      {
+        "question": "What does calling an attempt a personal failure invite, compared with an experiment?",
+        "options": [
+          "Pride, versus humility",
+          "Discouragement, versus inquiry",
+          "Inquiry, versus discouragement",
+          "Caution, versus boldness"
+        ],
+        "correctIndex": 1,
+        "explanation": "A personal failure invites discouragement; an experiment invites inquiry.",
+        "references": [
+          "Growth Mindset & Experimentation"
+        ]
+      },
+      {
+        "question": "What does a scientist do after unexpected data?",
+        "options": [
+          "Abandons the research",
+          "Repeats the same test unchanged",
+          "Questions their personal worth",
+          "Inspects the variables, adjusts the hypothesis, and runs the next trial"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage describes the scientist adjusting and running the next trial.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1521,6 +3103,34 @@
         "explanation": "The passage states that goals are often lost piece by piece to minor requests easy to accept in the moment, rather than dramatic crises.",
         "references": [
           "Attention & Boundaries"
+        ]
+      },
+      {
+        "question": "What is every 'yes' to a distraction, according to the passage?",
+        "options": [
+          "A step toward your priorities",
+          "A silent 'no' to a priority you claimed mattered",
+          "A harmless courtesy",
+          "A form of rest"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says every yes to a distraction is a silent no to a priority.",
+        "references": [
+          "Attention & Boundaries"
+        ]
+      },
+      {
+        "question": "How should you treat your attention, according to the passage?",
+        "options": [
+          "As something to share freely",
+          "As a scarce resource rather than a public commons",
+          "As an unlimited resource",
+          "As a public commons"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says to treat attention as scarce, not as a public commons.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1543,6 +3153,34 @@
         "references": [
           "Initiative & Ambiguity"
         ]
+      },
+      {
+        "question": "Why do ambiguous situations unsettle people?",
+        "options": [
+          "There is no obvious script to follow",
+          "They are caused by poor leaders",
+          "They always involve danger",
+          "They require expensive resources"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says ambiguity unsettles because there is no obvious script.",
+        "references": [
+          "Initiative & Ambiguity"
+        ]
+      },
+      {
+        "question": "What does waiting to be told every detail keep you?",
+        "options": [
+          "Dependent on narrow directions",
+          "Prepared for any situation",
+          "Free to explore",
+          "Respected by others"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says waiting for every detail keeps you dependent on narrow directions.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1563,6 +3201,34 @@
         "explanation": "The passage warns that skipping fundamentals for flashy techniques produces brittle competence that cracks when edge cases appear.",
         "references": [
           "Foundational Mastery"
+        ]
+      },
+      {
+        "question": "What does the tall building analogy suggest?",
+        "options": [
+          "Taller buildings need fewer foundations",
+          "Speed matters more than support",
+          "A building cannot rise faster than its foundation can support",
+          "Foundations can be built later"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says a building cannot rise faster than its foundation can support.",
+        "references": [
+          "Foundational Mastery"
+        ]
+      },
+      {
+        "question": "What supports complex mastery later, according to the passage?",
+        "options": [
+          "Flashy techniques",
+          "Rapid shortcuts",
+          "Unglamorous time spent on core principles",
+          "Edge-case tricks"
+        ],
+        "correctIndex": 2,
+        "explanation": "Time on core principles supports complex mastery later.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1585,6 +3251,34 @@
         "references": [
           "Self-Command"
         ]
+      },
+      {
+        "question": "What lies between an external event and your response?",
+        "options": [
+          "A moment controlled by others",
+          "A period set by circumstance",
+          "A narrow space that belongs to you",
+          "A fixed, automatic reaction"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says a narrow space between event and response belongs to you.",
+        "references": [
+          "Self-Command"
+        ]
+      },
+      {
+        "question": "What do you still choose even when an obstacle is unwelcome?",
+        "options": [
+          "How long it lasts",
+          "Whether it appears",
+          "Whether it breeds bitterness or sharpened resolve",
+          "Who caused it"
+        ],
+        "correctIndex": 2,
+        "explanation": "You choose whether an obstacle breeds bitterness or sharpened resolve.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1605,6 +3299,34 @@
         "explanation": "The passage explains that consistency is rarely glamorous because it repeats ordinary actions long after excitement fades.",
         "references": [
           "Consistency Over Novelty"
+        ]
+      },
+      {
+        "question": "According to the passage, which day contrasts with day one of a new plan?",
+        "options": [
+          "Day ten, when results appear",
+          "Day one hundred, when it is complete",
+          "Day forty-five, when novelty has vanished",
+          "Day seven, when the plan is shared"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage contrasts day one inspiration with day forty-five.",
+        "references": [
+          "Consistency Over Novelty"
+        ]
+      },
+      {
+        "question": "What separates lasting change from temporary enthusiasm?",
+        "options": [
+          "Novel and exciting routines",
+          "Ordinary actions repeated faithfully",
+          "Dramatic bursts of effort",
+          "Strong initial inspiration"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ordinary actions faithfully repeated separate lasting change from temporary enthusiasm.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]
@@ -1627,6 +3349,34 @@
         "references": [
           "Critical Thinking"
         ]
+      },
+      {
+        "question": "What are the hardest blind spots to detect?",
+        "options": [
+          "Gaps in your knowledge you know about",
+          "Assumptions you never realized you were making",
+          "Obvious errors in execution",
+          "Mistakes pointed out by others"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says the hardest blind spots are unrealized assumptions.",
+        "references": [
+          "Critical Thinking"
+        ]
+      },
+      {
+        "question": "Which areas might hold a false, taken-for-granted rule?",
+        "options": [
+          "Timing, audience, method, or resources",
+          "Only personal motivation",
+          "Only outside circumstances",
+          "Only budget and staffing"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage names timing, audience, method, or resources.",
+        "references": [
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1647,6 +3397,34 @@
         "explanation": "The passage states that pausing to extract lessons about what drains, sustains, and matters turns mere survival into deliberate growth.",
         "references": [
           "Reflection & Growth"
+        ]
+      },
+      {
+        "question": "Beyond outcomes, what does a season of hard work leave behind?",
+        "options": [
+          "Lessons about what drains you, what sustains you, and what deserves energy next",
+          "A fixed plan for future seasons",
+          "Only a sense of exhaustion",
+          "Proof that rest is unnecessary"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says hard work leaves lessons about what drains and sustains you.",
+        "references": [
+          "Reflection & Growth"
+        ]
+      },
+      {
+        "question": "According to the passage, what makes every chapter count more?",
+        "options": [
+          "Extracting its wisdom rather than merely enduring it",
+          "Finishing it quickly",
+          "Avoiding reflection",
+          "Repeating it often"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says chapters count more when you extract their wisdom.",
+        "references": [
+          "Passage Analysis"
         ]
       }
     ]

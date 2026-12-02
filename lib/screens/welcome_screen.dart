@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'home_screen.dart';
 import '../main.dart';
+import '../services/native_alarm_controller.dart';
 
 class WelcomeScreen extends StatefulWidget {
   const WelcomeScreen({super.key});
@@ -75,6 +76,52 @@ class _WelcomeScreenState extends State<WelcomeScreen>
     _controller.forward();
   }
 
+  Future<void> _handleFullScreenPermission() async {
+    try {
+      final controller = NativeAlarmController.instance;
+
+      final isAllowed =
+      await controller.canUseFullScreenIntent();
+
+      if (!mounted || isAllowed) return;
+
+      final shouldOpenSettings = await showDialog<bool>(
+        context: context,
+        barrierDismissible: false,
+        builder: (dialogContext) {
+          return AlertDialog(
+            title: const Text('Allow Full-Screen Alarms'),
+            content: const Text(
+              'To help your alarm appear over the lock screen, '
+                  'please allow AttentioClock to use full-screen '
+                  'notifications in Android settings.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(dialogContext, false);
+                },
+                child: const Text('NOT NOW'),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(dialogContext, true);
+                },
+                child: const Text('ALLOW'),
+              ),
+            ],
+          );
+        },
+      );
+
+      if (shouldOpenSettings == true && mounted) {
+        await controller.requestFullScreenIntentPermission();
+      }
+    } catch (e) {
+      debugPrint('Full-screen permission error: $e');
+    }
+  }
+
   Future<void> _getStarted() async {
     if (_isStarting) return;
 
@@ -93,6 +140,10 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       if (!saved) {
         throw StateError('Welcome status could not be saved.');
       }
+
+      if (!mounted) return;
+
+      await _handleFullScreenPermission();
 
       if (!mounted) return;
 
@@ -161,7 +212,6 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                 const Spacer(flex: 2),
 
                 // ICON
-
                 ScaleTransition(
                   scale: _scaleAnimation,
                   child: FadeTransition(
@@ -199,7 +249,6 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                 SizedBox(height: screenHeight < 700 ? 20 : 40),
 
                 // TEXT
-
                 SlideTransition(
                   position: _slideAnimation,
                   child: FadeTransition(
@@ -257,7 +306,6 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                 const Spacer(flex: 3),
 
                 // BUTTON
-
                 SlideTransition(
                   position: _slideAnimation,
                   child: FadeTransition(

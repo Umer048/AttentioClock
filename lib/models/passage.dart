@@ -1,23 +1,32 @@
+
 class Passage {
   final String id;
   final String title;
   final String body;
   final List<PassageQuestion> questions;
 
-  Passage(
-      {required this.id,
-      required this.title,
-      required this.body,
-      required this.questions});
+  Passage({
+    required this.id,
+    required this.title,
+    required this.body,
+    required this.questions,
+  });
 
   factory Passage.fromJson(Map<String, dynamic> json) {
+    final rawQuestions = json['questions'];
+
     return Passage(
-      id: json['id'] ?? '',
-      title: json['title'] ?? '',
-      body: json['body'] ?? '',
-      questions: (json['questions'] as List? ?? [])
-          .map((q) => PassageQuestion.fromJson(q))
-          .toList(),
+      id: json['id']?.toString() ?? '',
+      title: json['title']?.toString() ?? '',
+      body: json['body']?.toString() ?? '',
+      questions: rawQuestions is List
+          ? rawQuestions
+          .whereType<Map>()
+          .map((q) => PassageQuestion.fromJson(
+        Map<String, dynamic>.from(q),
+      ))
+          .toList()
+          : [],
     );
   }
 }
@@ -38,12 +47,34 @@ class PassageQuestion {
   });
 
   factory PassageQuestion.fromJson(Map<String, dynamic> json) {
+    final rawOptions = json['options'];
+    final options = rawOptions is List
+        ? rawOptions
+        .where((option) => option != null)
+        .map((option) => option.toString())
+        .toList()
+        : <String>[];
+
+    final rawIndex = json['correctIndex'];
+    final parsedIndex = rawIndex is int
+        ? rawIndex
+        : int.tryParse(rawIndex?.toString() ?? '') ?? 0;
+
+    final rawReferences = json['references'];
+
     return PassageQuestion(
-      question: json['question'] ?? '',
-      options: List<String>.from(json['options'] ?? []),
-      correctIndex: json['correctIndex'] ?? 0,
-      explanation: json['explanation'] ?? '',
-      references: List<String>.from(json['references'] ?? []),
+      question: json['question']?.toString() ?? '',
+      options: options,
+      correctIndex: options.isEmpty
+          ? 0
+          : parsedIndex.clamp(0, options.length - 1),
+      explanation: json['explanation']?.toString() ?? '',
+      references: rawReferences is List
+          ? rawReferences
+          .where((reference) => reference != null)
+          .map((reference) => reference.toString())
+          .toList()
+          : [],
     );
   }
 }

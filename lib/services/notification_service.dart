@@ -1,6 +1,7 @@
 
 import 'dart:convert';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import 'native_alarm_controller.dart';
@@ -8,17 +9,13 @@ import 'native_alarm_controller.dart';
 class NotificationService {
   NotificationService._();
 
-  static final NotificationService instance =
-  NotificationService._();
+  static final NotificationService instance = NotificationService._();
 
   final FlutterLocalNotificationsPlugin _plugin =
   FlutterLocalNotificationsPlugin();
 
-  static const String _channelId =
-      'attentio_alarm_channel_v6';
-
-  static const String _channelName =
-      'AttentioClock Alarms';
+  static const String _channelId = 'attentio_alarm_channel_v6';
+  static const String _channelName = 'AttentioClock Alarms';
 
   bool _initialized = false;
 
@@ -56,14 +53,31 @@ class NotificationService {
 
       if (android == null) return true;
 
-      final notificationPermission =
+      final controller = NativeAlarmController.instance;
+
+      // Request Android notification permission if needed.
       await android.requestNotificationsPermission();
 
-      final exactAlarmPermission =
-      await android.requestExactAlarmsPermission();
+      final notificationsAllowed =
+      await controller.canPostNotifications();
 
-      return notificationPermission == true &&
-          exactAlarmPermission == true;
+      if (!notificationsAllowed) {
+        return false;
+      }
+
+      // Check exact alarm permission through native Android.
+      final exactAlarmAllowed =
+      await controller.canScheduleExactAlarms();
+
+      if (!exactAlarmAllowed) {
+        // Opens Android's Alarms & Reminders permission screen.
+        await controller.requestExactAlarmPermission();
+
+        // User must enable it and try saving the alarm again.
+        return false;
+      }
+
+      return true;
     } catch (e) {
       print('Alarm permission request failed: $e');
       return false;
@@ -72,15 +86,37 @@ class NotificationService {
 
   Future<bool> canScheduleExactAlarms() async {
     try {
-      final android = _plugin.resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin>();
-
-      if (android == null) return true;
-
-      return await android.canScheduleExactNotifications() ?? false;
+      return await NativeAlarmController.instance
+          .canScheduleExactAlarms();
     } catch (e) {
       print('Exact alarm permission check failed: $e');
       return false;
+    }
+  }
+
+  Future<bool> canUseFullScreenIntent() async {
+    try {
+      return await NativeAlarmController.instance
+          .canUseFullScreenIntent();
+    } on PlatformException catch (e) {
+      print('Full-screen permission check failed: ${e.message}');
+      return false;
+    } catch (e) {
+      print('Full-screen permission check failed: $e');
+      return false;
+    }
+  }
+
+  Future<void> requestFullScreenIntentPermission() async {
+    try {
+      final allowed = await canUseFullScreenIntent();
+
+      if (!allowed) {
+        await NativeAlarmController.instance
+            .requestFullScreenIntentPermission();
+      }
+    } catch (e) {
+      print('Could not request full-screen permission: $e');
     }
   }
 
@@ -106,23 +142,29 @@ class NotificationService {
       throw ArgumentError('Invalid alarm minute');
     }
 
-    final validRepeatDays = repeatDays
-        .where((day) => day >= 0 && day <= 6)
-        .toSet()
-        .toList();
+    if (repeatDays.any((day) => day < 0 || day > 6)) {
+      throw ArgumentError('Repeat days must be between 0 and 6.');
+    }
+
+    final validRepeatDays = repeatDays.toSet().toList();
 
     final hasPermissions = await requestPermissions();
 
     if (!hasPermissions) {
       throw Exception(
-        'Notification or exact alarm permission is missing.',
+        'Please enable Notifications and Alarms & Reminders, '
+            'return to AttentioClock, and save the alarm again.',
       );
     }
 
-    // Remove old Flutter notifications belonging to this alarm.
-    await _cancelNotificationsOnly(id);
+    if (!_initialized) {
+      await init();
+    }
 
     // Native Android is the only alarm scheduler.
+    // Remove any old Flutter notifications for this alarm.
+    await _cancelNotificationsOnly(id);
+
     await NativeAlarmController.instance.scheduleAlarm(
       id: id,
       hour: hour,
@@ -133,6 +175,8 @@ class NotificationService {
     );
   }
 
+  // Retained for compatibility with existing callers.
+  // Do not call this for alarms already handled by AlarmReceiver.
   Future<void> showFullScreenNotification({
     required int id,
     required String domain,
@@ -182,9 +226,7 @@ class NotificationService {
     await _plugin.cancel(alarmId);
 
     for (int weekday = 0; weekday < 7; weekday++) {
-      final notificationId =
-          1000000 + (alarmId * 7) + weekday;
-
+      final notificationId = 1000000 + (alarmId * 7) + weekday;
       await _plugin.cancel(notificationId);
     }
   }
@@ -193,13 +235,11 @@ class NotificationService {
     if (id < 0 || id > 99999) return;
 
     await _cancelNotificationsOnly(id);
-
     await NativeAlarmController.instance.cancelAlarm(id);
   }
 
   Future<void> cancelAll() async {
     await _plugin.cancelAll();
-
     await NativeAlarmController.instance.cancelAllAlarms();
   }
 }

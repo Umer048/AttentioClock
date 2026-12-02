@@ -8,6 +8,7 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.net.Uri
@@ -23,10 +24,14 @@ class AlarmAudioService : Service() {
     companion object {
         private const val TAG = "AttentioAlarmAudio"
 
-        const val ACTION_START = "com.muqaddas.attentio_clock.ACTION_START"
-        const val ACTION_MUTE = "com.muqaddas.attentio_clock.ACTION_MUTE"
-        const val ACTION_RESUME = "com.muqaddas.attentio_clock.ACTION_RESUME"
-        const val ACTION_STOP = "com.muqaddas.attentio_clock.ACTION_STOP"
+        const val ACTION_START =
+            "com.muqaddas.attentio_clock.ACTION_START"
+        const val ACTION_MUTE =
+            "com.muqaddas.attentio_clock.ACTION_MUTE"
+        const val ACTION_RESUME =
+            "com.muqaddas.attentio_clock.ACTION_RESUME"
+        const val ACTION_STOP =
+            "com.muqaddas.attentio_clock.ACTION_STOP"
 
         private const val CHANNEL_ID = "attentio_native_alarm"
         private const val CHANNEL_NAME = "AttentioClock Alarm Audio"
@@ -59,9 +64,10 @@ class AlarmAudioService : Service() {
             ACTION_MUTE -> muteAlarm()
             ACTION_RESUME -> resumeAlarm()
             ACTION_STOP -> stopAlarm()
+
             else -> {
                 Log.w(TAG, "Unknown or missing service action")
-                stopSelf()
+                stopSelf(startId)
             }
         }
 
@@ -96,10 +102,18 @@ class AlarmAudioService : Service() {
         isMuted = false
 
         try {
-            startForeground(
-                NOTIFICATION_ID,
-                buildServiceNotification()
-            )
+            // Promote the service before doing audio preparation.
+            val notification = buildServiceNotification()
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(
+                    NOTIFICATION_ID,
+                    notification,
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK
+                )
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
 
             acquireWakeLock()
             playAlarmSound()
@@ -113,17 +127,22 @@ class AlarmAudioService : Service() {
     private fun playAlarmSound() {
         releaseMediaPlayer()
 
+        val player = createMediaPlayer()
+
+        if (player == null) {
+            Log.e(TAG, "No playable alarm sound or fallback found")
+            stopAlarm()
+            return
+        }
+
         try {
-            mediaPlayer = createMediaPlayer()
-
-            val player = mediaPlayer
-
-            if (player == null) {
-                Log.e(TAG, "Could not create alarm MediaPlayer")
-                return
-            }
-
             player.isLooping = true
+
+            if (isMuted) {
+                player.setVolume(0f, 0f)
+            } else {
+                player.setVolume(1f, 1f)
+            }
 
             player.setOnErrorListener { _, what, extra ->
                 Log.e(
@@ -133,17 +152,21 @@ class AlarmAudioService : Service() {
                 true
             }
 
-            if (isMuted) {
-                player.setVolume(0f, 0f)
-            } else {
-                player.setVolume(1f, 1f)
-            }
-
+            mediaPlayer = player
             player.start()
+
+            Log.d(TAG, "Alarm audio started")
 
         } catch (error: Exception) {
             Log.e(TAG, "Alarm playback failed", error)
-            releaseMediaPlayer()
+
+            try {
+                player.release()
+            } catch (_: Exception) {
+            }
+
+            mediaPlayer = null
+            stopAlarm()
         }
     }
 
@@ -153,29 +176,31 @@ class AlarmAudioService : Service() {
             .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
             .build()
 
+        // Try the custom sound first.
         val customPath = currentCustomSoundPath
 
         if (!customPath.isNullOrBlank()) {
             val customFile = File(customPath)
 
             if (customFile.exists() && customFile.isFile) {
-                return try {
-                    MediaPlayer().apply {
-                        setAudioAttributes(audioAttributes)
-                        setDataSource(
-                            applicationContext,
-                            Uri.fromFile(customFile)
-                        )
-                        isLooping = true
-                        prepare()
-                    }
-                } catch (error: Exception) {
-                    Log.e(TAG, "Custom sound failed", error)
-                    null
+                val customPlayer = createPreparedPlayer(audioAttributes) {
+                    setDataSource(
+                        applicationContext,
+                        Uri.fromFile(customFile)
+                    )
                 }
+
+                if (customPlayer != null) {
+                    return customPlayer
+                }
+
+                Log.w(TAG, "Custom sound failed; trying selected sound")
+            } else {
+                Log.w(TAG, "Custom sound file does not exist")
             }
         }
 
+        // Try the selected bundled sound.
         val resourceId = resources.getIdentifier(
             currentSoundId,
             "raw",
@@ -183,13 +208,16 @@ class AlarmAudioService : Service() {
         )
 
         if (resourceId != 0) {
-            return createPlayerFromResource(resourceId, audioAttributes)
+            val selectedPlayer =
+                createPlayerFromResource(resourceId, audioAttributes)
+
+            if (selectedPlayer != null) {
+                return selectedPlayer
+            }
         }
 
-        Log.w(
-            TAG,
-            "Sound '$currentSoundId' not found. Using fallback."
-        )
+        // Final fallback.
+        Log.w(TAG, "Trying gentle_chimes fallback")
 
         val fallbackId = resources.getIdentifier(
             "gentle_chimes",
@@ -198,7 +226,10 @@ class AlarmAudioService : Service() {
         )
 
         if (fallbackId != 0) {
-            return createPlayerFromResource(fallbackId, audioAttributes)
+            return createPlayerFromResource(
+                fallbackId,
+                audioAttributes
+            )
         }
 
         return null
@@ -208,26 +239,43 @@ class AlarmAudioService : Service() {
         resourceId: Int,
         audioAttributes: AudioAttributes
     ): MediaPlayer? {
-        return try {
-            MediaPlayer().apply {
-                setAudioAttributes(audioAttributes)
+        return createPreparedPlayer(audioAttributes) {
+            val afd = resources.openRawResourceFd(resourceId)
+                ?: throw IllegalStateException(
+                    "Audio resource unavailable"
+                )
 
-                val afd = resources.openRawResourceFd(resourceId)
-                    ?: throw IllegalStateException("Audio resource unavailable")
-
-                afd.use {
-                    setDataSource(
-                        it.fileDescriptor,
-                        it.startOffset,
-                        it.length
-                    )
-                }
-
-                isLooping = true
-                prepare()
+            afd.use {
+                setDataSource(
+                    it.fileDescriptor,
+                    it.startOffset,
+                    it.length
+                )
             }
+        }
+    }
+
+    private fun createPreparedPlayer(
+        audioAttributes: AudioAttributes,
+        configure: MediaPlayer.() -> Unit
+    ): MediaPlayer? {
+        val player = MediaPlayer()
+
+        return try {
+            player.setAudioAttributes(audioAttributes)
+            player.configure()
+            player.isLooping = true
+            player.prepare()
+            player
+
         } catch (error: Exception) {
-            Log.e(TAG, "Could not load audio resource: $resourceId", error)
+            Log.e(TAG, "Could not prepare audio player", error)
+
+            try {
+                player.release()
+            } catch (_: Exception) {
+            }
+
             null
         }
     }
@@ -246,13 +294,15 @@ class AlarmAudioService : Service() {
         isMuted = false
 
         try {
-            if (mediaPlayer == null) {
+            val player = mediaPlayer
+
+            if (player == null) {
                 playAlarmSound()
             } else {
-                mediaPlayer?.setVolume(1f, 1f)
+                player.setVolume(1f, 1f)
 
-                if (mediaPlayer?.isPlaying == false) {
-                    mediaPlayer?.start()
+                if (!player.isPlaying) {
+                    player.start()
                 }
             }
         } catch (error: Exception) {
@@ -292,8 +342,11 @@ class AlarmAudioService : Service() {
     private fun releaseMediaPlayer() {
         try {
             mediaPlayer?.let { player ->
-                if (player.isPlaying) {
-                    player.stop()
+                try {
+                    if (player.isPlaying) {
+                        player.stop()
+                    }
+                } catch (_: Exception) {
                 }
 
                 player.reset()

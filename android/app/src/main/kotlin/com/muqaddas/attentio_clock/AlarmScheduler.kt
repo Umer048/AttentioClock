@@ -27,10 +27,7 @@ object AlarmScheduler {
         soundId: String,
         customSoundPath: String?
     ): Boolean {
-        if (alarmId !in 0..99999 ||
-            hour !in 0..23 ||
-            minute !in 0..59
-        ) {
+        if (alarmId !in 0..99999 || hour !in 0..23 || minute !in 0..59) {
             Log.e(TAG, "Invalid alarm details")
             return false
         }
@@ -46,8 +43,6 @@ object AlarmScheduler {
         }
 
         return try {
-            cancelPendingIntent(context, alarmId)
-
             val normalizedDays = repeatDays.distinct().sorted()
 
             val alarmData = JSONObject().apply {
@@ -65,14 +60,40 @@ object AlarmScheduler {
             )
 
             val allAlarms = readAlarms(prefs)
+            val previousData = allAlarms.optJSONObject(alarmId.toString())
+
             allAlarms.put(alarmId.toString(), alarmData)
 
-            prefs.edit()
-                .putString(KEY_ALARMS, allAlarms.toString())
-                .apply()
+            if (!prefs.edit()
+                    .putString(KEY_ALARMS, allAlarms.toString())
+                    .commit()
+            ) {
+                Log.e(TAG, "Could not save alarm data")
+                return false
+            }
 
-            scheduleNext(context, alarmData)
-            true
+            if (scheduleNext(context, alarmData)) {
+                true
+            } else {
+                // Restore previous saved data if scheduling fails.
+                val restored = readAlarms(prefs)
+
+                if (previousData != null) {
+                    restored.put(alarmId.toString(), previousData)
+                } else {
+                    restored.remove(alarmId.toString())
+                }
+
+                prefs.edit()
+                    .putString(KEY_ALARMS, restored.toString())
+                    .commit()
+
+                if (previousData != null) {
+                    scheduleNext(context, previousData)
+                }
+
+                false
+            }
         } catch (error: Exception) {
             Log.e(TAG, "Could not schedule alarm $alarmId", error)
             false
@@ -93,9 +114,7 @@ object AlarmScheduler {
 
             prefs.edit()
                 .putString(KEY_ALARMS, allAlarms.toString())
-                .apply()
-
-            true
+                .commit()
         } catch (error: Exception) {
             Log.e(TAG, "Could not cancel alarm $alarmId", error)
             false
@@ -119,9 +138,7 @@ object AlarmScheduler {
 
             prefs.edit()
                 .remove(KEY_ALARMS)
-                .apply()
-
-            true
+                .commit()
         } catch (error: Exception) {
             Log.e(TAG, "Could not cancel all alarms", error)
             false
@@ -148,7 +165,9 @@ object AlarmScheduler {
                 val alarmData = allAlarms.optJSONObject(id) ?: continue
 
                 try {
-                    scheduleNext(context, alarmData)
+                    if (!scheduleNext(context, alarmData)) {
+                        Log.e(TAG, "Could not restore alarm $id")
+                    }
                 } catch (error: Exception) {
                     Log.e(TAG, "Could not restore alarm $id", error)
                 }
@@ -176,14 +195,19 @@ object AlarmScheduler {
             if (repeatDays.length() == 0) {
                 allAlarms.remove(alarmId.toString())
 
-                prefs.edit()
-                    .putString(KEY_ALARMS, allAlarms.toString())
-                    .apply()
+                if (!prefs.edit()
+                        .putString(KEY_ALARMS, allAlarms.toString())
+                        .commit()
+                ) {
+                    Log.e(TAG, "Could not remove completed one-time alarm")
+                }
 
                 return
             }
 
-            scheduleNext(context, alarmData)
+            if (!scheduleNext(context, alarmData)) {
+                Log.e(TAG, "Could not schedule next repeat for $alarmId")
+            }
         } catch (error: Exception) {
             Log.e(TAG, "Could not schedule next repeat for $alarmId", error)
         }
@@ -192,10 +216,15 @@ object AlarmScheduler {
     private fun scheduleNext(
         context: Context,
         alarmData: JSONObject
-    ) {
+    ): Boolean {
         val alarmId = alarmData.getInt("alarmId")
         val hour = alarmData.getInt("hour")
         val minute = alarmData.getInt("minute")
+
+        if (alarmId !in 0..99999 || hour !in 0..23 || minute !in 0..59) {
+            Log.e(TAG, "Invalid stored alarm data")
+            return false
+        }
 
         val repeatDaysJson = alarmData.optJSONArray("repeatDays")
             ?: JSONArray()
@@ -203,14 +232,16 @@ object AlarmScheduler {
         val repeatDays = mutableListOf<Int>()
 
         for (i in 0 until repeatDaysJson.length()) {
-            repeatDays.add(repeatDaysJson.getInt(i))
+            val day = repeatDaysJson.optInt(i, -1)
+            if (day !in 1..7) {
+                Log.e(TAG, "Invalid stored repeat day: $day")
+                return false
+            }
+            repeatDays.add(day)
         }
 
-        val nextTime = findNextTime(
-            hour,
-            minute,
-            repeatDays
-        ) ?: return
+        val nextTime = findNextTime(hour, minute, repeatDays)
+            ?: return false
 
         val occurrenceKey = String.format(
             Locale.US,
@@ -222,7 +253,7 @@ object AlarmScheduler {
 
         val triggerAtMillis = nextTime.timeInMillis
 
-        val intent = Intent(
+        val receiverIntent = Intent(
             context,
             AlarmReceiver::class.java
         ).apply {
@@ -241,10 +272,10 @@ object AlarmScheduler {
             putExtra("triggerAtMillis", triggerAtMillis)
         }
 
-        val pendingIntent = PendingIntent.getBroadcast(
+        val receiverPendingIntent = PendingIntent.getBroadcast(
             context,
             alarmId,
-            intent,
+            receiverIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or
                     PendingIntent.FLAG_IMMUTABLE
         )
@@ -253,17 +284,51 @@ object AlarmScheduler {
             Context.ALARM_SERVICE
         ) as AlarmManager
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            !alarmManager.canScheduleExactAlarms()
+        ) {
+            Log.e(TAG, "Exact alarm permission was revoked")
+            return false
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            val showIntent = Intent(
+                context,
+                MainActivity::class.java
+            ).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+            }
+
+            val showPendingIntent = PendingIntent.getActivity(
+                context,
+                alarmId,
+                showIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or
+                        PendingIntent.FLAG_IMMUTABLE
+            )
+
+            val alarmClockInfo = AlarmManager.AlarmClockInfo(
+                triggerAtMillis,
+                showPendingIntent
+            )
+
+            alarmManager.setAlarmClock(
+                alarmClockInfo,
+                receiverPendingIntent
+            )
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             alarmManager.setExactAndAllowWhileIdle(
                 AlarmManager.RTC_WAKEUP,
                 triggerAtMillis,
-                pendingIntent
+                receiverPendingIntent
             )
         } else {
             alarmManager.setExact(
                 AlarmManager.RTC_WAKEUP,
                 triggerAtMillis,
-                pendingIntent
+                receiverPendingIntent
             )
         }
 
@@ -271,6 +336,8 @@ object AlarmScheduler {
             TAG,
             "Alarm $alarmId scheduled for $occurrenceKey at $triggerAtMillis"
         )
+
+        return true
     }
 
     private fun findNextTime(
@@ -278,6 +345,8 @@ object AlarmScheduler {
         minute: Int,
         repeatDays: List<Int>
     ): Calendar? {
+        if (hour !in 0..23 || minute !in 0..59) return null
+
         val now = Calendar.getInstance()
 
         if (repeatDays.isEmpty()) {
@@ -306,8 +375,8 @@ object AlarmScheduler {
 
             val androidDay = candidate.get(Calendar.DAY_OF_WEEK)
 
-            // Flutter: Monday=0 ... Sunday=6
-            // Native:  Monday=1 ... Sunday=7
+            // Flutter Monday=0 ... Sunday=6
+            // Native Monday=1 ... Sunday=7
             val nativeDay = when (androidDay) {
                 Calendar.SUNDAY -> 7
                 else -> androidDay - 1

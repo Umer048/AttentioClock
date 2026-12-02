@@ -14,7 +14,10 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that fatigue degraded Group A's stride mechanics and argues that practicing fatigued mechanics reinforces inefficient motor patterns.",
-        "references": [ "Motor Learning", "Sprint Biomechanics" ]
+        "references": [
+          "Motor Learning",
+          "Sprint Biomechanics"
+        ]
       },
       {
         "question": "What condition does the coach attach to stopping sets when ground-contact time rises by four percent?",
@@ -26,7 +29,24 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states this approach works 'provided athletes still receive enough total load to stimulate adaptation.'",
-        "references": [ "Passage Analysis" ]
+        "references": [
+          "Passage Analysis"
+        ]
+      },
+      {
+        "question": "What did Group B do with the minutes saved by capping each sprint set?",
+        "options": [
+          "Practiced hurdle-step rhythm and posture resets",
+          "Added extra full-speed starts after fatigue set in",
+          "Ran longer aerobic base sessions at easy pace",
+          "Took additional passive rest between every repetition"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says Group B spent the saved minutes on hurdle-step rhythm and posture resets.",
+        "references": [
+          "Sprint Training",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -45,7 +65,40 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that vocal pep talks after consecutive lost points increased unforced errors when the speaker assigned blame.",
-        "references": [ "Team Dynamics", "Sport Psychology" ]
+        "references": [
+          "Team Dynamics",
+          "Sport Psychology"
+        ]
+      },
+      {
+        "question": "What kind of captain intervention helped teammates recalibrate without raising tension?",
+        "options": [
+          "Asking a single diagnostic question about a specific problem",
+          "Delivering a long speech reviewing every earlier error",
+          "Loudly naming the player responsible for the last point",
+          "Replaying the entire match plan during the timeout"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says captains who asked one diagnostic question, such as whether passers drifted too deep, helped teammates recalibrate.",
+        "references": [
+          "Team Dynamics",
+          "Volleyball Coaching"
+        ]
+      },
+      {
+        "question": "According to the passage, when did silence or brief non-judgmental cues outperform lengthy speeches?",
+        "options": [
+          "Whenever fatigue was already high",
+          "Whenever the opposing coach called a timeout",
+          "Only when the team was leading comfortably",
+          "Only during the first set of a match"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage states that silence or brief cues outperformed lengthy speeches whenever fatigue was already high.",
+        "references": [
+          "Sport Psychology",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -64,7 +117,39 @@
         ],
         "correctIndex": 1,
         "explanation": "Archers who practiced imagery with recorded crowd noise experienced less accuracy loss in the noisy simulation than those who visualized only in silence.",
-        "references": [ "Perceptual-Cognitive Training" ]
+        "references": [
+          "Perceptual-Cognitive Training"
+        ]
+      },
+      {
+        "question": "What sensory conditions did researchers create in their simulated stadium?",
+        "options": [
+          "Silence broken only by a starting beep",
+          "Heavy rain and strong crosswinds",
+          "Flashing lights and a moving target",
+          "Crowd roar and loudspeaker announcements"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage describes a simulated stadium filled with crowd roar and loudspeaker announcements.",
+        "references": [
+          "Perceptual-Cognitive Training",
+          "Archery"
+        ]
+      },
+      {
+        "question": "When does mental rehearsal appear most protective, according to the passage?",
+        "options": [
+          "When it replaces physical shooting entirely",
+          "When it is done only on the night before the event",
+          "When the imagined setting mirrors the sensory pressures of competition",
+          "When it is practiced in a perfectly quiet studio"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage concludes that imagery is most protective when the imagined environment mirrors competition's sensory pressures.",
+        "references": [
+          "Sport Psychology",
+          "Visualization"
+        ]
       }
     ]
   },
@@ -83,7 +168,40 @@
         ],
         "correctIndex": 2,
         "explanation": "The passage explains that the oar-lock change forced a catch-angle shift and led to back soreness that halved training volume.",
-        "references": [ "Rowing Biomechanics", "Training Load Management" ]
+        "references": [
+          "Rowing Biomechanics",
+          "Training Load Management"
+        ]
+      },
+      {
+        "question": "Which change caused the rowers' back soreness?",
+        "options": [
+          "The abrupt change in oar-lock angles that altered catch angle",
+          "Shaving grams off the boat fittings",
+          "Adjusting the timing of meals and diet",
+          "Increasing total weekly training volume"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says the abrupt oar-lock change forced rowers to alter their catch angle, causing back soreness.",
+        "references": [
+          "Rowing Biomechanics",
+          "Training Load Management"
+        ]
+      },
+      {
+        "question": "What do compounding gains require, according to the passage?",
+        "options": [
+          "Avoiding any change to equipment or technique",
+          "Sequencing changes so one adjustment does not disrupt an already stabilized skill",
+          "Putting dietary changes ahead of all other adjustments",
+          "Making every possible adjustment during the same week"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says compounding gains require sequencing changes so one adjustment does not disrupt a stabilized skill elsewhere.",
+        "references": [
+          "Marginal Gains",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -102,7 +220,38 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage contrasts situations where stopping play costs little or helps a trailing side with sacrificing an immediate scoring chance despite incentives to continue.",
-        "references": [ "Sports Ethics" ]
+        "references": [
+          "Sports Ethics"
+        ]
+      },
+      {
+        "question": "What does the passage say about motives when players stop play for an injured opponent?",
+        "options": [
+          "They are always purely selfless",
+          "They cannot be judged by anyone watching",
+          "Motives in live matches can be mixed",
+          "They are always purely tactical"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage notes that analysts see mixed motives in live matches despite the gesture being celebrated.",
+        "references": [
+          "Sports Ethics"
+        ]
+      },
+      {
+        "question": "Which team faces a steeper tactical cost for halting play, according to the passage?",
+        "options": [
+          "A team leading by a wide margin early on",
+          "A team trailing late while the clock runs down",
+          "A team that has just kicked off the second half",
+          "A team protecting a narrow lead in stoppage time"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage contrasts a trailing team with a team protecting a narrow lead in stoppage time, which faces the steeper cost.",
+        "references": [
+          "Sports Ethics",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -121,7 +270,40 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that going out much faster than threshold pace built lactate early and led to a severe slowdown in the final 150 meters.",
-        "references": [ "Exercise Physiology", "Race Strategy" ]
+        "references": [
+          "Exercise Physiology",
+          "Race Strategy"
+        ]
+      },
+      {
+        "question": "According to the passage, which pacing approach often produces faster 800-meter times?",
+        "options": [
+          "Sprinting the first 200 meters and then easing off",
+          "Banking time with a very fast opening lap",
+          "Holding back completely until the final 150 meters",
+          "Even splits or a slightly controlled first lap"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says even splits or a slightly controlled first lap often produce faster overall times.",
+        "references": [
+          "Race Strategy",
+          "Exercise Physiology"
+        ]
+      },
+      {
+        "question": "Where in the race did over-paced runners suffer a severe slowdown?",
+        "options": [
+          "At the start of the first lap's backstretch",
+          "Immediately after the halfway point",
+          "In the final 150 meters",
+          "In the first 150 meters"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says early lactate accumulation caused a severe slowdown in the final 150 meters.",
+        "references": [
+          "Middle-Distance Running",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -140,7 +322,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that uncomfortable drills slow short-term rally success and can lower confidence during practice.",
-        "references": [ "Skill Acquisition" ]
+        "references": [
+          "Skill Acquisition"
+        ]
+      },
+      {
+        "question": "According to match video, where do most errors occur in racket sports?",
+        "options": [
+          "On smooth cross-court forehands from predictable feeds",
+          "On volleys played from a comfortable stance",
+          "On off-balance backhands returned at awkward heights",
+          "On first serves hit with no opponent pressure"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says match video reveals most errors occur on off-balance backhands at awkward heights.",
+        "references": [
+          "Skill Acquisition",
+          "Racket Sports"
+        ]
+      },
+      {
+        "question": "What does the passage say accelerates progress in practice?",
+        "options": [
+          "Avoiding all high-error situations until confidence returns",
+          "Hitting longer rallies from predictable feeds",
+          "Practicing only the shots that already feel comfortable",
+          "Targeting the specific breakdown point rather than smooth repetition"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage states that progress accelerates when practice targets the specific breakdown point.",
+        "references": [
+          "Deliberate Practice",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -159,7 +373,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that the four checkpoints overloaded working memory during high-stakes points.",
-        "references": [ "Attention and Motor Control" ]
+        "references": [
+          "Attention and Motor Control"
+        ]
+      },
+      {
+        "question": "What single cue restored the player's serve consistency?",
+        "options": [
+          "A deliberate increase in toss height",
+          "Skipping the toss and serving from a bounce",
+          "A fifth checkpoint focused on wrist angle",
+          "A rhythmic trigger such as humming a steady beat until contact"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says replacing multiple instructions with one rhythmic trigger, like humming a steady beat, restored consistency.",
+        "references": [
+          "Attention and Motor Control",
+          "Tennis"
+        ]
+      },
+      {
+        "question": "When did the player's serve toss tend to drift?",
+        "options": [
+          "Whenever match points approached",
+          "At the start of every new set",
+          "Only during the warm-up before play",
+          "After long baseline rallies"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says the toss drifted whenever match points approached.",
+        "references": [
+          "Performance Under Pressure",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -178,7 +424,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that home advantage is not a single switch and that different components change depending on travel and crowd conditions.",
-        "references": [ "Sports Analytics" ]
+        "references": [
+          "Sports Analytics"
+        ]
+      },
+      {
+        "question": "What did moving the tournament to one neutral arena eliminate for everyone?",
+        "options": [
+          "Jet lag from cross-country flights",
+          "Established daily schedules",
+          "Differences in team skill levels",
+          "Familiar locker rooms"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says removing cross-country flights eliminated jet lag for everyone.",
+        "references": [
+          "Sports Analytics",
+          "Travel Fatigue"
+        ]
+      },
+      {
+        "question": "How did home teams' early-round results in the bubble compare with normal seasons?",
+        "options": [
+          "They still won slightly more often, but by a smaller margin",
+          "Visiting teams won clearly more often",
+          "Their advantage grew larger than usual",
+          "Their advantage disappeared completely"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says home-designated teams still won slightly more often, though the margin shrank.",
+        "references": [
+          "Home Advantage",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -197,7 +475,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explains that soreness from unfamiliar eccentric moves or layoffs does not reliably track long-term strength gains.",
-        "references": [ "Strength and Conditioning" ]
+        "references": [
+          "Strength and Conditioning"
+        ]
+      },
+      {
+        "question": "Which type of movement does the passage link to especially sharp soreness?",
+        "options": [
+          "Steady low-intensity cycling",
+          "Unfamiliar eccentric movements",
+          "Familiar light warm-up drills",
+          "Brief isometric holds"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage notes that soreness is especially common after unfamiliar eccentric movements.",
+        "references": [
+          "Strength and Conditioning",
+          "Exercise Physiology"
+        ]
+      },
+      {
+        "question": "What might a well-calibrated session produce, according to the passage?",
+        "options": [
+          "No physical sensation of any kind",
+          "Severe stiffness lasting several days",
+          "Mild tightness without debilitating soreness, while still driving progression",
+          "Heavy soreness that signals the best gains"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says a well-calibrated session may cause mild tightness without debilitating soreness yet still drive progress.",
+        "references": [
+          "Training Progression",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -216,7 +526,40 @@
         ],
         "correctIndex": 1,
         "explanation": "Execution tightened after each runner received a specific exchange mark and was timed independently on their zones.",
-        "references": [ "Track and Field", "Team Accountability" ]
+        "references": [
+          "Track and Field",
+          "Team Accountability"
+        ]
+      },
+      {
+        "question": "What happened to split times during group practice relays with loosely assigned exchange zones?",
+        "options": [
+          "They rose in solo runs but dropped in group runs",
+          "They rose, even though solo split times had dropped",
+          "They dropped in both solo and group runs",
+          "They stayed the same as in solo runs"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says splits dropped in solo runs but rose in group relays when exchange zones were loosely assigned.",
+        "references": [
+          "Track and Field",
+          "Relay Technique"
+        ]
+      },
+      {
+        "question": "What could shared team goals alone NOT prevent?",
+        "options": [
+          "Slipping effort or focus without individual accountability",
+          "Opponents copying the team's strategy",
+          "Injuries during baton exchanges",
+          "Runners missing their assigned lanes"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says shared goals alone did not prevent effort or focus from slipping until individual accountability was added.",
+        "references": [
+          "Team Accountability",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -235,7 +578,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that stopping at low-intensity jogging without progressive build-up strides can leave neural readiness behind event demands.",
-        "references": [ "Athletic Preparation" ]
+        "references": [
+          "Athletic Preparation"
+        ]
+      },
+      {
+        "question": "What does a short-sprint hurdler need beyond a light jog?",
+        "options": [
+          "Extended static holds before every sprint",
+          "A full rest period with no movement",
+          "A longer steady-state aerobic session",
+          "Progressive neural activation and joint range before maximal force"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says such athletes need progressive neural activation and joint range before maximal force output.",
+        "references": [
+          "Athletic Preparation",
+          "Sprint Training"
+        ]
+      },
+      {
+        "question": "According to the passage, when do warm-ups work best?",
+        "options": [
+          "When they ramp gradually toward the speed, force, and range the event requires",
+          "When they stay at the same low intensity throughout",
+          "When every sport uses an identical routine",
+          "When they begin immediately at maximal effort"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage concludes that warm-ups work best when they ramp gradually toward event-specific demands.",
+        "references": [
+          "Warm-Up Principles",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -254,7 +629,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that clearing a strength test does not automatically restore symmetrical force absorption under fatigue.",
-        "references": [ "Sports Rehabilitation" ]
+        "references": [
+          "Sports Rehabilitation"
+        ]
+      },
+      {
+        "question": "What may an athlete subconsciously do after months of immobilization?",
+        "options": [
+          "Overload the repaired limb during landing",
+          "Avoid all movement involving the legs",
+          "Land with perfectly symmetrical force",
+          "Favor the uninjured side during landing"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says athletes may subconsciously favor the uninjured side when landing.",
+        "references": [
+          "Sports Rehabilitation",
+          "Movement Symmetry"
+        ]
+      },
+      {
+        "question": "What helps athletes trust the repaired limb, according to the passage?",
+        "options": [
+          "Immediate explosive cutting drills",
+          "Passing a single basic strength test",
+          "Gradual load progression with video or force-plate feedback",
+          "Complete rest until all pain has vanished"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage recommends gradual load progression combined with video or force-plate feedback.",
+        "references": [
+          "Rehabilitation Progression",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -273,7 +680,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage warns that some contenders play not to lose instead of executing the patterns that built their lead.",
-        "references": [ "Competitive Mindset" ]
+        "references": [
+          "Competitive Mindset"
+        ]
+      },
+      {
+        "question": "How do some contenders change their approach during long winning streaks?",
+        "options": [
+          "They abandon preparation because they feel invincible",
+          "They stop scouting opponents completely",
+          "They play not to lose instead of executing aggressive patterns",
+          "They switch to a more aggressive style than before"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says some contenders grow cautious, playing not to lose rather than executing the patterns that built their lead.",
+        "references": [
+          "Competitive Mindset",
+          "Sport Psychology"
+        ]
+      },
+      {
+        "question": "According to the passage, what does longevity in high-intensity sports often depend on?",
+        "options": [
+          "Renewing curiosity about matchups",
+          "Limiting the number of opponents faced",
+          "Avoiding any change to tactics",
+          "Relying mainly on prior dominance"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says longevity often depends on renewing curiosity about matchups rather than relying on past dominance.",
+        "references": [
+          "Sustained Performance",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -292,7 +731,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that opponents can study patterns and counter a single dominant tactic as a tournament progresses.",
-        "references": [ "Tournament Strategy" ]
+        "references": [
+          "Tournament Strategy"
+        ]
+      },
+      {
+        "question": "What do teams that advance deep into elimination rounds often adjust?",
+        "options": [
+          "Their opponents' scouting reports",
+          "Role distribution, such as bench defensive assignments or lineup orders",
+          "Their entire identity and core approach",
+          "The tournament schedule itself"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says deep-running teams adjust role distribution without abandoning their core identity.",
+        "references": [
+          "Tournament Strategy",
+          "Team Tactics"
+        ]
+      },
+      {
+        "question": "What separates brief surges from sustained tournament runs, according to the passage?",
+        "options": [
+          "Having the largest possible bench",
+          "Flexibility under scouting pressure",
+          "Winning the opening round by a wide margin",
+          "Keeping the same lineup every game"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage states that flexibility under scouting pressure separates brief surges from sustained runs.",
+        "references": [
+          "Adaptability",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -311,7 +782,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage acknowledges real disadvantages in support while noting that constraints can sharpen fundamentals and systemic support still matters.",
-        "references": [ "Athlete Development" ]
+        "references": [
+          "Athlete Development"
+        ]
+      },
+      {
+        "question": "Which improvised method does the passage mention for athletes without specialized facilities?",
+        "options": [
+          "Using force plates for landing analysis",
+          "Hiring a full-time sports physician",
+          "Using hill sprints for resistance",
+          "Renting a wind tunnel for drag testing"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage lists uneven terrain, hill sprints, and timed self-recording as improvised methods.",
+        "references": [
+          "Athlete Development",
+          "Improvised Training"
+        ]
+      },
+      {
+        "question": "What does the passage say remains vital for broad talent development?",
+        "options": [
+          "Systemic support",
+          "Eliminating coaching altogether",
+          "Advanced gear for every athlete",
+          "Private facilities for top performers only"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says that although ingenuity helps, systemic support remains vital for broad talent development.",
+        "references": [
+          "Talent Development",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -330,7 +833,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explains that vague praise fails to show which specific adjustment mattered when multiple elements are in play.",
-        "references": [ "Feedback in Coaching" ]
+        "references": [
+          "Feedback in Coaching"
+        ]
+      },
+      {
+        "question": "Which example of feedback links action to result for a golfer?",
+        "options": [
+          "Saying \"Great shot!\" after the swing",
+          "Commenting that the shot looked impressive",
+          "Telling the golfer to keep it up",
+          "Noting that the takeaway stayed on plane"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage gives noting that the takeaway stayed on plane as targeted feedback that links action to result.",
+        "references": [
+          "Feedback in Coaching",
+          "Golf"
+        ]
+      },
+      {
+        "question": "According to the passage, what should effective coaching name?",
+        "options": [
+          "The number of successful attempts",
+          "The outcome, not the mechanism",
+          "The athlete's overall talent level",
+          "The mechanism, not just the outcome"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage concludes that effective coaching names the mechanism, not just the outcome.",
+        "references": [
+          "Coaching Communication",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -349,7 +884,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that frequent scoreboard checking can pull attention toward hypothetical end-states instead of immediate task cues.",
-        "references": [ "Decision-Making Under Pressure" ]
+        "references": [
+          "Decision-Making Under Pressure"
+        ]
+      },
+      {
+        "question": "Which is given as an example of a hypothetical end-state that distracts athletes?",
+        "options": [
+          "Protecting a two-point lead with three minutes left",
+          "Choosing a shot based on defender position",
+          "Checking footwork spacing before a shot",
+          "Resetting posture after a missed play"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage uses protecting a two-point lead with three minutes left as an example of a hypothetical end-state.",
+        "references": [
+          "Attention Control",
+          "Decision-Making Under Pressure"
+        ]
+      },
+      {
+        "question": "What kind of cues do athletes who make cleaner decisions anchor to?",
+        "options": [
+          "Projected final scores",
+          "Immediate task cues like footwork spacing or shot selection",
+          "The time remaining on the clock",
+          "The opponent's body language"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says athletes anchoring to immediate task cues make cleaner decisions than those focused on projected scores.",
+        "references": [
+          "Focus Strategies",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -368,7 +935,38 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage says inconsistent application of subjective criteria can prompt players to test boundaries to see what goes unpenalized.",
-        "references": [ "Officiating and Rules" ]
+        "references": [
+          "Officiating and Rules"
+        ]
+      },
+      {
+        "question": "Which is an example of an unmistakable rule violation?",
+        "options": [
+          "Ambiguous contact in a crowd",
+          "Unsporting conduct",
+          "Obstruction",
+          "Crossing a boundary line"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage names crossing a boundary line or exceeding a time limit as unmistakable violations.",
+        "references": [
+          "Officiating and Rules"
+        ]
+      },
+      {
+        "question": "Why does human judgment remain unavoidable in officiating?",
+        "options": [
+          "Officials prefer to avoid written rules",
+          "Subjective criteria are always applied consistently",
+          "Fast, overlapping physical interactions are hard to define fully",
+          "Players demand subjective rulings"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says human judgment is unavoidable in fast, overlapping physical interactions even with clearer definitions.",
+        "references": [
+          "Officiating and Rules",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -387,7 +985,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that one extra morning of sleep rarely resets circadian timing when light and routine cues remain misaligned.",
-        "references": [ "Chronobiology in Sport" ]
+        "references": [
+          "Chronobiology in Sport"
+        ]
+      },
+      {
+        "question": "What helps align internal rhythms with local demands after time-zone travel?",
+        "options": [
+          "Sleeping late for several consecutive mornings",
+          "Adjusting light exposure earlier and aligning sleep windows gradually",
+          "Avoiding daylight until competition day",
+          "Eating at the old home-time schedule"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage recommends adjusting light exposure earlier in the day and aligning sleep windows gradually.",
+        "references": [
+          "Chronobiology in Sport",
+          "Jet Lag"
+        ]
+      },
+      {
+        "question": "What state can crossing multiple time zones leave an athlete in?",
+        "options": [
+          "Fully adjusted within a few hours of landing",
+          "Awake at local night and groggy at competition time",
+          "Alert at all hours without any fatigue",
+          "Sleepy at night and sharply alert at competition time"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says an athlete may be awake when local night arrives and groggy when competition begins.",
+        "references": [
+          "Circadian Rhythm",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -406,7 +1036,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage warns that treating a routine as a rigid superstition causes distress when minor disruptions happen.",
-        "references": [ "Mental Preparation" ]
+        "references": [
+          "Mental Preparation"
+        ]
+      },
+      {
+        "question": "Which example shows a rigid routine causing distress?",
+        "options": [
+          "A player warming up with different drills each week",
+          "A kicker panicking because a locker-room song was skipped",
+          "A kicker adjusting his stance for a windy day",
+          "A goalkeeper greeting teammates before kickoff"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage cites a kicker who panics because a locker-room song was skipped or a warm-up was shortened.",
+        "references": [
+          "Mental Preparation",
+          "Superstition in Sport"
+        ]
+      },
+      {
+        "question": "What do flexible routines keep intact?",
+        "options": [
+          "The exact timing of each step",
+          "Every minor ritual detail",
+          "Core mental anchors",
+          "The same equipment order every day"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says flexible routines keep core mental anchors intact while allowing calm adaptation.",
+        "references": [
+          "Pre-Performance Routines",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -425,7 +1087,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that delaying review lets raw emotion settle so analysis is objective rather than defensive or overly self-critical.",
-        "references": [ "Performance Analysis" ]
+        "references": [
+          "Performance Analysis"
+        ]
+      },
+      {
+        "question": "How long do many coaches delay detailed video review after a painful loss?",
+        "options": [
+          "At least twenty-four hours",
+          "Around one hour",
+          "About ten minutes",
+          "A full week"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says many coaches wait at least twenty-four hours before detailed review.",
+        "references": [
+          "Performance Analysis",
+          "Coaching Practice"
+        ]
+      },
+      {
+        "question": "What can analyzing mistakes right after a painful loss lead to?",
+        "options": [
+          "Faster and more objective pattern recognition",
+          "A calmer and more balanced mindset",
+          "Better memory of technical details",
+          "Defensive rationalizing or overly harsh self-blame"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says immediate analysis often leads to defensive rationalizing or overly harsh self-blame.",
+        "references": [
+          "Emotional Regulation",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -444,7 +1138,38 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes debates over record comparisons and broader talent pools, alongside balancing fairness, safety, and openness.",
-        "references": [ "Sociology of Sport" ]
+        "references": [
+          "Sociology of Sport"
+        ]
+      },
+      {
+        "question": "What do critics sometimes argue about broader participation pools?",
+        "options": [
+          "That they eliminate competitive balance entirely",
+          "That they make rules impossible to write",
+          "That they reduce public interest in all sports",
+          "That they dilute traditional records"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says critics argue broader pools dilute traditional records.",
+        "references": [
+          "Sociology of Sport"
+        ]
+      },
+      {
+        "question": "What do proponents of wider participation contend?",
+        "options": [
+          "It tests human potential across a much larger population",
+          "It lowers the cost of running competitions",
+          "It guarantees faster records every year",
+          "It removes the need for categories and rules"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says proponents contend wider participation tests human potential across a larger population.",
+        "references": [
+          "Inclusion in Sport",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -463,7 +1188,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explains that catching up late is difficult when stomach emptying slows under high exertion.",
-        "references": [ "Endurance Nutrition" ]
+        "references": [
+          "Endurance Nutrition"
+        ]
+      },
+      {
+        "question": "What helps maintain energy and fluid balance during long efforts?",
+        "options": [
+          "Drinking one large volume right before finishing",
+          "Waiting until thirst becomes severe, then catching up",
+          "Eating a heavy meal midway through the effort",
+          "Small, regular sips and easily digestible carbohydrates earlier in the session"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage recommends small, regular sips and easily digestible carbohydrates taken earlier.",
+        "references": [
+          "Endurance Nutrition",
+          "Hydration"
+        ]
+      },
+      {
+        "question": "At about what duration does a forty-minute workout approach often fall short?",
+        "options": [
+          "Past sixty minutes",
+          "Past ninety minutes",
+          "Past twenty minutes",
+          "Past three hours"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says what works for forty minutes often falls short when effort stretches past ninety minutes.",
+        "references": [
+          "Fueling Strategy",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -482,7 +1239,40 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that vivid late successes are remembered longer than missed attempts and can be shaped by selective memory.",
-        "references": [ "Sports Statistics", "Cognitive Bias" ]
+        "references": [
+          "Sports Statistics",
+          "Cognitive Bias"
+        ]
+      },
+      {
+        "question": "What do statistical reviews often find about celebrated 'clutch' players' late-game shooting?",
+        "options": [
+          "It is far lower than their season averages",
+          "It improves only in championship games",
+          "It resembles their season averages after accounting for sample size and shot difficulty",
+          "It is far higher than their season averages"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says late-game shooting percentages often resemble season averages once sample size and difficulty are considered.",
+        "references": [
+          "Sports Statistics",
+          "Clutch Performance"
+        ]
+      },
+      {
+        "question": "Why does a memorable buzzer-beater distort perceptions?",
+        "options": [
+          "It stays vivid in memory longer than several earlier misses",
+          "It proves a unique physiological switch exists",
+          "It is always recorded as a harder shot",
+          "It is statistically more valuable than other shots"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says a buzzer-beater stays vivid far longer than five missed late attempts earlier in the season.",
+        "references": [
+          "Cognitive Bias",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -501,7 +1291,38 @@
         ],
         "correctIndex": 0,
         "explanation": "The passage states that dropping both volume and brisk effort can leave athletes feeling sluggish instead of sharp.",
-        "references": [ "Peaking and Tapering" ]
+        "references": [
+          "Peaking and Tapering"
+        ]
+      },
+      {
+        "question": "By roughly how much is training volume cut during a taper, and for how long?",
+        "options": [
+          "Seventy to ninety percent over the final month",
+          "Fifty percent for only the final twenty-four hours",
+          "Forty to sixty percent over the final ten to fourteen days",
+          "Ten to twenty percent over the final three days"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage describes cutting volume by forty to sixty percent during the final ten to fourteen days.",
+        "references": [
+          "Peaking and Tapering"
+        ]
+      },
+      {
+        "question": "What do brief, controlled speed touches preserve during a taper?",
+        "options": [
+          "Total weekly training volume",
+          "Neuromuscular crispness while fatigue dissipates",
+          "Accumulated fatigue for race day",
+          "Maximum aerobic base building"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says brief speed touches keep neuromuscular crispness intact while fatigue clears.",
+        "references": [
+          "Tapering",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -520,7 +1341,38 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that timing adapted to previous gear may be off until the athlete adjusts under realistic movement.",
-        "references": [ "Biomechanics and Equipment" ]
+        "references": [
+          "Biomechanics and Equipment"
+        ]
+      },
+      {
+        "question": "Which equipment changes does the passage say can alter ball speed or jump height?",
+        "options": [
+          "Different court lighting and scoreboards",
+          "Longer warm-ups and new playing surfaces",
+          "Heavier uniforms and thicker socks",
+          "Lighter rackets, stiffer shoes, or higher-rebound balls"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage lists lighter rackets, stiffer shoes, and higher-rebound balls as changes that alter ball speed or jump height.",
+        "references": [
+          "Biomechanics and Equipment"
+        ]
+      },
+      {
+        "question": "How should new gear be evaluated, according to the passage?",
+        "options": [
+          "By judging a single powerful hit",
+          "By testing it under realistic movement patterns, not one maximal strike",
+          "By using it only in warm-ups",
+          "By trusting the manufacturer's claims"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says gear should be tested under realistic movement patterns rather than judged by a single maximal strike.",
+        "references": [
+          "Equipment Testing",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -539,7 +1391,38 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that early single-sport focus concentrates repetitive stress on the same joints and narrows movement variety.",
-        "references": [ "Youth Sport Development" ]
+        "references": [
+          "Youth Sport Development"
+        ]
+      },
+      {
+        "question": "What do youth athletes who sample multiple sports often develop?",
+        "options": [
+          "Earlier peak specialization in one sport",
+          "Narrower movement variety",
+          "Broader coordination and lower early burnout rates",
+          "Greater joint stress from repetition"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says multi-sport youth often develop broader coordination and lower early burnout.",
+        "references": [
+          "Youth Sport Development"
+        ]
+      },
+      {
+        "question": "According to the passage, what does the benefit or harm of early focus depend on?",
+        "options": [
+          "Only the sport selected",
+          "Only the child's age at starting",
+          "The opinion of spectators",
+          "Workload balance and long-term goals"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says whether early focus helps or harms depends heavily on workload balance and long-term goals.",
+        "references": [
+          "Specialization",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -558,7 +1441,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that ignoring every cue risks reacting too late to a genuine move.",
-        "references": [ "Anticipation in Sport" ]
+        "references": [
+          "Anticipation in Sport"
+        ]
+      },
+      {
+        "question": "What do experienced defenders watch to avoid being fooled by feints?",
+        "options": [
+          "The attacker's head fakes",
+          "Lower-body center-of-mass shifts",
+          "The attacker's eye direction",
+          "The attacker's shoulder dips"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says experienced defenders watch lower-body center-of-mass shifts.",
+        "references": [
+          "Anticipation in Sport",
+          "Defensive Technique"
+        ]
+      },
+      {
+        "question": "What happens when a defender lunges at every head fake?",
+        "options": [
+          "They always recover in time",
+          "They force the attacker to retreat",
+          "They gain better balance",
+          "Space is left behind them"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says a defender who lunges at every head fake leaves space behind them.",
+        "references": [
+          "Deception",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -577,7 +1492,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that frequent substitutions can interrupt rhythm, shared timing, and clarity on spacing and switches.",
-        "references": [ "Game Management" ]
+        "references": [
+          "Game Management"
+        ]
+      },
+      {
+        "question": "What benefit does rotating players frequently provide in high-pace games?",
+        "options": [
+          "It builds shared timing",
+          "It reduces tactical complexity",
+          "It keeps legs fresh",
+          "It clarifies spacing assignments"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says frequent rotation can keep legs fresh in high-pace games.",
+        "references": [
+          "Game Management",
+          "Substitution Strategy"
+        ]
+      },
+      {
+        "question": "What does effective rotation balance, according to the passage?",
+        "options": [
+          "Fresh energy against continuity",
+          "Crowd appeal against tactics",
+          "Veteran experience against injuries",
+          "Scoring against defense only"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage concludes that effective rotation balances fresh energy against continuity.",
+        "references": [
+          "Rotation Management",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -596,7 +1543,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explains that adaptations such as earlier sweating and expanded plasma volume develop over one to two weeks rather than a single session.",
-        "references": [ "Environmental Physiology" ]
+        "references": [
+          "Environmental Physiology"
+        ]
+      },
+      {
+        "question": "Why does hot, humid competition strain cardiovascular cooling?",
+        "options": [
+          "Sweat glands stop working in humidity",
+          "The heart beats slower in heat",
+          "Blood flow is divided between working muscles and the skin",
+          "Muscles need less blood in humid air"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says blood flow is divided between working muscles and the skin.",
+        "references": [
+          "Environmental Physiology",
+          "Thermoregulation"
+        ]
+      },
+      {
+        "question": "What risk rises when athletes rush heavy sessions in extreme heat before adapting?",
+        "options": [
+          "Heat illness",
+          "Altitude sickness",
+          "Muscle atrophy",
+          "Faster plasma volume loss only"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says rushing heavy sessions in extreme heat before adapting raises heat-illness risk.",
+        "references": [
+          "Heat Acclimation",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -615,7 +1594,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that high pass completion can stem from safe sideways passes without pressure rather than advancing play.",
-        "references": [ "Performance Analytics" ]
+        "references": [
+          "Performance Analytics"
+        ]
+      },
+      {
+        "question": "How might a low shot count be explained without implying poor play?",
+        "options": [
+          "The team deliberately avoided scoring",
+          "A team patiently controlled possession to find high-percentage looks",
+          "The opponent controlled the ball most of the time",
+          "The shots were taken from longer distances"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says a low shot count could result from patient possession for high-percentage looks.",
+        "references": [
+          "Performance Analytics",
+          "Soccer Analytics"
+        ]
+      },
+      {
+        "question": "When do analytics inform judgment best, according to the passage?",
+        "options": [
+          "When paired with tactical context",
+          "When used on their own",
+          "When limited to a single metric",
+          "When ignoring match situations"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage states analytics inform judgment best when paired with tactical context.",
+        "references": [
+          "Sports Analytics",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -634,7 +1645,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage warns that sharp or worsening pain can indicate structural damage and turn minor issues into long absences if treated merely as a test of courage.",
-        "references": [ "Injury Prevention" ]
+        "references": [
+          "Injury Prevention"
+        ]
+      },
+      {
+        "question": "What can sharp or worsening joint and bone pain signal?",
+        "options": [
+          "Potential structural damage",
+          "A sign of fitness gains",
+          "Improved toughness",
+          "Normal training discomfort"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says sharp or worsening joint and bone pain signals potential structural damage.",
+        "references": [
+          "Injury Prevention",
+          "Pain Management"
+        ]
+      },
+      {
+        "question": "What can happen if athletes treat every warning sign as a test of courage?",
+        "options": [
+          "A minor strain or stress reaction can become a months-long absence",
+          "Their pain tolerance steadily increases",
+          "Their recovery time is shortened",
+          "Their coaches reduce training loads"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage warns that ignoring signals can turn a minor strain into a months-long absence.",
+        "references": [
+          "Injury Risk",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -653,7 +1696,38 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that crowd noise can drown out speech, so pre-agreed visual or positional cues keep everyone aligned.",
-        "references": [ "Team Communication" ]
+        "references": [
+          "Team Communication"
+        ]
+      },
+      {
+        "question": "Which non-verbal signals does the passage mention for noisy stadiums?",
+        "options": [
+          "Whistle blasts and loudspeaker codes",
+          "Text messages sent during play",
+          "Hand gestures, eye contact, and positional triggers",
+          "Written notes passed between players"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage lists hand gestures, eye contact, and positional triggers as pre-agreed visual signals.",
+        "references": [
+          "Team Communication"
+        ]
+      },
+      {
+        "question": "What do pre-agreed signals tell teammates to do?",
+        "options": [
+          "Whether to switch, press, or drop back",
+          "When to substitute players",
+          "How much time remains in the match",
+          "Which opponent is injured"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says the signals clarify whether to switch, press, or drop back.",
+        "references": [
+          "Non-Verbal Communication",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -672,7 +1746,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that a predictable opener allows a prepared opponent to anticipate it and prepare a counter-strategy.",
-        "references": [ "Tactical Planning" ]
+        "references": [
+          "Tactical Planning"
+        ]
+      },
+      {
+        "question": "What does going first or dictating the opening exchange allow a competitor to do?",
+        "options": [
+          "Hide their tactical plans",
+          "Avoid all counter-moves",
+          "Guarantee a final victory",
+          "Set the tempo and force reactions"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says dictating the opening lets a competitor set the tempo and force reactions.",
+        "references": [
+          "Tactical Planning",
+          "Game Theory in Sport"
+        ]
+      },
+      {
+        "question": "How can competitors keep opponents from scripting a response?",
+        "options": [
+          "By always letting the opponent move first",
+          "By repeating the same opener every time",
+          "By varying openers or using a set opener only when matchups favor it",
+          "By skipping any opening plan"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says varying opening patterns or using a set opener selectively keeps opponents guessing.",
+        "references": [
+          "Unpredictability",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -691,7 +1797,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage highlights double-teaming, fatigue, or fouling out, leaving teammates less practiced at high-pressure decisions.",
-        "references": [ "Offensive Systems" ]
+        "references": [
+          "Offensive Systems"
+        ]
+      },
+      {
+        "question": "When can routing plays through a star work brilliantly?",
+        "options": [
+          "When teammates avoid decisions",
+          "When the star is fresh and unguarded",
+          "When the star is tired",
+          "When defenses double-team the star"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says it works brilliantly when that player is fresh and unguarded.",
+        "references": [
+          "Offensive Systems",
+          "Star Dependence"
+        ]
+      },
+      {
+        "question": "What does developing secondary playmakers achieve?",
+        "options": [
+          "It reduces substitutions",
+          "It distributes risk and makes the offense harder to shut down",
+          "It removes the need for a star",
+          "It slows the offense"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says secondary playmakers distribute risk and make an offense harder to defend.",
+        "references": [
+          "Team Building",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -710,7 +1848,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explicitly states it does not raise oxygen uptake past physiological limits, but helps regulate perceived exertion and composure.",
-        "references": [ "Breath and Exertion" ]
+        "references": [
+          "Breath and Exertion"
+        ]
+      },
+      {
+        "question": "What breathing pattern do many athletes shift to when effort climbs?",
+        "options": [
+          "Breath-holding between strides",
+          "Long extended exhales",
+          "Shallow, rapid chest breathing",
+          "Slow, deep belly breathing"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says many athletes shift to shallow, rapid chest breathing.",
+        "references": [
+          "Breath and Exertion",
+          "Respiratory Control"
+        ]
+      },
+      {
+        "question": "What helps clear air and steady rhythm during brief recovery windows?",
+        "options": [
+          "Breathing only through the nose",
+          "Taking quicker shallow breaths",
+          "Deliberately extending the exhale",
+          "Holding the inhale longer"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage recommends deliberately extending the exhale during brief recovery windows.",
+        "references": [
+          "Breathing Techniques",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -729,7 +1899,38 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states these adjustments match demands to physical maturity, conditioning, safety, and format.",
-        "references": [ "Sport Governance" ]
+        "references": [
+          "Sport Governance"
+        ]
+      },
+      {
+        "question": "Which of these is named as something that may differ across youth, amateur, and professional play?",
+        "options": [
+          "Substitution limits",
+          "The sponsors on uniforms",
+          "The color of the playing surface",
+          "The nationality of referees"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage lists ball size, clock length, substitution limits, and protective gear as common differences.",
+        "references": [
+          "Sport Governance"
+        ]
+      },
+      {
+        "question": "What does treating a youth rule adjustment as 'lesser' miss?",
+        "options": [
+          "Its purpose of matching demands to participants' readiness and safety",
+          "Its role in lowering broadcast costs",
+          "Its use in attracting sponsors",
+          "Its link to professional prize money"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says such adjustments exist to match demands to participants' readiness and safety.",
+        "references": [
+          "Youth Sport",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -748,7 +1949,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explains that wind and surface moisture change ball flight, bounce, and roll differently than indoor environments.",
-        "references": [ "Environmental Adaptation" ]
+        "references": [
+          "Environmental Adaptation"
+        ]
+      },
+      {
+        "question": "How can a crosswind affect a ball's flight, according to the passage?",
+        "options": [
+          "It lowers the ball on both sides",
+          "It can push the ball wider on one side while holding it up on the return path",
+          "It always pushes the ball in a straight line",
+          "It has no effect outdoors"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says a crosswind can push a ball wider on one side while holding it up on the return path.",
+        "references": [
+          "Environmental Adaptation",
+          "Outdoor Sports"
+        ]
+      },
+      {
+        "question": "How can damp grass change a ball's movement?",
+        "options": [
+          "It has no impact on skid or roll",
+          "It stops all bounce",
+          "It slows a skid and speeds up a roll",
+          "It can speed up a skid while slowing a roll"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says damp grass can speed up a skid while slowing a roll.",
+        "references": [
+          "Surface Conditions",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -767,7 +2000,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that large early leads can foster complacency, risky gambles, and looser defense.",
-        "references": [ "Lead Management" ]
+        "references": [
+          "Lead Management"
+        ]
+      },
+      {
+        "question": "What does a large early lead allow a team to do?",
+        "options": [
+          "Avoid substitutions",
+          "Change the rules",
+          "Ignore defensive duties",
+          "Rest key players and experiment with depth"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says a large early lead gives breathing room to rest key players and experiment with depth.",
+        "references": [
+          "Lead Management",
+          "Game Management"
+        ]
+      },
+      {
+        "question": "What does protecting a big lead require?",
+        "options": [
+          "Playing slower and slower",
+          "Staying disciplined on fundamentals",
+          "Relaxing defensive intensity",
+          "Taking riskier shots"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says protecting a big lead requires staying disciplined on fundamentals.",
+        "references": [
+          "Discipline",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -786,7 +2051,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that non-specific cardio maintains aerobic fitness without building impact tolerance or sport-specific movement.",
-        "references": [ "Cross-Training" ]
+        "references": [
+          "Cross-Training"
+        ]
+      },
+      {
+        "question": "What does cycling or swimming maintain while giving weight-bearing joints a break?",
+        "options": [
+          "Impact tolerance",
+          "Tendon stiffness",
+          "Aerobic fitness",
+          "Sport-specific footwork"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says cycling or swimming can maintain aerobic fitness while giving weight-bearing joints a break.",
+        "references": [
+          "Cross-Training",
+          "Aerobic Conditioning"
+        ]
+      },
+      {
+        "question": "What helps bridge the gap when a runner returns from a shin issue?",
+        "options": [
+          "Reintroducing sport-specific impacts gradually",
+          "Skipping aerobic work entirely",
+          "Continuing only non-impact cardio",
+          "Returning to full-speed bounding immediately"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says reintroducing sport-specific impacts gradually bridges the gap.",
+        "references": [
+          "Return to Running",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -805,7 +2102,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage says clear default choices on neutral balls conserve mental energy when fatigue sets in.",
-        "references": [ "Endurance and Cognition" ]
+        "references": [
+          "Endurance and Cognition"
+        ]
+      },
+      {
+        "question": "What do fatigued players often default to in long matches?",
+        "options": [
+          "Highly varied tactics",
+          "Patient point construction",
+          "Familiar, low-effort choices or rushed shots",
+          "Complex multi-step plans"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says fatigued players often default to familiar choices or rush shots that require patience.",
+        "references": [
+          "Endurance and Cognition",
+          "Decision Fatigue"
+        ]
+      },
+      {
+        "question": "Which is an example of simplifying decisions mentioned in the passage?",
+        "options": [
+          "Avoiding any default pattern",
+          "Changing tactics every point",
+          "Taking longer between points to plan",
+          "Picking a clear default pattern on neutral balls"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage gives picking a clear default pattern on neutral balls as an example.",
+        "references": [
+          "Mental Energy",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -824,7 +2153,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explains that specific tactical matchups—like denying rhythm to a pace-reliant player—can matter more than overall rankings.",
-        "references": [ "Tactical Matchups" ]
+        "references": [
+          "Tactical Matchups"
+        ]
+      },
+      {
+        "question": "How might a patient player deny a pace-reliant opponent rhythm?",
+        "options": [
+          "With identical shots every time",
+          "With varied spins and height",
+          "With constant maximum power",
+          "With only flat, fast shots"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says a patient player denies rhythm with varied spins and height.",
+        "references": [
+          "Tactical Matchups",
+          "Tennis Tactics"
+        ]
+      },
+      {
+        "question": "What do matchups depend on, according to the passage?",
+        "options": [
+          "Specific tactical friction, not just overall win-loss records",
+          "Only physical size",
+          "Only recent form",
+          "Only overall rankings"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says matchups depend on tactical friction, not just win-loss records.",
+        "references": [
+          "Style Matchups",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -843,7 +2204,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that delayed or jargon-heavy feedback makes it harder for athletes to link cause and effect.",
-        "references": [ "Motor Skill Feedback" ]
+        "references": [
+          "Motor Skill Feedback"
+        ]
+      },
+      {
+        "question": "What kind of feedback helps connect what an athlete felt with what happened?",
+        "options": [
+          "Delayed feedback",
+          "Immediate and accurate feedback",
+          "Jargon-heavy feedback",
+          "Feedback given only at season's end"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says immediate and accurate feedback helps connect feeling with outcome.",
+        "references": [
+          "Motor Skill Feedback",
+          "Skill Learning"
+        ]
+      },
+      {
+        "question": "What pairing speeds accurate self-correction?",
+        "options": [
+          "Silent practice with no reflection",
+          "Long lectures with technical terms",
+          "External feedback only",
+          "Brief internal awareness with concise external feedback"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says pairing brief internal awareness with concise external feedback speeds self-correction.",
+        "references": [
+          "Self-Correction",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -862,7 +2255,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that optimal risk depends on score, time, and situation.",
-        "references": [ "Endgame Strategy" ]
+        "references": [
+          "Endgame Strategy"
+        ]
+      },
+      {
+        "question": "What does a team trailing by two scores with little time left often need?",
+        "options": [
+          "Lower-variance clock management",
+          "Higher-risk options to close the gap quickly",
+          "A slower tempo",
+          "Only high-percentage plays"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says such a team often needs higher-risk options.",
+        "references": [
+          "Endgame Strategy",
+          "Risk Management"
+        ]
+      },
+      {
+        "question": "What usually benefits a team ahead by one possession?",
+        "options": [
+          "High-percentage execution and clock management",
+          "Fast-paced risky attempts",
+          "Big gambles for extra points",
+          "Ignoring the clock"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says a team ahead by one possession usually benefits from high-percentage execution and clock management.",
+        "references": [
+          "Clock Management",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -881,7 +2306,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that sitting, irregular meals, and disrupted sleep can create stiffness and impair recovery.",
-        "references": [ "Travel Recovery" ]
+        "references": [
+          "Travel Recovery"
+        ]
+      },
+      {
+        "question": "What can waiting at airports and sitting for long stretches leave a squad with?",
+        "options": [
+          "Deeper sleep cycles",
+          "Better muscle recovery",
+          "Improved flexibility",
+          "Stiff joints and fragmented sleep"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says such travel can leave joints stiff and sleep fragmented.",
+        "references": [
+          "Travel Recovery",
+          "Sleep and Recovery"
+        ]
+      },
+      {
+        "question": "What should smart travel planning build in?",
+        "options": [
+          "Extra heavy training",
+          "Fewer meals",
+          "Longer layovers",
+          "Mobility work and recovery windows"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says smart planning builds in mobility work and recovery windows.",
+        "references": [
+          "Recovery Planning",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -900,7 +2357,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explains that fear of mistakes or looking clumsy can stop perfectionists from testing unfamiliar variations.",
-        "references": [ "Perfectionism in Sport" ]
+        "references": [
+          "Perfectionism in Sport"
+        ]
+      },
+      {
+        "question": "What do perfectionist athletes often fear when experimenting in practice?",
+        "options": [
+          "Receiving too much feedback",
+          "Becoming too fast",
+          "Practicing too long",
+          "Looking clumsy or making mistakes"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says perfectionists hesitate to try new skills because they fear looking clumsy or making mistakes.",
+        "references": [
+          "Perfectionism in Sport",
+          "Skill Development"
+        ]
+      },
+      {
+        "question": "How does the passage suggest practice should be treated?",
+        "options": [
+          "As a low-stakes lab rather than a graded exam",
+          "As a performance for coaches",
+          "As a graded exam",
+          "As a competition among teammates"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage recommends treating practice as a low-stakes lab rather than a graded exam.",
+        "references": [
+          "Growth Mindset",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -919,7 +2408,38 @@
         ],
         "correctIndex": 0,
         "explanation": "The passage states that children judged mainly on wins and losses are more likely to drop out when pressure mounts.",
-        "references": [ "Youth Sport Culture" ]
+        "references": [
+          "Youth Sport Culture"
+        ]
+      },
+      {
+        "question": "Which feature of adult-style youth leagues does the passage mention?",
+        "options": [
+          "Skill-focused practices",
+          "Intense sideline shouting",
+          "Shorter games for fun",
+          "Equal playing time for all"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage lists rankings, intense sideline shouting, and win-at-all-costs trophies.",
+        "references": [
+          "Youth Sport Culture"
+        ]
+      },
+      {
+        "question": "What emphasis does the passage say supports healthier long-term engagement?",
+        "options": [
+          "Winning above all else",
+          "Rankings and trophies",
+          "Professional-style spectacles",
+          "Participation, effort, and skill learning"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says emphasizing participation, effort, and skill learning supports healthier engagement.",
+        "references": [
+          "Youth Development",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -938,7 +2458,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage emphasizes timing: long holds right before explosive effort can temporarily lower power, while stretching later helps maintain range of motion.",
-        "references": [ "Flexibility and Power" ]
+        "references": [
+          "Flexibility and Power"
+        ]
+      },
+      {
+        "question": "What can long static holds right before explosive sprinting or jumping do?",
+        "options": [
+          "Temporarily reduce peak power output",
+          "Raise maximum speed",
+          "Prevent all injuries",
+          "Permanently increase power"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says long static holds before explosive efforts can temporarily reduce peak power.",
+        "references": [
+          "Flexibility and Power",
+          "Warm-Up Science"
+        ]
+      },
+      {
+        "question": "When can static or gentle mobility stretching help without hurting explosive readiness?",
+        "options": [
+          "Right before a sprint",
+          "Only on rest days with no activity",
+          "During the sprint itself",
+          "Later, such as after training or in separate flexibility sessions"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says stretching later, such as after training, can help maintain range of motion without hurting readiness.",
+        "references": [
+          "Stretching Timing",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -957,7 +2509,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that panicking after bad possessions can tempt teams to force low-percentage plays to get points back all at once.",
-        "references": [ "Momentum and Reset" ]
+        "references": [
+          "Momentum and Reset"
+        ]
+      },
+      {
+        "question": "What often triggers momentum shifts in a game?",
+        "options": [
+          "A cluster of small plays",
+          "A single dramatic highlight alone",
+          "A change in referee",
+          "A halftime speech"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says momentum often shifts after a cluster of small plays.",
+        "references": [
+          "Momentum and Reset",
+          "Game Flow"
+        ]
+      },
+      {
+        "question": "Which actions help halt a slide before it snowballs?",
+        "options": [
+          "Forcing low-percentage actions",
+          "Calling a timeout, slowing tempo, or returning to a high-probability play",
+          "Ignoring the opponent's run",
+          "Speeding up wildly"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage lists timeouts, slowing tempo, and high-probability plays as ways to halt a slide.",
+        "references": [
+          "Momentum Management",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -976,7 +2560,38 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that extended heavy sweating in heat involves substantial sodium loss, making sodium/electrolytes more relevant than during short cool workouts.",
-        "references": [ "Hydration and Electrolytes" ]
+        "references": [
+          "Hydration and Electrolytes"
+        ]
+      },
+      {
+        "question": "When do plain water and normal meals usually suffice?",
+        "options": [
+          "During multi-hour hot sessions",
+          "When losing substantial sodium",
+          "During prolonged sweating in the heat",
+          "For short workouts in cool weather"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says plain water and normal meals usually suffice for short, cool-weather workouts.",
+        "references": [
+          "Hydration and Electrolytes"
+        ]
+      },
+      {
+        "question": "What can help replace lost sodium during long heat exposure?",
+        "options": [
+          "Skipping fluids",
+          "Plain water only",
+          "Sugary drinks only",
+          "Electrolyte beverages or salted snacks"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says electrolyte beverages or salted snacks can replace lost sodium.",
+        "references": [
+          "Sodium Replacement",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -995,7 +2610,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage recommends viewing scouting reports as hypotheses to test against what actually happens early in the match.",
-        "references": [ "Scouting and Adaptation" ]
+        "references": [
+          "Scouting and Adaptation"
+        ]
+      },
+      {
+        "question": "Why can pre-match scouting reports lag behind reality?",
+        "options": [
+          "They are always written by rivals",
+          "They summarize how an opponent played in prior weeks",
+          "They are created after the match",
+          "They only cover physical fitness"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says scouting reports summarize prior weeks and can lag behind recent changes.",
+        "references": [
+          "Scouting and Adaptation",
+          "Pre-Match Preparation"
+        ]
+      },
+      {
+        "question": "Which recent change might a scouting report miss?",
+        "options": [
+          "A tweaked grip or a new role under a new coach",
+          "The match broadcast time",
+          "The opponent's birthday",
+          "The size of the stadium"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage mentions a tweaked grip, recovery from a minor issue, or a new role under a new coach.",
+        "references": [
+          "Opponent Analysis",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1014,7 +2661,39 @@
         ],
         "correctIndex": 0,
         "explanation": "The passage states that extreme flexibility without stability can compromise joint control under load.",
-        "references": [ "Mobility and Stability" ]
+        "references": [
+          "Mobility and Stability"
+        ]
+      },
+      {
+        "question": "What does muscle strength help athletes in contact sports do?",
+        "options": [
+          "Replace mobility work",
+          "Avoid all contact",
+          "Absorb impacts and generate force",
+          "Eliminate injuries entirely"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says muscle strength helps absorb impacts and generate force.",
+        "references": [
+          "Mobility and Stability",
+          "Strength Training"
+        ]
+      },
+      {
+        "question": "What can neglecting mobility while chasing heavy lifts cause?",
+        "options": [
+          "Faster recovery",
+          "Restricted range of motion",
+          "Greater joint control",
+          "Extreme flexibility"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says neglecting mobility can restrict range of motion.",
+        "references": [
+          "Strength and Mobility",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1033,7 +2712,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that chasing constant novelty can lead athletes to switch between trendy exercises rather than mastering fundamentals.",
-        "references": [ "Training Consistency" ]
+        "references": [
+          "Training Consistency"
+        ]
+      },
+      {
+        "question": "How does the passage suggest viewing repetition?",
+        "options": [
+          "As proof of stagnation",
+          "As a waste of time",
+          "As a punishment",
+          "As a tool for automaticity rather than a sign of stagnation"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says repetition builds automaticity and is not a sign of stagnation.",
+        "references": [
+          "Training Consistency",
+          "Skill Automaticity"
+        ]
+      },
+      {
+        "question": "What can building a reliable base or repeating a fundamental drill feel like?",
+        "options": [
+          "Unnecessary for mastery",
+          "Overly novel",
+          "Repetitive",
+          "Instantly rewarding"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says foundational work can feel repetitive.",
+        "references": [
+          "Deliberate Focus",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1052,7 +2763,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that protesting rarely overturns decisions and can cost focus or result in penalties.",
-        "references": [ "Composure With Officials" ]
+        "references": [
+          "Composure With Officials"
+        ]
+      },
+      {
+        "question": "Why can referee calls in chaotic scenes be imperfect?",
+        "options": [
+          "Referees ignore the rules",
+          "Split-second decisions are influenced by perception and angle",
+          "Referees avoid close calls",
+          "Referees favor visiting teams"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says split-second decisions in chaotic scenes can be influenced by perception and angle.",
+        "references": [
+          "Composure With Officials",
+          "Officiating"
+        ]
+      },
+      {
+        "question": "What does recognizing imperfect sightlines help players do?",
+        "options": [
+          "Change the officials' minds",
+          "Ignore the rules",
+          "Focus on playing cleanly rather than arguing every call",
+          "Argue every decision"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says recognizing imperfect sightlines helps players focus on playing cleanly.",
+        "references": [
+          "Sportsmanship",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1071,7 +2814,38 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explains that diminishing returns occur as athletes adapt, requiring more work for smaller gains while recovery limits tighten.",
-        "references": [ "Diminishing Returns in Training" ]
+        "references": [
+          "Diminishing Returns in Training"
+        ]
+      },
+      {
+        "question": "What happens when someone first starts exercising?",
+        "options": [
+          "No improvements appear for months",
+          "Gains require huge training doses",
+          "Modest increases in training quickly produce noticeable gains",
+          "Recovery limits tighten immediately"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says modest increases quickly produce noticeable gains for beginners.",
+        "references": [
+          "Diminishing Returns in Training"
+        ]
+      },
+      {
+        "question": "What often happens when extra sessions are added without extra recovery?",
+        "options": [
+          "Reduced injury risk",
+          "Faster progress",
+          "Plateauing or illness rather than faster progress",
+          "Improved immunity"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says extra sessions without extra recovery often lead to plateauing or illness.",
+        "references": [
+          "Overtraining",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1090,7 +2864,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that trying to change too many tactical rules during a short break can overwhelm players, whereas targeted tweaks are easier to execute.",
-        "references": [ "Halftime Adjustments" ]
+        "references": [
+          "Halftime Adjustments"
+        ]
+      },
+      {
+        "question": "What window do halftime or interval breaks give coaches?",
+        "options": [
+          "A brief window to address one or two harmful patterns",
+          "Time to change the rules",
+          "A chance to rest all starters",
+          "Time to redesign the entire game plan"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says breaks give coaches a brief window to address the one or two patterns hurting the team most.",
+        "references": [
+          "Halftime Adjustments",
+          "Coaching"
+        ]
+      },
+      {
+        "question": "Which is an example of an actionable halftime fix?",
+        "options": [
+          "Fixing one clear pressing trigger or set-piece mark",
+          "Rewriting the playbook",
+          "Changing every player's role",
+          "Overhauling six tactical rules"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says fixing one pressing trigger or set-piece mark is far more actionable.",
+        "references": [
+          "Tactical Adjustments",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1109,7 +2915,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that winning can conceal structural flaws that surface against stronger opponents.",
-        "references": [ "Evaluating Performance" ]
+        "references": [
+          "Evaluating Performance"
+        ]
+      },
+      {
+        "question": "Which is an example of meaningful growth beyond wins?",
+        "options": [
+          "Improved shot quality or tighter transition defense",
+          "Larger crowds",
+          "Longer practice sessions",
+          "More media attention"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage lists improved shot quality, tighter transition defense, and younger players handling tougher minutes.",
+        "references": [
+          "Evaluating Performance",
+          "Rebuilding Seasons"
+        ]
+      },
+      {
+        "question": "What gives a fuller picture of team progress?",
+        "options": [
+          "Tracking process metrics alongside results",
+          "Looking only at wins",
+          "Ignoring statistics",
+          "Looking only at losses"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says tracking process metrics alongside results gives a fuller picture.",
+        "references": [
+          "Process vs Outcome",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1128,7 +2966,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage says dropping the gaze down narrows peripheral awareness and can disrupt posture.",
-        "references": [ "Balance and Vision" ]
+        "references": [
+          "Balance and Vision"
+        ]
+      },
+      {
+        "question": "What does balance depend on, according to the passage?",
+        "options": [
+          "Shoe weight",
+          "Muscle size alone",
+          "Breathing rate only",
+          "Visual reference points, inner-ear cues, and ankle and hip stability"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says balance depends on visual points, vestibular cues, and ankle and hip stability.",
+        "references": [
+          "Balance and Vision",
+          "Postural Control"
+        ]
+      },
+      {
+        "question": "What helps maintain balance as legs tire?",
+        "options": [
+          "Looking only at the feet",
+          "Closing the eyes",
+          "Keeping eyes up on relevant targets or the horizon",
+          "Staring at the ground"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says keeping eyes up helps maintain balance and spatial awareness.",
+        "references": [
+          "Fatigue Management",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1147,7 +3017,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explains that adapting to new timing cues, spacing, and roles takes time rather than being settled in two games.",
-        "references": [ "System Adaptation" ]
+        "references": [
+          "System Adaptation"
+        ]
+      },
+      {
+        "question": "In what kind of system might a solo star excel?",
+        "options": [
+          "One that gives high freedom and frequent touches",
+          "One with no star roles",
+          "One that demands strict defensive zones",
+          "One that requires quick passing only"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says such a player excels with high freedom and frequent touches.",
+        "references": [
+          "System Adaptation",
+          "Team Roles"
+        ]
+      },
+      {
+        "question": "Why does judging a transfer after two games often misread the situation?",
+        "options": [
+          "Systems never differ",
+          "The player always improves instantly",
+          "It overlooks the adjustment curve",
+          "Two games are always enough"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says judging after only two games misreads the adjustment curve.",
+        "references": [
+          "Player Transitions",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1166,7 +3068,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that the same bodily sensations can be interpreted as readiness ('challenge') or impending failure ('threat').",
-        "references": [ "Arousal Reframing" ]
+        "references": [
+          "Arousal Reframing"
+        ]
+      },
+      {
+        "question": "How does the passage describe elevated heart rate and butterflies before a big event?",
+        "options": [
+          "Signs of poor preparation",
+          "Common physiological responses, not automatic signs of doom",
+          "Reliable signs of failure",
+          "Signs of illness"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says these are common responses rather than signs of doom.",
+        "references": [
+          "Arousal Reframing",
+          "Pre-Competition Anxiety"
+        ]
+      },
+      {
+        "question": "What does reframing arousal shift?",
+        "options": [
+          "The opponent's performance",
+          "How energy is channeled",
+          "The physical sensations themselves",
+          "The event schedule"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says reframing arousal shifts how energy is channeled.",
+        "references": [
+          "Sport Psychology",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1185,7 +3119,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage describes it as volume too hard for easy recovery yet not strong enough to drive top-end threshold or speed gains.",
-        "references": [ "Intensity Polarization" ]
+        "references": [
+          "Intensity Polarization"
+        ]
+      },
+      {
+        "question": "Why do athletes sometimes log 'junk mileage'?",
+        "options": [
+          "They are tapering for a race",
+          "They feel guilty going slow or are too tired to go hard",
+          "They are following an elite plan",
+          "They want to rest more"
+        ],
+        "correctIndex": 1,
+        "explanation": "The passage says junk mileage is often done out of guilt about going slow or fatigue about going hard.",
+        "references": [
+          "Intensity Polarization",
+          "Endurance Training"
+        ]
+      },
+      {
+        "question": "What does the passage recommend replacing aimless medium-effort miles with?",
+        "options": [
+          "Constant maximal effort",
+          "More medium-effort miles",
+          "Complete rest",
+          "Purposeful easy days and targeted quality sessions"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says purposeful easy days and targeted quality sessions yield better fitness with less wear.",
+        "references": [
+          "Training Design",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1204,7 +3170,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that sitting passively in a pack can result in getting boxed in or missing a breakaway.",
-        "references": [ "Pack Tactics" ]
+        "references": [
+          "Pack Tactics"
+        ]
+      },
+      {
+        "question": "What does drafting do?",
+        "options": [
+          "Burns more energy",
+          "Increases drag",
+          "Reduces air resistance and saves energy",
+          "Slows the leader"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says drafting reduces air resistance and saves energy.",
+        "references": [
+          "Pack Tactics",
+          "Cycling"
+        ]
+      },
+      {
+        "question": "What do smart racers balance?",
+        "options": [
+          "Energy conservation with tactical positioning",
+          "Rest with injury",
+          "Leading with sitting at the back",
+          "Speed with ignorance of rivals"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says smart racers balance energy conservation with tactical positioning.",
+        "references": [
+          "Race Tactics",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1223,7 +3221,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explains that chronic weekday restriction impairs attention and reaction consistency during weekdays even if weekly hours look similar.",
-        "references": [ "Sleep Consistency" ]
+        "references": [
+          "Sleep Consistency"
+        ]
+      },
+      {
+        "question": "What does chronic weekday sleep restriction impair?",
+        "options": [
+          "Only digestion",
+          "Only memory of past events",
+          "Attention and reaction consistency",
+          "Only weekend performance"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says weekday sleep restriction impairs attention and reaction consistency.",
+        "references": [
+          "Sleep Consistency",
+          "Sleep and Performance"
+        ]
+      },
+      {
+        "question": "What supports more reliable day-to-day readiness?",
+        "options": [
+          "Weekend catch-up sleep",
+          "Skipping sleep during the week",
+          "Steady nightly sleep",
+          "Napping only on Saturdays"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says steady nightly sleep supports more reliable readiness.",
+        "references": [
+          "Recovery",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1242,7 +3272,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes increased expectations, distractions, and closer opponent scouting after a breakthrough.",
-        "references": [ "Post-Breakthrough Adaptation" ]
+        "references": [
+          "Post-Breakthrough Adaptation"
+        ]
+      },
+      {
+        "question": "What new pressures can follow a sudden breakthrough win?",
+        "options": [
+          "Media requests, higher expectations, and closer study by opponents",
+          "Less scrutiny",
+          "Reduced training time",
+          "Fewer expectations"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage lists media requests, higher expectations, and opponents studying the athlete's game.",
+        "references": [
+          "Post-Breakthrough Adaptation",
+          "Handling Success"
+        ]
+      },
+      {
+        "question": "How should athletes treat a breakthrough, according to the passage?",
+        "options": [
+          "As a baseline rather than a finish line",
+          "As a one-time fluke",
+          "As permission to stop improving",
+          "As a finish line"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says treating the breakthrough as a baseline keeps athletes refining fundamentals.",
+        "references": [
+          "Growth Mindset",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1261,7 +3323,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that unclear roles lead to hesitation and blame when things go wrong.",
-        "references": [ "Role Clarity" ]
+        "references": [
+          "Role Clarity"
+        ]
+      },
+      {
+        "question": "What helps rotations flow more smoothly?",
+        "options": [
+          "Each teammate knowing their primary job and how to back up others",
+          "Having no defined roles",
+          "One player handling everything",
+          "Everyone covering every zone"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says clear primary responsibilities and backup roles help rotations flow.",
+        "references": [
+          "Role Clarity",
+          "Team Coordination"
+        ]
+      },
+      {
+        "question": "What do clear roles NOT do, according to the passage?",
+        "options": [
+          "Erase mistakes",
+          "Reduce confusion",
+          "Clarify responsibility",
+          "Help rotations"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says clear roles do not erase mistakes, but they prevent confusion about responsibility.",
+        "references": [
+          "Team Roles",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1280,7 +3374,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage explains that ultra-cautious play can hand over initiative and give opponents time and space to set up attacks.",
-        "references": [ "Initiative and Risk" ]
+        "references": [
+          "Initiative and Risk"
+        ]
+      },
+      {
+        "question": "What does calculated, well-spaced aggression often create?",
+        "options": [
+          "Greater confusion",
+          "More fouls",
+          "Better control than purely defensive hesitation",
+          "Weaker initiative"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says calculated aggression often creates better control than defensive hesitation.",
+        "references": [
+          "Initiative and Risk",
+          "Tactical Play"
+        ]
+      },
+      {
+        "question": "What can an opponent do when given time and space without challenge?",
+        "options": [
+          "Retreat",
+          "Slow down",
+          "Make more mistakes",
+          "Set up stronger attacks at their own pace"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says an unchallenged opponent can set up stronger attacks at their own pace.",
+        "references": [
+          "Pressure and Space",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1299,7 +3425,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage notes that skills can break down under late-match fatigue, so practicing them while tired prepares athletes for late-stage execution.",
-        "references": [ "Fatigue-Conditioned Practice" ]
+        "references": [
+          "Fatigue-Conditioned Practice"
+        ]
+      },
+      {
+        "question": "Which technical tasks does the passage say can be practiced at the end of tiring drills?",
+        "options": [
+          "Free throws, penalty kicks, or tactical exits",
+          "Team photos",
+          "Equipment checks",
+          "Warm-up stretches"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage lists free throws, penalty kicks, and tactical exits.",
+        "references": [
+          "Fatigue-Conditioned Practice",
+          "Skill Training"
+        ]
+      },
+      {
+        "question": "What can happen to a skill that looks effortless in fresh practice?",
+        "options": [
+          "It can break down in the final quarter when lungs burn and posture sags",
+          "It becomes automatic",
+          "It stays the same",
+          "It always improves under fatigue"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says such a skill can break down late when fatigue sets in.",
+        "references": [
+          "Fatigue and Skill",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1318,7 +3476,39 @@
         ],
         "correctIndex": 1,
         "explanation": "The passage states that trackers measure physical metrics like distance and heart rate, but not focus, communication, or tactical sacrifices like decoy runs.",
-        "references": [ "Wearables and Observation" ]
+        "references": [
+          "Wearables and Observation"
+        ]
+      },
+      {
+        "question": "What do GPS trackers and heart-rate monitors quantify?",
+        "options": [
+          "Mental focus",
+          "Tactical sacrifice",
+          "Distance covered, speed zones, and cardiovascular strain",
+          "Communication"
+        ],
+        "correctIndex": 2,
+        "explanation": "The passage says these devices quantify distance, speed zones, and cardiovascular strain.",
+        "references": [
+          "Wearables and Observation",
+          "Sports Technology"
+        ]
+      },
+      {
+        "question": "Why don't high distance totals always mean smart play?",
+        "options": [
+          "Distance is never measured accurately",
+          "High totals always mean poor fitness",
+          "Coaches ignore distance data",
+          "A player may chase the play aimlessly"
+        ],
+        "correctIndex": 3,
+        "explanation": "The passage says high totals do not always mean smart positioning if a player chases aimlessly.",
+        "references": [
+          "Performance Metrics",
+          "Passage Analysis"
+        ]
       }
     ]
   },
@@ -1337,7 +3527,39 @@
         ],
         "correctIndex": 2,
         "explanation": "The passage recommends patience through normal fluctuations alongside honest adjustment when evidence shows a flaw.",
-        "references": [ "Long-Term Development" ]
+        "references": [
+          "Long-Term Development"
+        ]
+      },
+      {
+        "question": "How does athletic progress usually move, according to the passage?",
+        "options": [
+          "Rapid gains alternate with plateaus, setbacks, and refinements",
+          "Only in short bursts",
+          "In a perfectly straight line",
+          "Only upward"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says progress rarely moves in a straight line.",
+        "references": [
+          "Long-Term Development",
+          "Athletic Progress"
+        ]
+      },
+      {
+        "question": "What mistake do athletes make when judging a multi-year journey?",
+        "options": [
+          "Abandoning sound programs after a single frustrating week",
+          "Changing methods too slowly",
+          "Ignoring all feedback",
+          "Staying with programs too long"
+        ],
+        "correctIndex": 0,
+        "explanation": "The passage says judging by one bad week can lead athletes to abandon sound programs before results compound.",
+        "references": [
+          "Patience",
+          "Passage Analysis"
+        ]
       }
     ]
   }

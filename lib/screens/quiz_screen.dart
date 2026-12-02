@@ -35,32 +35,45 @@ class QuizScreen extends StatefulWidget {
 }
 
 class _QuizScreenState extends State<QuizScreen> {
+  static const int _questionsPerPassage = 3;
+  static const int _questionTimeLimit = 60;
+
+  late Passage _activePassage;
+
   int _currentQuestionIndex = 0;
   int _wrongAttempts = 0;
   int _selectedAnswer = -1;
+  int _secondsRemaining = _questionTimeLimit;
 
   bool _submitted = false;
   bool _isCorrect = false;
   bool _isLoadingNextPassage = false;
   bool _isFinishing = false;
 
-  int _secondsRemaining = 60;
+  String? _loadingError;
 
   Timer? _timer;
 
   late final String _occurrenceKey;
 
+  List<dynamic> get _questions =>
+      _activePassage.questions.take(_questionsPerPassage).toList();
+
   @override
   void initState() {
     super.initState();
+
+    _activePassage = widget.passage;
 
     _occurrenceKey =
         widget.occurrenceKey ?? _createOccurrenceKey();
 
     _muteQuizAudio();
 
-    if (widget.passage.questions.isNotEmpty) {
+    if (_activePassage.questions.length >= _questionsPerPassage) {
       _startTimer();
+    } else {
+      _loadNewPassageAndRestart();
     }
   }
 
@@ -87,16 +100,21 @@ class _QuizScreenState extends State<QuizScreen> {
   void _startTimer() {
     _timer?.cancel();
 
-    if (!mounted || _isLoadingNextPassage || _isFinishing) {
+    if (!mounted ||
+        _isLoadingNextPassage ||
+        _isFinishing ||
+        _questions.length < _questionsPerPassage) {
       return;
     }
 
-    _secondsRemaining = 60;
+    setState(() {
+      _secondsRemaining = _questionTimeLimit;
+    });
 
     _timer = Timer.periodic(
       const Duration(seconds: 1),
           (timer) {
-        if (!mounted || _isFinishing) {
+        if (!mounted || _isFinishing || _isLoadingNextPassage) {
           timer.cancel();
           return;
         }
@@ -122,7 +140,7 @@ class _QuizScreenState extends State<QuizScreen> {
       return;
     }
 
-    final questions = widget.passage.questions;
+    final questions = _questions;
 
     if (_currentQuestionIndex >= questions.length) {
       return;
@@ -154,14 +172,38 @@ class _QuizScreenState extends State<QuizScreen> {
   // CORRECT ANSWER
 
   Future<void> _handleCorrectAnswer() async {
-    if (_isFinishing) return;
+    if (_isFinishing || !mounted) return;
+
+    _timer?.cancel();
+
+    await Future.delayed(const Duration(milliseconds: 1000));
+
+    if (!mounted || _isFinishing) return;
+
+    // Three correct answers are required before dismissal.
+    if (_currentQuestionIndex + 1 >= _questionsPerPassage) {
+      await _finishQuiz();
+      return;
+    }
+
+    // Move to the next question in the SAME passage.
+    setState(() {
+      _currentQuestionIndex++;
+      _selectedAnswer = -1;
+      _submitted = false;
+      _isCorrect = false;
+    });
+
+    _startTimer();
+  }
+
+  // FINISH ONLY AFTER 3 CORRECT ANSWERS
+
+  Future<void> _finishQuiz() async {
+    if (_isFinishing || !mounted) return;
 
     _isFinishing = true;
     _timer?.cancel();
-
-    await Future.delayed(const Duration(seconds: 1));
-
-    if (!mounted) return;
 
     try {
       await AudioService.instance.stop();
@@ -175,7 +217,7 @@ class _QuizScreenState extends State<QuizScreen> {
       context,
       MaterialPageRoute(
         builder: (_) => AlarmDismissedScreen(
-          attempts: _wrongAttempts + 1,
+          attempts: _wrongAttempts + _questionsPerPassage,
           alarmId: widget.alarmId,
           occurrenceKey: _occurrenceKey,
         ),
@@ -183,56 +225,55 @@ class _QuizScreenState extends State<QuizScreen> {
     );
   }
 
-  // WRONG ANSWER
+  // WRONG ANSWER: DISCARD THE ENTIRE PASSAGE
 
-  void _handleWrongAnswer() {
+  Future<void> _handleWrongAnswer() async {
     _wrongAttempts++;
 
-    Future.delayed(const Duration(seconds: 2), () {
-      if (!mounted || _isFinishing) return;
+    await Future.delayed(const Duration(milliseconds: 1200));
 
-      if (_wrongAttempts >= 3 ||
-          _currentQuestionIndex >=
-              widget.passage.questions.length - 1) {
-        _loadNewPassageAndRestart();
-      } else {
-        setState(() {
-          _currentQuestionIndex++;
-          _selectedAnswer = -1;
-          _submitted = false;
-          _isCorrect = false;
-        });
+    if (!mounted || _isFinishing) return;
 
-        // Quiz remains muted while answering.
-        _startTimer();
-      }
-    });
+    await _loadNewPassageAndRestart();
   }
 
-  // LOAD NEW PASSAGE AND RESTART ALARM
+  // LOAD A FRESH PASSAGE
 
   Future<void> _loadNewPassageAndRestart() async {
     if (_isLoadingNextPassage || _isFinishing || !mounted) {
       return;
     }
 
-    _isLoadingNextPassage = true;
     _timer?.cancel();
 
-    setState(() {});
+    setState(() {
+      _isLoadingNextPassage = true;
+      _loadingError = null;
+    });
 
     try {
-      // Keep audio muted while fetching the next passage.
-      final newPassage =
-      await PassageService().getNextPassage(widget.domain);
+      Passage? newPassage;
+
+      // Only accept a passage containing at least 3 questions.
+      for (int attempt = 0; attempt < 5; attempt++) {
+        final candidate =
+        await PassageService().getNextPassage(widget.domain);
+
+        if (candidate.questions.length >= _questionsPerPassage) {
+          newPassage = candidate;
+          break;
+        }
+      }
 
       if (!mounted) return;
 
-      if (newPassage.questions.isEmpty) {
-        throw Exception('The new passage has no questions.');
+      if (newPassage == null) {
+        throw Exception(
+          'Could not find a passage containing 3 questions.',
+        );
       }
 
-      // Resume only after the new passage has loaded successfully.
+      // Restore alarm volume for the next ringing/passage flow.
       await AudioService.instance.resumeVolume();
 
       if (!mounted) return;
@@ -256,24 +297,13 @@ class _QuizScreenState extends State<QuizScreen> {
 
       if (!mounted) return;
 
-      _isLoadingNextPassage = false;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Unable to load a new passage. Please try again.',
-          ),
-        ),
-      );
-
-      // Audio remains muted if loading fails.
-      _startTimer();
-
-      setState(() {});
+      setState(() {
+        _isLoadingNextPassage = false;
+        _loadingError =
+        'Could not load a passage with 3 questions. Please retry.';
+      });
     }
   }
-
-  // DISPOSE
 
   @override
   void dispose() {
@@ -285,22 +315,36 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final questions = widget.passage.questions;
+    final questions = _questions;
 
-    if (questions.isEmpty) {
-      return const Scaffold(
+    if (questions.length < _questionsPerPassage) {
+      return Scaffold(
         backgroundColor: AppColors.background,
-        body: Center(
-          child: Text(
-            'No questions available for this passage.',
-            style: TextStyle(color: Colors.white),
+        body: SafeArea(
+          child: Center(
+            child: _isLoadingNextPassage
+                ? const CircularProgressIndicator()
+                : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Text(
+                  'This passage needs 3 questions.',
+                  style: TextStyle(color: Colors.white),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton(
+                  onPressed: _loadNewPassageAndRestart,
+                  child: const Text('Load New Passage'),
+                ),
+              ],
+            ),
           ),
         ),
       );
     }
 
     final question = questions[_currentQuestionIndex];
-    final totalQuestions = questions.length;
+    final totalQuestions = _questionsPerPassage;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -443,12 +487,9 @@ class _QuizScreenState extends State<QuizScreen> {
                     color: Colors.red.shade900,
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: Text(
-                    (_wrongAttempts >= 3 ||
-                        _currentQuestionIndex >= totalQuestions - 1)
-                        ? "3 attempts finished. Here's a new passage..."
-                        : 'Not quite. Try the next question...',
-                    style: const TextStyle(
+                  child: const Text(
+                    'Wrong answer! Loading a completely new passage...',
+                    style: TextStyle(
                       color: Colors.white,
                       fontWeight: FontWeight.bold,
                     ),
@@ -458,12 +499,15 @@ class _QuizScreenState extends State<QuizScreen> {
               // CORRECT ANSWER MESSAGE
 
               if (_submitted && _isCorrect)
-                const Center(
+                Center(
                   child: Padding(
-                    padding: EdgeInsets.all(16.0),
+                    padding: const EdgeInsets.all(16.0),
                     child: Text(
-                      'Correct — turning off alarm...',
-                      style: TextStyle(
+                      _currentQuestionIndex + 1 ==
+                          _questionsPerPassage
+                          ? '3/3 correct! Alarm dismissed.'
+                          : '${_currentQuestionIndex + 1}/3 correct! Next question...',
+                      style: const TextStyle(
                         color: Colors.green,
                         fontWeight: FontWeight.bold,
                         fontSize: 18,
@@ -479,6 +523,25 @@ class _QuizScreenState extends State<QuizScreen> {
                   padding: EdgeInsets.all(12),
                   child: Center(
                     child: CircularProgressIndicator(),
+                  ),
+                ),
+
+              if (_loadingError != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Column(
+                    children: [
+                      Text(
+                        _loadingError!,
+                        style: const TextStyle(color: Colors.redAccent),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 10),
+                      ElevatedButton(
+                        onPressed: _loadNewPassageAndRestart,
+                        child: const Text('Try Again'),
+                      ),
+                    ],
                   ),
                 ),
             ],

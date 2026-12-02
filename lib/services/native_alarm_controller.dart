@@ -10,7 +10,7 @@ class NativeAlarmController {
   static const MethodChannel _channel =
   MethodChannel('com.muqaddas.attentio_clock/alarm');
 
-  Future<void> scheduleAlarm({
+  Future<bool> scheduleAlarm({
     required int id,
     required int hour,
     required int minute,
@@ -18,13 +18,31 @@ class NativeAlarmController {
     required String soundId,
     String? customSoundPath,
   }) async {
+    if (id < 0 || id > 99999) {
+      throw ArgumentError('Invalid alarm ID: $id');
+    }
+
+    if (hour < 0 || hour > 23) {
+      throw ArgumentError('Invalid alarm hour: $hour');
+    }
+
+    if (minute < 0 || minute > 59) {
+      throw ArgumentError('Invalid alarm minute: $minute');
+    }
+
+    if (repeatDays.any((day) => day < 0 || day > 6)) {
+      throw ArgumentError('Repeat days must be between 0 and 6.');
+    }
+
     // Flutter: Monday = 0 ... Sunday = 6
-    // Android: Sunday = 1 ... Saturday = 7
-    final List<int> nativeRepeatDays = repeatDays
-        .map((day) => day == 6 ? 1 : day + 2)
+    // Native: Monday = 1 ... Sunday = 7
+    final nativeRepeatDays = repeatDays
+        .toSet()
+        .map((day) => day + 1)
         .toList();
 
-    await _channel.invokeMethod('scheduleAlarm', {
+    final bool? scheduled =
+    await _channel.invokeMethod<bool>('scheduleAlarm', {
       'alarmId': id,
       'hour': hour,
       'minute': minute,
@@ -32,6 +50,15 @@ class NativeAlarmController {
       'soundId': soundId,
       'customSoundPath': customSoundPath,
     });
+
+    if (scheduled != true) {
+      throw StateError(
+        'Android could not schedule alarm $id. '
+            'Check exact alarm permission.',
+      );
+    }
+
+    return true;
   }
 
   Future<void> cancelAlarm(int id) async {
@@ -42,6 +69,41 @@ class NativeAlarmController {
 
   Future<void> cancelAllAlarms() async {
     await _channel.invokeMethod('cancelAllAlarms');
+  }
+
+  Future<bool> canScheduleExactAlarms() async {
+    return await _channel.invokeMethod<bool>(
+      'canScheduleExactAlarms',
+    ) ??
+        false;
+  }
+
+  Future<void> requestExactAlarmPermission() async {
+    await _channel.invokeMethod('requestExactAlarmPermission');
+  }
+
+  Future<bool> canUseFullScreenIntent() async {
+    return await _channel.invokeMethod<bool>(
+      'canUseFullScreenIntent',
+    ) ??
+        false;
+  }
+
+  Future<void> requestFullScreenIntentPermission() async {
+    await _channel.invokeMethod(
+      'requestFullScreenIntentPermission',
+    );
+  }
+
+  Future<bool> canPostNotifications() async {
+    return await _channel.invokeMethod<bool>(
+      'canPostNotifications',
+    ) ??
+        false;
+  }
+
+  Future<void> openNotificationSettings() async {
+    await _channel.invokeMethod('openNotificationSettings');
   }
 
   Future<void> startAlarm({

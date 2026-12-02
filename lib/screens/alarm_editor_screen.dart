@@ -74,6 +74,43 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
     return candidate;
   }
 
+  Future<void> _restorePreviousState(
+      List<Map<String, dynamic>> previousAlarms,
+      int alarmId,
+      ) async {
+    // Restore previously saved alarm data.
+    await storage.saveAlarms(previousAlarms);
+
+    final previousAlarm = previousAlarms.cast<Map<String, dynamic>?>().firstWhere(
+          (alarm) => alarm?['id'] == alarmId,
+      orElse: () => null,
+    );
+
+    if (previousAlarm == null) {
+      // This was a newly created alarm.
+      await NotificationService.instance.cancel(alarmId);
+      return;
+    }
+
+    final oldAlarm = AlarmModel.fromMap(previousAlarm);
+
+    if (oldAlarm.enabled) {
+      // Restore the previous native schedule.
+      await NotificationService.instance.schedule(
+        id: oldAlarm.id,
+        hour: oldAlarm.time.hour,
+        minute: oldAlarm.time.minute,
+        domain: oldAlarm.domain,
+        soundId: oldAlarm.soundId,
+        label: oldAlarm.label,
+        customSoundPath: oldAlarm.customSoundPath,
+        repeatDays: List<int>.from(oldAlarm.repeatDays),
+      );
+    } else {
+      await NotificationService.instance.cancel(oldAlarm.id);
+    }
+  }
+
   Future<void> _save() async {
     if (_isSaving) return;
 
@@ -81,27 +118,25 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
       _isSaving = true;
     });
 
+    List<Map<String, dynamic>>? previousAlarms;
+    int? alarmId;
+    bool storageWasUpdated = false;
+
     try {
-      final alarms = await storage.loadAlarms();
+      final loadedAlarms = await storage.loadAlarms();
 
-      final alarmId = widget.existingAlarm?.id ??
-          _generateUniqueAlarmId(alarms);
+      // Keep an untouched copy for rollback.
+      previousAlarms = loadedAlarms
+          .map((alarm) => Map<String, dynamic>.from(alarm))
+          .toList();
 
-      // Editing an alarm preserves its existing enabled/disabled state.
-      // A newly created alarm is enabled by default.
+      alarmId = widget.existingAlarm?.id ??
+          _generateUniqueAlarmId(loadedAlarms);
+
+      // Editing preserves the existing enabled/disabled state.
+      // New alarms are enabled by default.
       final bool isEnabled =
           widget.existingAlarm?.enabled ?? true;
-
-      if (isEnabled) {
-        final hasPermission =
-        await NotificationService.instance.requestPermissions();
-
-        if (!hasPermission) {
-          throw StateError(
-            'Please enable notification and exact alarm permissions.',
-          );
-        }
-      }
 
       final newAlarm = AlarmModel(
         id: alarmId,
@@ -115,18 +150,25 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
         customSoundName: customSoundName,
       );
 
-      final index = alarms.indexWhere(
+      final updatedAlarms = loadedAlarms
+          .map((alarm) => Map<String, dynamic>.from(alarm))
+          .toList();
+
+      final index = updatedAlarms.indexWhere(
             (alarm) => alarm['id'] == alarmId,
       );
 
       if (index != -1) {
-        alarms[index] = newAlarm.toMap();
+        updatedAlarms[index] = newAlarm.toMap();
       } else {
-        alarms.add(newAlarm.toMap());
+        updatedAlarms.add(newAlarm.toMap());
       }
 
-      await storage.saveAlarms(alarms);
+      // Save the new data first so the receiver can read it.
+      await storage.saveAlarms(updatedAlarms);
+      storageWasUpdated = true;
 
+      // Native Android is the actual alarm scheduler.
       if (newAlarm.enabled) {
         await NotificationService.instance.schedule(
           id: alarmId,
@@ -145,18 +187,33 @@ class _AlarmEditorScreenState extends State<AlarmEditorScreen> {
       if (!mounted) return;
 
       Navigator.pop(context);
-    } catch (e) {
+    } catch (error) {
+      // If anything fails after storage was updated,
+      // restore the previous data and previous schedule.
+      if (storageWasUpdated &&
+          previousAlarms != null &&
+          alarmId != null) {
+        try {
+          await _restorePreviousState(previousAlarms, alarmId);
+        } catch (rollbackError) {
+          debugPrint('Alarm rollback failed: $rollbackError');
+        }
+      }
+
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Error saving alarm: $e'),
+          content: Text('Error saving alarm: $error'),
+          duration: const Duration(seconds: 5),
         ),
       );
-
-      setState(() {
-        _isSaving = false;
-      });
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSaving = false;
+        });
+      }
     }
   }
 
