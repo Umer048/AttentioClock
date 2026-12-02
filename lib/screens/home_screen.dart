@@ -24,6 +24,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _exactAlarmAllowed = false;
   bool _fullScreenAllowed = false;
   bool _notificationsAllowed = false;
+  bool _overlayAllowed = false;
 
   @override
   void initState() {
@@ -90,6 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
         controller.canScheduleExactAlarms(),
         controller.canUseFullScreenIntent(),
         controller.canPostNotifications(),
+        controller.canDrawOverlays(),
       ]);
 
       if (!mounted) return;
@@ -98,6 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
         _exactAlarmAllowed = results[0];
         _fullScreenAllowed = results[1];
         _notificationsAllowed = results[2];
+        _overlayAllowed = results[3];
       });
     } catch (e) {
       if (mounted) {
@@ -165,6 +168,15 @@ class _HomeScreenState extends State<HomeScreen> {
                           () async {
                         await NativeAlarmController.instance
                             .requestFullScreenIntentPermission();
+                      },
+                    ),
+                    const Divider(color: Colors.white12),
+                    _permissionRow(
+                      'Display Over Other Apps (lock screen)',
+                      _overlayAllowed,
+                          () async {
+                        await NativeAlarmController.instance
+                            .requestOverlayPermission();
                       },
                     ),
                     const SizedBox(height: 12),

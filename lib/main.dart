@@ -81,6 +81,21 @@ Future<void> _initializeNativeAlarmBridge() async {
   }
 }
 
+// Re-check for an alarm that arrived while Flutter was paused/not ready.
+Future<void> _checkPendingNativeAlarm() async {
+  try {
+    final pending = await _alarmChannel.invokeMethod<dynamic>(
+      'getPendingAlarm',
+    );
+
+    if (pending is Map) {
+      await _openNativeAlarm(Map<String, dynamic>.from(pending));
+    }
+  } catch (e) {
+    debugPrint('Pending alarm check error: $e');
+  }
+}
+
 Future<void> _initializeNotifications() async {
   try {
     await NotificationService.instance.init(
@@ -255,11 +270,14 @@ Future<void> _openNativeAlarm(
 
     if (savedAlarm == null) {
       debugPrint('Alarm $alarmId was not found in storage.');
+      // Clear this stale pending alarm so it is not checked again.
+      await _acknowledgeNativeAlarm(occurrenceKey);
       return;
     }
 
     if (savedAlarm['enabled'] != true) {
       debugPrint('Ignoring disabled alarm $alarmId.');
+      await _acknowledgeNativeAlarm(occurrenceKey);
       return;
     }
 
@@ -479,14 +497,29 @@ class MyApp extends StatefulWidget {
   State<MyApp> createState() => _MyAppState();
 }
 
-class _MyAppState extends State<MyApp> {
+class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
 
+    WidgetsBinding.instance.addObserver(this);
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _processPendingAlarms();
     });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_checkPendingNativeAlarm());
+    }
   }
 
   @override

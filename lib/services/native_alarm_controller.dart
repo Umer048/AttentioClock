@@ -82,6 +82,14 @@ class NativeAlarmController {
     await _channel.invokeMethod('requestExactAlarmPermission');
   }
 
+  Future<bool> canDrawOverlays() async {
+    return await _channel.invokeMethod<bool>('canDrawOverlays') ?? false;
+  }
+
+  Future<void> requestOverlayPermission() async {
+    await _channel.invokeMethod('requestOverlayPermission');
+  }
+
   Future<bool> canUseFullScreenIntent() async {
     return await _channel.invokeMethod<bool>(
       'canUseFullScreenIntent',

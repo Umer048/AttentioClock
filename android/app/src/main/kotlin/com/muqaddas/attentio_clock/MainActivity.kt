@@ -33,9 +33,11 @@ class MainActivity : FlutterActivity() {
 
         saveAlarmIntent(intent)
 
-        super.onCreate(savedInstanceState)
-
+        // Must be set BEFORE super.onCreate so the activity can appear
+        // above the lock screen and wake the display immediately.
         applyAlarmWindowFlags()
+
+        super.onCreate(savedInstanceState)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -43,6 +45,9 @@ class MainActivity : FlutterActivity() {
         setIntent(intent)
 
         Log.i(TAG, "onNewIntent received")
+
+        // Re-apply lock-screen flags for an already running activity.
+        applyAlarmWindowFlags()
 
         // Persist alarm information even if Flutter is not ready.
         saveAlarmIntent(intent)
@@ -306,6 +311,31 @@ class MainActivity : FlutterActivity() {
                             error.message,
                             null
                         )
+                    }
+                }
+
+                "canDrawOverlays" -> {
+                    result.success(
+                        Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+                                Settings.canDrawOverlays(this)
+                    )
+                }
+
+                "requestOverlayPermission" -> {
+                    try {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
+                            !Settings.canDrawOverlays(this)
+                        ) {
+                            startActivity(
+                                Intent(
+                                    Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                                    Uri.parse("package:$packageName")
+                                )
+                            )
+                        }
+                        result.success(true)
+                    } catch (error: Exception) {
+                        result.error("OVERLAY_PERMISSION_ERROR", error.message, null)
                     }
                 }
 

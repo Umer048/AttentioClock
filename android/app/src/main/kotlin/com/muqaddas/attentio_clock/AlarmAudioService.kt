@@ -444,7 +444,6 @@ class AlarmAudioService : Service() {
             .setCategory(NotificationCompat.CATEGORY_SERVICE)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setOngoing(true)
-            .setSilent(true)
             .setContentIntent(pendingIntent)
             .build()
     }

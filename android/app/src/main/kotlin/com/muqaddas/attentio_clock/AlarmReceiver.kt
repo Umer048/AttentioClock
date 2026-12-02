@@ -8,15 +8,19 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.app.KeyguardManager
 import android.os.Build
+import android.os.PowerManager
+import android.provider.Settings
 import android.util.Log
+import org.json.JSONObject
 import androidx.core.app.NotificationCompat
 
 class AlarmReceiver : BroadcastReceiver() {
 
     companion object {
         private const val TAG = "AttentioClock"
-        private const val CHANNEL_ID = "attentio_alarm_ringing_v1"
+        private const val CHANNEL_ID = "attentio_alarm_ringing_v2"
         private const val CHANNEL_NAME = "AttentioClock Ringing Alarms"
         private const val NOTIFICATION_ID_BASE = 740000
     }
@@ -49,6 +53,26 @@ class AlarmReceiver : BroadcastReceiver() {
         }
 
         Log.d(TAG, "Alarm $alarmId received: $occurrenceKey")
+
+        // Remember this ringing alarm. Even if Android blocks the screen from
+        // opening, the ringing screen appears as soon as the app is opened
+        // or the phone is unlocked.
+        try {
+            val pending = JSONObject().apply {
+                put("alarmId", alarmId)
+                put("soundId", soundId)
+                put("customSoundPath", customPath ?: JSONObject.NULL)
+                put("occurrenceKey", occurrenceKey)
+                put("triggerAtMillis", triggerAtMillis)
+            }
+
+            context.getSharedPreferences(
+                "attentio_pending_native_alarm",
+                Context.MODE_PRIVATE
+            ).edit().putString("pending_alarm", pending.toString()).commit()
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not save pending alarm", error)
+        }
 
         // Start the native alarm audio foreground service.
         val serviceIntent =
@@ -87,12 +111,77 @@ class AlarmReceiver : BroadcastReceiver() {
             Log.e(TAG, "Could not show alarm notification", error)
         }
 
+        // Locked / screen-off: wake the screen and open the ringing screen
+        // directly. Needs "Display over other apps" so Android allows an
+        // activity to start from the background (backup for full-screen intent).
+        try {
+            launchRingingScreenIfLocked(
+                context, alarmId, soundId, customPath,
+                occurrenceKey, triggerAtMillis
+            )
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not launch ringing screen directly", error)
+        }
+
         // Schedule the next occurrence for repeating alarms.
         try {
             AlarmScheduler.scheduleNextRepeat(context, alarmId)
         } catch (error: Exception) {
             Log.e(TAG, "Could not schedule next alarm occurrence", error)
         }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun launchRingingScreenIfLocked(
+        context: Context,
+        alarmId: Int,
+        soundId: String,
+        customPath: String?,
+        occurrenceKey: String,
+        triggerAtMillis: Long
+    ) {
+        val keyguard =
+            context.getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+        val power =
+            context.getSystemService(Context.POWER_SERVICE) as PowerManager
+
+        val locked = keyguard.isKeyguardLocked || !power.isInteractive
+        if (!locked) return
+
+        // Turn the screen on.
+        try {
+            val wl = power.newWakeLock(
+                PowerManager.SCREEN_BRIGHT_WAKE_LOCK or
+                        PowerManager.ACQUIRE_CAUSES_WAKEUP or
+                        PowerManager.ON_AFTER_RELEASE,
+                "AttentioClock:AlarmScreenWake"
+            )
+            wl.acquire(15_000L)
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not wake screen", error)
+        }
+
+        val canOverlay = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+                Settings.canDrawOverlays(context)
+
+        if (!canOverlay) {
+            Log.w(TAG, "Overlay permission missing; relying on full-screen intent")
+            return
+        }
+
+        val activityIntent = Intent(context, MainActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP
+            putExtra("nativeAlarmId", alarmId)
+            putExtra("nativeSoundId", soundId)
+            putExtra("nativeCustomSoundPath", customPath)
+            putExtra("nativeOccurrenceKey", occurrenceKey)
+            putExtra("nativeTriggerAtMillis", triggerAtMillis)
+        }
+
+        context.startActivity(activityIntent)
+        Log.d(TAG, "Ringing screen launched directly for alarm $alarmId")
     }
 
     private fun showAlarmNotification(
@@ -146,22 +235,18 @@ class AlarmReceiver : BroadcastReceiver() {
             .setContentIntent(pendingIntent)
             .setOngoing(true)
             .setAutoCancel(false)
-            .setSilent(true)
+            .setDefaults(0)
             .setWhen(triggerAtMillis)
             .setShowWhen(true)
 
-        // Android 14+ requires special Full-Screen Intent access.
+        // Always attach the full-screen intent. If Android 14+ special access
+        // is missing, Android simply shows a normal heads-up notification.
+        notificationBuilder.setFullScreenIntent(pendingIntent, true)
+
         val canUseFullScreen = if (Build.VERSION.SDK_INT >= 34) {
             manager.canUseFullScreenIntent()
         } else {
             true
-        }
-
-        if (canUseFullScreen) {
-            notificationBuilder.setFullScreenIntent(
-                pendingIntent,
-                true
-            )
         }
 
         manager.notify(

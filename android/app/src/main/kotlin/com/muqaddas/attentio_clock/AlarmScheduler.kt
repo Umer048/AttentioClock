@@ -243,12 +243,16 @@ object AlarmScheduler {
         val nextTime = findNextTime(hour, minute, repeatDays)
             ?: return false
 
+        // Include hour and minute so two alarms on the same day
+        // (or the same alarm re-saved for a later time) are different.
         val occurrenceKey = String.format(
             Locale.US,
-            "%04d-%02d-%02d",
+            "%04d-%02d-%02d-%02d%02d",
             nextTime.get(Calendar.YEAR),
             nextTime.get(Calendar.MONTH) + 1,
-            nextTime.get(Calendar.DAY_OF_MONTH)
+            nextTime.get(Calendar.DAY_OF_MONTH),
+            nextTime.get(Calendar.HOUR_OF_DAY),
+            nextTime.get(Calendar.MINUTE)
         )
 
         val triggerAtMillis = nextTime.timeInMillis
