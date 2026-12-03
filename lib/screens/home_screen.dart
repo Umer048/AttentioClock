@@ -1,6 +1,5 @@
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../models/alarm_model.dart';
 import '../services/alarm_storage_service.dart';
@@ -183,9 +182,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     const SizedBox(height: 12),
                     const Text(
                       'After changing a permission, return here and '
-                          'refresh its status. On some Xiaomi/POCO phones, '
-                          'also check Autostart and battery restrictions '
-                          'in system settings.',
+                          'refresh its status. Tap ALARM TIPS to see what '
+                          'else to check so your alarm always rings.',
                       style: TextStyle(
                         color: AppColors.textMuted,
                         fontSize: 12,
@@ -196,9 +194,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               actions: [
                 TextButton(
-                  onPressed: _showAlarmCheck,
+                  onPressed: _showAlarmTips,
                   child: const Text(
-                    'ALARM CHECK',
+                    'ALARM TIPS',
                     style: TextStyle(color: AppColors.primary),
                   ),
                 ),
@@ -224,15 +222,35 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Future<void> _showAlarmCheck() async {
-    String report;
+  Widget _tipRow(String title, String body) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              color: AppColors.textWhite,
+              fontSize: 14,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            body,
+            style: const TextStyle(
+              color: AppColors.textMuted,
+              fontSize: 12.5,
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
-    try {
-      report = await NativeAlarmController.instance.getDiagnostics();
-    } catch (e) {
-      report = 'Could not read alarm information: $e';
-    }
-
+  Future<void> _showAlarmTips() async {
     if (!mounted) return;
 
     await showDialog<void>(
@@ -241,19 +259,58 @@ class _HomeScreenState extends State<HomeScreen> {
         return AlertDialog(
           backgroundColor: AppColors.surface,
           title: const Text(
-            'Alarm Check',
+            'Make sure your alarm rings',
             style: TextStyle(color: AppColors.textWhite),
           ),
           content: SizedBox(
             width: double.maxFinite,
             child: SingleChildScrollView(
-              child: SelectableText(
-                report,
-                style: const TextStyle(
-                  color: AppColors.textWhite,
-                  fontSize: 12.5,
-                  height: 1.4,
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _tipRow(
+                    '1. Battery: Unrestricted',
+                    'Open your phone\'s battery settings for AttentioClock '
+                        'and choose "Unrestricted" or "No restrictions". '
+                        'Tap BATTERY below to open the settings.',
+                  ),
+                  _tipRow(
+                    '2. Autostart / background activity',
+                    'If your phone has "Autostart", "Allow background '
+                        'activity" or "Start in background", turn it ON for '
+                        'AttentioClock.',
+                  ),
+                  _tipRow(
+                    '3. Lock screen and pop-ups',
+                    'In the app\'s permissions, allow "Show on lock screen" '
+                        'and "Display pop-up windows while running in the '
+                        'background" if your phone shows them.',
+                  ),
+                  _tipRow(
+                    '4. Keep the app in recent apps',
+                    'Do not swipe AttentioClock away from recent apps. If '
+                        'your phone allows it, lock the app there so the '
+                        'system does not close it.',
+                  ),
+                  _tipRow(
+                    '5. Do not force stop',
+                    'Never use "Force stop" or "Clear all" cleaners on '
+                        'AttentioClock. They can cancel your alarms.',
+                  ),
+                  _tipRow(
+                    '6. After restarting your phone',
+                    'Open AttentioClock once after every restart.',
+                  ),
+                  const Text(
+                    'Setting names differ between phone brands, so look for '
+                        'the closest option in your phone\'s settings.',
+                    style: TextStyle(
+                      color: AppColors.textMuted,
+                      fontSize: 12,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -266,15 +323,6 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               child: const Text(
                 'BATTERY',
-                style: TextStyle(color: AppColors.primary),
-              ),
-            ),
-            TextButton(
-              onPressed: () async {
-                await Clipboard.setData(ClipboardData(text: report));
-              },
-              child: const Text(
-                'COPY',
                 style: TextStyle(color: AppColors.primary),
               ),
             ),
