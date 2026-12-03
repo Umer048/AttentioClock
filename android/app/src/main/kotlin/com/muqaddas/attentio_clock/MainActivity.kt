@@ -314,6 +314,21 @@ class MainActivity : FlutterActivity() {
                     }
                 }
 
+                "getDiagnostics" -> {
+                    result.success(buildDiagnostics())
+                }
+
+                "openBatterySettings" -> {
+                    try {
+                        startActivity(
+                            Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                        )
+                        result.success(true)
+                    } catch (error: Exception) {
+                        result.error("BATTERY_SETTINGS_ERROR", error.message, null)
+                    }
+                }
+
                 "canDrawOverlays" -> {
                     result.success(
                         Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
@@ -505,6 +520,82 @@ class MainActivity : FlutterActivity() {
             "triggerAtMillis" to
                     intent.getLongExtra("nativeTriggerAtMillis", 0L)
         )
+    }
+
+    private fun buildDiagnostics(): String {
+        val fmt = java.text.SimpleDateFormat(
+            "dd MMM yyyy HH:mm:ss",
+            java.util.Locale.US
+        )
+        val sb = StringBuilder()
+
+        sb.appendLine("Phone: ${Build.MANUFACTURER} ${Build.MODEL}")
+        sb.appendLine("Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
+        sb.appendLine("Phone time now: ${fmt.format(java.util.Date())}")
+        sb.appendLine("")
+
+        val alarmManager =
+            getSystemService(android.content.Context.ALARM_SERVICE) as AlarmManager
+        val notificationManager =
+            getSystemService(android.content.Context.NOTIFICATION_SERVICE)
+                    as NotificationManager
+        val powerManager =
+            getSystemService(android.content.Context.POWER_SERVICE)
+                    as android.os.PowerManager
+
+        val exact = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+                alarmManager.canScheduleExactAlarms()
+        val fullScreen = Build.VERSION.SDK_INT < 34 ||
+                notificationManager.canUseFullScreenIntent()
+        val overlay = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+                Settings.canDrawOverlays(this)
+        val battery = Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
+                powerManager.isIgnoringBatteryOptimizations(packageName)
+
+        sb.appendLine("Alarms & reminders: ${if (exact) "ON" else "OFF  <-- problem"}")
+        sb.appendLine("Notifications: ${if (notificationManager.areNotificationsEnabled()) "ON" else "OFF  <-- problem"}")
+        sb.appendLine("Full-screen notifications: ${if (fullScreen) "ON" else "OFF"}")
+        sb.appendLine("Display over other apps: ${if (overlay) "ON" else "OFF"}")
+        sb.appendLine("Battery unrestricted: ${if (battery) "YES" else "NO  <-- problem"}")
+
+        val next = alarmManager.nextAlarmClock
+        sb.appendLine(
+            "Next alarm held by Android: " +
+                    if (next == null) "NONE  <-- problem if you set an alarm"
+                    else fmt.format(java.util.Date(next.triggerTime))
+        )
+        sb.appendLine("")
+
+        sb.appendLine("Alarms saved in the app:")
+        try {
+            val saved = JSONObject(
+                getSharedPreferences("attentio_native_alarms", MODE_PRIVATE)
+                    .getString("alarms", "{}") ?: "{}"
+            )
+            val keys = saved.keys()
+            var count = 0
+            while (keys.hasNext()) {
+                val item = saved.optJSONObject(keys.next()) ?: continue
+                sb.appendLine(
+                    "  #${item.optInt("alarmId")} at " +
+                            String.format(
+                                java.util.Locale.US, "%02d:%02d",
+                                item.optInt("hour"), item.optInt("minute")
+                            ) +
+                            "  repeat=${item.optJSONArray("repeatDays")?.length() ?: 0} days"
+                )
+                count++
+            }
+            if (count == 0) sb.appendLine("  (none)")
+        } catch (_: Exception) {
+            sb.appendLine("  (could not read)")
+        }
+
+        sb.appendLine("")
+        sb.appendLine("Recent events:")
+        sb.appendLine(AlarmDiag.read(this))
+
+        return sb.toString()
     }
 
     private fun applyAlarmWindowFlags() {

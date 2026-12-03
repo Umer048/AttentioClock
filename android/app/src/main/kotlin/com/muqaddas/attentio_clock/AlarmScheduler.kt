@@ -39,6 +39,7 @@ object AlarmScheduler {
 
         if (!canScheduleExactAlarms(context)) {
             Log.e(TAG, "Exact alarm permission unavailable")
+            AlarmDiag.log(context, "SAVE FAILED alarm $alarmId: Alarms & reminders permission is OFF")
             return false
         }
 
@@ -292,6 +293,7 @@ object AlarmScheduler {
             !alarmManager.canScheduleExactAlarms()
         ) {
             Log.e(TAG, "Exact alarm permission was revoked")
+            AlarmDiag.log(context, "SCHEDULE FAILED alarm $alarmId: Alarms & reminders permission is OFF")
             return false
         }
 
@@ -340,6 +342,7 @@ object AlarmScheduler {
             TAG,
             "Alarm $alarmId scheduled for $occurrenceKey at $triggerAtMillis"
         )
+        AlarmDiag.log(context, "SCHEDULED alarm $alarmId for $occurrenceKey")
 
         return true
     }

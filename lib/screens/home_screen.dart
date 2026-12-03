@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../models/alarm_model.dart';
 import '../services/alarm_storage_service.dart';
@@ -195,6 +196,13 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               actions: [
                 TextButton(
+                  onPressed: _showAlarmCheck,
+                  child: const Text(
+                    'ALARM CHECK',
+                    style: TextStyle(color: AppColors.primary),
+                  ),
+                ),
+                TextButton(
                   onPressed: refreshDialog,
                   child: const Text(
                     'REFRESH',
@@ -211,6 +219,73 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             );
           },
+        );
+      },
+    );
+  }
+
+  Future<void> _showAlarmCheck() async {
+    String report;
+
+    try {
+      report = await NativeAlarmController.instance.getDiagnostics();
+    } catch (e) {
+      report = 'Could not read alarm information: $e';
+    }
+
+    if (!mounted) return;
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          backgroundColor: AppColors.surface,
+          title: const Text(
+            'Alarm Check',
+            style: TextStyle(color: AppColors.textWhite),
+          ),
+          content: SizedBox(
+            width: double.maxFinite,
+            child: SingleChildScrollView(
+              child: SelectableText(
+                report,
+                style: const TextStyle(
+                  color: AppColors.textWhite,
+                  fontSize: 12.5,
+                  height: 1.4,
+                ),
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () async {
+                try {
+                  await NativeAlarmController.instance.openBatterySettings();
+                } catch (_) {}
+              },
+              child: const Text(
+                'BATTERY',
+                style: TextStyle(color: AppColors.primary),
+              ),
+            ),
+            TextButton(
+              onPressed: () async {
+                await Clipboard.setData(ClipboardData(text: report));
+              },
+              child: const Text(
+                'COPY',
+                style: TextStyle(color: AppColors.primary),
+              ),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: const Text(
+                'CLOSE',
+                style: TextStyle(color: AppColors.textMuted),
+              ),
+            ),
+          ],
         );
       },
     );

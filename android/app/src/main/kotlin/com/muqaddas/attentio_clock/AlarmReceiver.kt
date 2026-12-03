@@ -53,6 +53,7 @@ class AlarmReceiver : BroadcastReceiver() {
         }
 
         Log.d(TAG, "Alarm $alarmId received: $occurrenceKey")
+        AlarmDiag.log(context, "RINGING alarm $alarmId ($occurrenceKey) received by Android")
 
         // Remember this ringing alarm. Even if Android blocks the screen from
         // opening, the ringing screen appears as soon as the app is opened
@@ -93,8 +94,10 @@ class AlarmReceiver : BroadcastReceiver() {
             }
 
             Log.d(TAG, "Alarm audio service start requested")
+            AlarmDiag.log(context, "Alarm sound started")
         } catch (error: Exception) {
             Log.e(TAG, "Could not start alarm audio service", error)
+            AlarmDiag.log(context, "SOUND FAILED: ${error.javaClass.simpleName}")
         }
 
         // Show alarm notification independently of audio startup.
@@ -166,6 +169,7 @@ class AlarmReceiver : BroadcastReceiver() {
 
         if (!canOverlay) {
             Log.w(TAG, "Overlay permission missing; relying on full-screen intent")
+            AlarmDiag.log(context, "Display-over-other-apps is OFF (screen may not open)")
             return
         }
 
@@ -182,6 +186,7 @@ class AlarmReceiver : BroadcastReceiver() {
 
         context.startActivity(activityIntent)
         Log.d(TAG, "Ringing screen launched directly for alarm $alarmId")
+        AlarmDiag.log(context, "Ringing screen opened directly")
     }
 
     private fun showAlarmNotification(

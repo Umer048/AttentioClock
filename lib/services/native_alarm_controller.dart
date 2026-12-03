@@ -82,6 +82,15 @@ class NativeAlarmController {
     await _channel.invokeMethod('requestExactAlarmPermission');
   }
 
+  Future<String> getDiagnostics() async {
+    return await _channel.invokeMethod<String>('getDiagnostics') ??
+        'No information available.';
+  }
+
+  Future<void> openBatterySettings() async {
+    await _channel.invokeMethod('openBatterySettings');
+  }
+
   Future<bool> canDrawOverlays() async {
     return await _channel.invokeMethod<bool>('canDrawOverlays') ?? false;
   }

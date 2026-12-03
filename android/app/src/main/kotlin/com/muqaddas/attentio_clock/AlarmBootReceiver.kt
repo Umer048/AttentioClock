@@ -23,6 +23,7 @@ class AlarmBootReceiver : BroadcastReceiver() {
 
                 try {
                     Log.d(TAG, "Restoring scheduled alarms")
+                    AlarmDiag.log(context, "Phone restarted or app updated: restoring alarms")
 
                     AlarmScheduler.scheduleAll(context)
 
