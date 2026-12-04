@@ -71,8 +71,16 @@ class _AlarmRingingScreenState extends State<AlarmRingingScreen> {
     }
   }
 
+  // The back button / back gesture is blocked while the alarm is active.
   @override
   Widget build(BuildContext context) {
+    return PopScope(
+      canPop: false,
+      child: _buildScaffold(context),
+    );
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     final now = TimeOfDay.now();
 
     return Scaffold(

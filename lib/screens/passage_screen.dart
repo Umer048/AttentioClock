@@ -32,7 +32,8 @@ class PassageScreen extends StatefulWidget {
   State<PassageScreen> createState() => _PassageScreenState();
 }
 
-class _PassageScreenState extends State<PassageScreen> {
+class _PassageScreenState extends State<PassageScreen>
+    with WidgetsBindingObserver {
   int _secondsRemaining = 120;
   Timer? _timer;
   bool _isNavigating = false;
@@ -40,6 +41,7 @@ class _PassageScreenState extends State<PassageScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _muteAndStartTimer();
   }
 
@@ -125,12 +127,35 @@ class _PassageScreenState extends State<PassageScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
     super.dispose();
   }
 
+  // If the user leaves the app (Home, recent apps, screen off) the alarm
+  // rings again at once. When they come back it is muted again.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (_isNavigating) return;
+
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      AudioService.instance.resumeVolume().catchError((_) {});
+    } else if (state == AppLifecycleState.resumed) {
+      AudioService.instance.muteAudio().catchError((_) {});
+    }
+  }
+
+  // The back button / back gesture is blocked while the alarm is active.
   @override
   Widget build(BuildContext context) {
+    return PopScope(
+      canPop: false,
+      child: _buildScaffold(context),
+    );
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     final minutes =
     (_secondsRemaining ~/ 60).toString().padLeft(2, '0');
 
@@ -140,6 +165,7 @@ class _PassageScreenState extends State<PassageScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
+        automaticallyImplyLeading: false,
         title: Text(
           '$minutes:$seconds',
           style: TextStyle(

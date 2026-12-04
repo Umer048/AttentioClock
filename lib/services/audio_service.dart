@@ -1,8 +1,6 @@
 
 import 'dart:io';
 
-import 'package:flutter_volume_controller/flutter_volume_controller.dart';
-
 import 'native_alarm_controller.dart';
 
 class AudioService {
@@ -10,24 +8,10 @@ class AudioService {
 
   AudioService._();
 
-  bool _isVolumeLocked = false;
-  bool _hasListener = false;
-
-  void _initVolumeListener() {
-    if (_hasListener) return;
-
-    _hasListener = true;
-
-    FlutterVolumeController.addListener((volume) async {
-      if (_isVolumeLocked && volume < 1.0) {
-        await FlutterVolumeController.setVolume(1.0);
-      }
-    });
-  }
+  // The alarm volume is locked at maximum by the native alarm service
+  // (AlarmAudioService) while an alarm rings, so nothing is needed here.
 
   Future<void> play(String soundId, [String? customPath]) async {
-    _initVolumeListener();
-
     if (customPath != null && customPath.isNotEmpty) {
       if (!await File(customPath).exists()) {
         customPath = null;
@@ -41,9 +25,7 @@ class AudioService {
   }
 
   Future<void> lockVolume() async {
-    _initVolumeListener();
-    _isVolumeLocked = true;
-    await FlutterVolumeController.setVolume(1.0);
+    // Handled natively. Kept so existing calls keep working.
   }
 
   Future<void> muteAudio() async {
@@ -52,14 +34,9 @@ class AudioService {
 
   Future<void> resumeVolume() async {
     await NativeAlarmController.instance.resumeAlarm();
-
-    if (_isVolumeLocked) {
-      await FlutterVolumeController.setVolume(1.0);
-    }
   }
 
   Future<void> stop() async {
-    _isVolumeLocked = false;
     await NativeAlarmController.instance.stopAlarm();
   }
 }

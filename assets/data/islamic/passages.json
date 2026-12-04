@@ -7,12 +7,12 @@
       {
         "question": "Which best identifies the central flaw in the student's reasoning?",
         "options": [
-          "He assumes that a step coming before trust must be unimportant, which does not follow from the sequence described",
-          "He wrongly believes that Allah decides outcomes",
-          "He ignores that camels were the main means of transport in that era",
-          "He uses a narration instead of a verse of the Quran"
+          "He wrongly believes that Allah alone decides every outcome",
+          "He cites a narration instead of quoting a verse of the Quran",
+          "He ignores that camels were the main transport in that era",
+          "He assumes that a step coming before trust must be unimportant"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "The student confuses order with importance. The narration makes effort a condition of meaningful trust, so it cannot be dismissed as a formality.",
         "references": [
           "Tirmidhi"
@@ -21,12 +21,12 @@
       {
         "question": "Which statement, if true, would most weaken the teacher's interpretation?",
         "options": [
-          "The narration was reported by more than one companion",
-          "The man tied the camel after the Prophet's advice",
-          "The man in the narration owned several camels",
-          "The Prophet also told people with no means at their disposal to trust in Allah"
+          "The Prophet also told people with no means to trust in Allah",
+          "The man in the narration happened to own several camels, too",
+          "The man tied the camel only after the Prophet gave advice",
+          "The narration was reported by more than one companion, too"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "The teacher claims trust is meaningful only after effort. Evidence that trust is advised even without any effort would show effort is not a universal precondition, weakening that claim.",
         "references": [
           "Critical Analysis"
@@ -35,12 +35,12 @@
       {
         "question": "Which action best reflects tawakkul as the passage describes it?",
         "options": [
+          "Worrying constantly about danger without taking any action",
+          "Locking the door and believing the lock alone ensures safety",
           "Locking the door and then relying on Allah for protection",
-          "Locking the door and believing the lock alone guarantees safety",
-          "Worrying constantly without taking any action",
-          "Leaving the door open because precautions show a lack of trust"
+          "Leaving the door open since precautions show weak trust now"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Tawakkul combines genuine effort with reliance on Allah, as in the instruction to tie the camel and then trust.",
         "references": [
           "Tirmidhi",
@@ -57,12 +57,12 @@
       {
         "question": "What unstated assumption does the commentator's conclusion depend on?",
         "options": [
-          "That the moral status of an act is determined solely by intention, regardless of the act itself",
-          "That orphanages are always in need of funds",
-          "That scholars always agree on the narration's meaning",
-          "That buyers rarely detect deception"
+          "That orphanages are always in urgent need of more funds",
+          "That intention alone sets the moral status of an act itself",
+          "That scholars always agree on the narration's real meaning",
+          "That buyers rarely manage to detect a seller's deception"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "The conclusion only holds if intention alone fixes moral status. The opposing scholar rejects exactly this premise.",
         "references": [
           "Bukhari",
@@ -72,12 +72,12 @@
       {
         "question": "Which principle would the opposing scholar most likely endorse?",
         "options": [
-          "A good end can justify any means if sincerely intended",
-          "A correct intention is necessary but not sufficient for an act to be sound",
-          "Intention is irrelevant to the value of an act",
-          "Only visible actions are judged"
+          "Intention has no bearing at all on the value of any action",
+          "Only the visible actions of a person are ever judged at all",
+          "A good end can justify any means when sincerely intended",
+          "A correct intention is needed but does not make an act sound"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "The scholar keeps intention important (necessary) while denying it alone can legitimize a prohibited act (not sufficient).",
         "references": [
           "Critical Analysis"
@@ -86,12 +86,12 @@
       {
         "question": "According to the opposing scholar, what is still true of the fundraiser who deceives a buyer to fund an orphanage?",
         "options": [
-          "The act of deceiving remains prohibited despite the good purpose",
-          "The orphanage gains nothing from the money",
-          "The deception becomes permitted because of the intention",
-          "His intention has no bearing on anything"
+          "The orphanage gains nothing from the money he has raised",
+          "His intention has no bearing on anything he has done here",
+          "The act of deceiving remains prohibited despite its purpose",
+          "The deception becomes permitted because of the intention"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "The scholar holds that intention governs the reward and validity of permissible acts but does not turn a prohibited act into a permitted one.",
         "references": [
           "Bukhari",
@@ -108,12 +108,12 @@
       {
         "question": "The defenders' argument primarily works by:",
         "options": [
-          "Appealing to the authority of the critics",
-          "Distinguishing two categories so that the critics' objection applies to only one of them",
-          "Denying that generosity has any value",
-          "Showing that the wealthy are always generous"
+          "Appealing to the personal authority of the critics here",
+          "Denying that generosity has any real value in a society",
+          "Separating two categories so the objection fits only one",
+          "Showing that wealthy people are always generous in giving"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "By separating obligatory zakat (a right) from voluntary sadaqah (generosity), the defenders limit the critics' objection to a category it was never meant to cover.",
         "references": [
           "Quran 51:19"
@@ -122,12 +122,12 @@
       {
         "question": "Which finding would most strengthen the defenders' last point?",
         "options": [
-          "Most wealthy people report enjoying charity",
-          "Poor communities have strong family networks",
-          "Zakat is calculated as a percentage",
-          "Donations to charity fall sharply during economic downturns even among the wealthy"
+          "Donations fall sharply in downturns even among the wealthy",
+          "Zakat is calculated as a fixed percentage of savings held",
+          "Most wealthy people report that they enjoy giving to charity",
+          "Poor communities often have strong networks of family ties"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "If voluntary giving is unstable in hard times, a system based purely on goodwill leaves the vulnerable exposed, supporting the defenders.",
         "references": [
           "Critical Analysis"
@@ -136,12 +136,12 @@
       {
         "question": "How does the Quran describe the place of the poor in the wealth of the rich, as the defenders cite it?",
         "options": [
-          "As a favor granted only at the donor's pleasure",
-          "As a reward given only to the generous",
-          "As a tax collected solely for rulers",
-          "As a right belonging to them"
+          "As a right that belongs to them in the wealth of the rich",
+          "As a reward that is given only to those who are generous",
+          "As a tax that is collected solely for the benefit of rulers",
+          "As a favor that is granted only at the donor's own pleasure"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "The defenders cite the verse that frames the share of the needy as a right, which is why zakat is obligatory rather than optional goodwill.",
         "references": [
           "Quran 51:19"
@@ -157,10 +157,10 @@
       {
         "question": "What is the critic's main objection to the writer?",
         "options": [
-          "The writer misquotes Muadh",
+          "The writer misquotes what Muadh said when sent to Yemen, here",
           "The writer treats 'last in order' as if it meant 'rarely needed'",
-          "The writer believes scripture is unclear",
-          "The writer rejects reasoning altogether"
+          "The writer rejects the use of independent reasoning entirely",
+          "The writer believes that scripture is generally unclear to us"
         ],
         "correctIndex": 1,
         "explanation": "Order of consultation is not frequency of use. If scripture is silent on many new matters, ijtihad could be needed constantly.",
@@ -172,10 +172,10 @@
       {
         "question": "Which situation best illustrates the critic's point?",
         "options": [
-          "A judge copies an earlier ruling word for word",
-          "A judge is asked about a modern financial instrument that did not exist in early times",
-          "A judge refuses to give any ruling",
-          "A judge applies a clear verse directly to a dispute"
+          "A judge copies an earlier ruling word for word here",
+          "A judge is asked about a modern financial instrument",
+          "A judge refuses to give any ruling on a dispute at all",
+          "A judge applies a clear verse directly to a simple case"
         ],
         "correctIndex": 1,
         "explanation": "New circumstances with no direct text fall into the third category, so ijtihad becomes frequent, not rare.",
@@ -186,12 +186,12 @@
       {
         "question": "In the narration of Muadh ibn Jabal, what is the order of sources he said he would use?",
         "options": [
-          "The practice of the Messenger, then his own reasoning, then the Book of Allah",
-          "The Book of Allah, then his own reasoning, then the practice of the Messenger",
-          "His own reasoning, then the Book of Allah, then the practice of the Messenger",
-          "The Book of Allah, then the practice of the Messenger, then his own reasoning"
+          "The Messenger's practice, then his reasoning, then the Book of Allah",
+          "The Book of Allah, then his reasoning, then the Messenger's practice",
+          "The Book of Allah, then the Messenger's practice, then his reasoning",
+          "His own reasoning, then the Book of Allah, then the Messenger's practice"
         ],
-        "correctIndex": 3,
+        "correctIndex": 2,
         "explanation": "Muadh named the Quran first, the Sunnah second and ijtihad third, which the Prophet approved.",
         "references": [
           "Abu Dawud",
@@ -208,12 +208,12 @@
       {
         "question": "The reply to the skeptic is strongest because it:",
         "options": [
-          "Shows the skeptic's premise about the purpose of consultation is not the only possible one",
-          "Rejects the idea of revelation",
-          "Claims that all leaders must consult",
-          "Proves that the Prophet made mistakes"
+          "It proves that the Prophet made mistakes in his decisions",
+          "It shows the skeptic's premise is not the only possible one",
+          "It rejects the idea that revelation is given to anyone, ever",
+          "It claims that every leader without exception must consult"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "The skeptic assumes consultation exists only to find answers. Offering an alternative purpose undermines that hidden premise.",
         "references": [
           "Quran 3:159",
@@ -223,12 +223,12 @@
       {
         "question": "Which additional observation would best support the reply's suggested purpose?",
         "options": [
-          "Revelation never addressed practical matters",
-          "Companions sometimes offered views and the Prophet adopted them in practical matters",
-          "The Prophet never consulted anyone outside his family",
-          "Consultation was always unanimous"
+          "Revelation never addressed practical matters of daily life",
+          "Consultation was always unanimous among all the companions",
+          "Companions offered views that the Prophet adopted in practice",
+          "The Prophet never consulted anyone outside his own family"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Adopting companions' opinions on practical matters shows consultation shaping decisions and building participation, consistent with a community-training purpose.",
         "references": [
           "Critical Analysis"
@@ -237,12 +237,12 @@
       {
         "question": "How does the Quran describe the believers' way of managing their affairs, according to the passage?",
         "options": [
-          "Their affairs are decided by a single ruler without input",
-          "Their affairs are decided by mutual consultation",
-          "Their affairs are left undecided until all agree",
-          "Their affairs are decided by drawing lots"
+          "Their affairs are decided by mutual consultation among them",
+          "Their affairs are decided by drawing lots between them all",
+          "Their affairs are left undecided until everyone has agreed",
+          "Their affairs are decided by a ruler with no input at all"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "The passage cites the description of believers whose matters are settled through shura (mutual consultation).",
         "references": [
           "Quran 42:38"
@@ -258,12 +258,12 @@
       {
         "question": "The defenders' reply depends on which distinction?",
         "options": [
-          "Between rich and poor",
-          "Between public and private hardship",
-          "Between enduring while acting and abandoning effort",
-          "Between prayer and fasting"
+          "Between enduring while acting and abandoning all effort",
+          "Between the rich and the poor members of the community",
+          "Between public hardship and private hardship in daily life",
+          "Between the practice of prayer and the practice of fasting"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "The defense redefines sabr as active endurance, separating it from passive resignation, which is the critics' target.",
         "references": [
           "Quran 2:153"
@@ -272,12 +272,12 @@
       {
         "question": "Which example would the critics find hardest to use against the defenders?",
         "options": [
-          "A community that faces oppression, remains steady, and works through lawful means to end it",
-          "A community that abandons its principles under pressure",
-          "A community that quietly endures unfair treatment without any attempt at change",
-          "A community that ignores the oppression entirely"
+          "A community that abandons its principles when under pressure now",
+          "A community that quietly endures unfair treatment with no change",
+          "A community facing oppression that stays steady and works lawfully",
+          "A community that ignores the oppression completely and moves on"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "The second example matches the defenders' definition, so critics cannot cite it as evidence of passivity.",
         "references": [
           "Critical Analysis"
@@ -286,12 +286,12 @@
       {
         "question": "With which practice does the passage say the Quran repeatedly pair patience (sabr)?",
         "options": [
-          "Silence about wrongdoing",
-          "Withdrawal from society",
-          "Accumulation of wealth",
-          "Prayer"
+          "Accumulation of wealth for security in the hard times ahead",
+          "Prayer, as a regular practice alongside steadfast striving",
+          "Withdrawal from society so as to avoid any trouble at all",
+          "Silence about wrongdoing that is seen around a person here"
         ],
-        "correctIndex": 3,
+        "correctIndex": 1,
         "explanation": "Verses such as 2:153 pair patience with prayer, showing sabr is active steadfastness, not resignation.",
         "references": [
           "Quran 2:153"
@@ -307,12 +307,12 @@
       {
         "question": "What error does the careful reader identify in the analyst's argument?",
         "options": [
-          "Assuming all disputes are political",
-          "Ignoring the role of piety",
-          "Misquoting the Arabic text",
-          "Confusing fair treatment of opponents with equal validity of all positions"
+          "Confusing fair treatment of opponents with equal validity",
+          "Misquoting the Arabic text of the verse in its wording",
+          "Assuming that every dispute is essentially a political one",
+          "Ignoring the role that piety plays in the verse's meaning"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "Fairness in conduct does not imply that every side is equally correct. The analyst slides from one claim to the other.",
         "references": [
           "Quran 5:8"
@@ -321,12 +321,12 @@
       {
         "question": "Which scenario is consistent with the verse as the careful reader understands it?",
         "options": [
-          "Testifying truthfully even when it benefits someone one strongly disagrees with",
-          "Giving false testimony against a hostile neighbor",
-          "Refusing to testify honestly because the party is disliked",
-          "Treating every claim as equally true"
+          "Giving false testimony against a hostile neighbor out of spite",
+          "Refusing to testify honestly because that party is much disliked",
+          "Testifying truthfully even when it benefits someone one dislikes",
+          "Treating every claim as equally true whoever happens to make it"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Honest testimony despite dislike matches the verse's demand for justice without implying all claims are equal.",
         "references": [
           "Critical Analysis"
@@ -335,12 +335,12 @@
       {
         "question": "Why does the verse say believers should be just even toward people they dislike?",
         "options": [
+          "Because being just is closer to true piety",
           "Because opponents are always in the right",
-          "Because hatred never arises in real disputes",
-          "Because justice is closer to piety",
-          "Because all positions are equally valid"
+          "Because all positions are equally correct",
+          "Because hatred rarely arises in disputes"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "The verse ties just conduct to piety (taqwa), not to approving of the other side's position.",
         "references": [
           "Quran 5:8"
@@ -356,12 +356,12 @@
       {
         "question": "Which is the strongest basis for the second reader's interpretation?",
         "options": [
-          "The length of the chapter",
-          "The wording 'with' together with the verse on capacity, which suggests support during hardship, not only relief afterwards",
-          "The repetition of the statement",
-          "The fact that hardship is mentioned first"
+          "The fact that hardship is mentioned before ease in the verse's own wording",
+          "The repetition of the statement, which is made a second time right after",
+          "The length of the chapter in which the verse appears in the book at hand",
+          "The wording 'with' plus the verse on capacity, implying support in hardship"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "The preposition and the related verse on capacity together point to ease coexisting with difficulty, not a promised sequence.",
         "references": [
           "Quran 94:5-6",
@@ -371,12 +371,12 @@
       {
         "question": "Which claim would the first reader be least able to defend against the second?",
         "options": [
-          "That repetition adds emphasis",
-          "That hardship is part of life",
-          "That people often feel relief after hardship",
-          "That the verse promises specific timing of relief in this life"
+          "That the verse promises specific timing of relief in this life",
+          "That hardship is a regular part of life for all human beings",
+          "That people often feel some relief after a period of hardship",
+          "That repetition of a statement adds emphasis to its meaning"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "Nothing in the wording supports a fixed timetable; this is the claim the second reader directly challenges.",
         "references": [
           "Critical Analysis"
@@ -386,11 +386,11 @@
         "question": "Which verse, mentioned in the passage, states that no soul is burdened beyond its capacity?",
         "options": [
           "Quran 99:7",
-          "Quran 2:286",
           "Quran 103:1",
+          "Quran 2:286",
           "Quran 112:1"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Surah al-Baqarah 2:286 says Allah does not burden a soul beyond its capacity, which the second reader uses alongside 94:5-6.",
         "references": [
           "Quran 2:286"
@@ -406,12 +406,12 @@
       {
         "question": "The businessman's argument relies on which questionable premise?",
         "options": [
-          "That measures can be accurate",
-          "That the Quran addresses merchants",
           "That an act's wrongness depends on being detectable or uncommon",
-          "That trade is permitted"
+          "That trade is a permitted activity in all circumstances at all",
+          "That the Quran addresses itself to merchants and traders alone",
+          "That measures can ever be perfectly accurate in a real market"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "He treats undetectability and commonness as removing wrongness; the scholar rejects this as the standard.",
         "references": [
           "Quran 17:35",
@@ -421,12 +421,12 @@
       {
         "question": "Which parallel argument has the same structure as the businessman's?",
         "options": [
-          "Speed limits differ between countries",
-          "Some drivers are careful, so all are careful",
-          "Roads are needed for travel, so building roads is good",
-          "Everyone exceeds the speed limit and police rarely catch them, so speeding is not really a violation"
+          "Speed limits differ between countries, so none of them truly matter at all",
+          "Some drivers are careful, so we can say that all of them are careful too",
+          "Everyone speeds and police rarely catch them, so speeding is no violation",
+          "Roads are needed for travel, so building more roads is always a good thing"
         ],
-        "correctIndex": 3,
+        "correctIndex": 2,
         "explanation": "The parallel claims a rule is not violated because breaking it is common and rarely detected, mirroring the businessman.",
         "references": [
           "Critical Analysis"
@@ -435,12 +435,12 @@
       {
         "question": "Which conclusion follows from the scholar's standard of fairness in trade?",
         "options": [
-          "A shortfall counts only if a buyer complains",
+          "A shortfall is acceptable as long as it is truly tiny in its size",
+          "A shortfall is excusable whenever it is the customary practice there",
           "A small shortfall in measure is still cheating even if nobody notices",
-          "A shortfall is excusable if it is customary",
-          "A shortfall is acceptable if it is tiny"
+          "A shortfall counts only if a buyer happens to complain of it later"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "The texts judge the fairness of the act itself, not whether it is detected or common.",
         "references": [
           "Quran 17:35",
@@ -457,12 +457,12 @@
       {
         "question": "The second writer's final point functions as:",
         "options": [
-          "A claim that obligations do not exist",
-          "A reason why compulsion of belief is conceptually incoherent, not merely forbidden",
-          "A rejection of accountability",
-          "A conclusion that the verse is irrelevant"
+          "A conclusion that the verse is irrelevant to the whole discussion",
+          "A rejection of accountability for duties a person has accepted",
+          "A claim that obligations of any kind do not really exist at all",
+          "A reason why forcing belief is incoherent, not merely forbidden"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "He argues force cannot create genuine belief, so compelled belief is not just prohibited but impossible.",
         "references": [
           "Quran 2:256"
@@ -471,12 +471,12 @@
       {
         "question": "Which wording best captures the distinction the second writer draws?",
         "options": [
-          "Faith cannot be imposed, but accepted commitments carry responsibilities",
-          "All commitments must be abandoned",
-          "Only force makes duties real",
-          "Faith is a private matter with no duties"
+          "Faith is a private matter with no duties attached to it at all",
+          "All commitments must be abandoned once a person is a believer",
+          "Faith cannot be imposed, but accepted commitments carry duties",
+          "Only force can make religious duties real for most believers"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "He separates imposing belief from the duties that come with a commitment already taken on.",
         "references": [
           "Critical Analysis"
@@ -485,12 +485,12 @@
       {
         "question": "Which verse does the passage cite for the principle that there is no compulsion in religion?",
         "options": [
-          "Quran 5:8",
+          "Quran 2:256",
           "Quran 49:13",
           "Quran 3:159",
-          "Quran 2:256"
+          "Quran 4:135"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "Verse 2:256 (Ayat al-Kursi's following verse) states that there is no compulsion in religion.",
         "references": [
           "Quran 2:256"
@@ -506,12 +506,12 @@
       {
         "question": "What is the weakest point in the student's reasoning?",
         "options": [
-          "He assumes that knowing a choice in advance is the same as causing it",
-          "He mentions responsibility",
-          "He believes in divine knowledge",
-          "He uses an example"
+          "He mentions human responsibility when discussing the divine decree",
+          "He uses a personal example to illustrate a point about human choice",
+          "He believes in divine knowledge of everything that will ever happen",
+          "He assumes that knowing a choice in advance is the same as causing it"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "The jump from 'known beforehand' to 'caused or fixed against my will' is the hidden assumption the teacher targets.",
         "references": [
           "Critical Analysis"
@@ -520,10 +520,10 @@
       {
         "question": "What is the limit of the teacher's analogy, as the student notes?",
         "options": [
-          "It disproves divine knowledge",
-          "It proves free will exists",
-          "It shows that predictions never fail",
-          "It compares imperfect human prediction with perfect divine knowledge, so it may not carry over fully"
+          "It disproves that divine knowledge covers every future event at all",
+          "It proves beyond any doubt that free will exists in every human being",
+          "It shows that human predictions about people never ever really fail",
+          "It compares imperfect human prediction with perfect divine knowledge"
         ],
         "correctIndex": 3,
         "explanation": "The student is right that analogies between human and divine knowledge are limited, but this does not rescue his original inference about causation.",
@@ -534,12 +534,12 @@
       {
         "question": "Which everyday situation best matches the teacher's point about knowledge and causation?",
         "options": [
-          "A teacher changes the student's grade afterwards",
-          "A teacher predicts from past effort that a student will pass, without causing the result",
-          "A teacher hides the exam questions",
-          "A teacher forces a student to give a certain answer"
+          "A teacher changes the student's grade after the exam is over",
+          "A teacher forces a student to give a certain answer on a test",
+          "A teacher predicts from past effort that a student will pass",
+          "A teacher hides the exam questions from the student in advance"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Knowing an outcome in advance is different from causing it; the prediction does not force the choice.",
         "references": [
           "Critical Analysis"
@@ -555,12 +555,12 @@
       {
         "question": "Which statement best reconciles the two teachings?",
         "options": [
-          "Secrecy makes charity invalid when it is not needed",
-          "Both are permissible, concealment being preferred where it protects sincerity and the dignity of the recipient",
-          "Open giving is forbidden",
-          "Only large donations may be public"
+          "Only large donations may be given in public, and small ones may not",
+          "Open giving is forbidden whenever other people are present to see it",
+          "Both are allowed, but concealment is preferred to protect sincerity",
+          "Secrecy makes charity invalid when it is not actually needed at all"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "The verse praises both but prefers concealment, mainly for sincerity and the recipient's dignity.",
         "references": [
           "Quran 2:271",
@@ -571,12 +571,12 @@
       {
         "question": "Which situation would most justify a public campaign under the scholar's criterion?",
         "options": [
-          "A campaign to inspire others to give, run with sincere intention and without humiliating recipients",
-          "A campaign designed to raise the donor's reputation",
-          "A campaign naming individual poor families without consent",
-          "A campaign that pressures people into donating"
+          "A campaign that pressures people into donating against their own will",
+          "A sincere campaign that inspires others and does not humiliate recipients",
+          "A campaign naming individual poor families without any of their consent",
+          "A campaign designed mainly to raise the donor's own public reputation"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Sincerity and respect for recipients' dignity meet the scholar's criterion; the other options violate one or both.",
         "references": [
           "Critical Analysis"
@@ -585,12 +585,12 @@
       {
         "question": "According to Quran 2:271, what is better than giving openly?",
         "options": [
-          "Announcing gifts so others follow",
-          "Delaying charity until it is requested",
-          "Giving only large amounts",
-          "Concealing charity and giving it to the poor"
+          "Giving only very large amounts to the poor",
+          "Announcing gifts publicly so others may follow",
+          "Concealing charity and giving it to the poor",
+          "Delaying charity until the poor ask for it"
         ],
-        "correctIndex": 3,
+        "correctIndex": 2,
         "explanation": "The verse approves open giving but states that concealing it and giving it to the poor is better.",
         "references": [
           "Quran 2:271"
@@ -606,10 +606,10 @@
       {
         "question": "What error does the second scholar find in the commentator's conclusion?",
         "options": [
-          "Using a narration at all",
+          "Citing a narration as evidence in a legal discussion",
           "Reading an expression of emphasis as a legal ruling",
-          "Ignoring the Prophet",
-          "Mentioning Jibril"
+          "Ignoring the Prophet's own sense of what might happen",
+          "Mentioning Jibril in a discussion about inheritance"
         ],
         "correctIndex": 1,
         "explanation": "The narration describes how strongly neighbors are stressed; it does not establish a legal entitlement, which is covered elsewhere.",
@@ -621,12 +621,12 @@
       {
         "question": "Which evidence would most support the second scholar?",
         "options": [
-          "A comment on the narrator's character",
-          "A list of neighbors' duties",
-          "Detailed Quranic verses specifying heirs and shares, none of which include neighbors",
-          "The frequency of the narration in collections"
+          "A list of the duties that neighbors owe to one another in Islam",
+          "Detailed Quranic verses on heirs and shares that omit neighbors",
+          "A comment on the narrator's character and on his reliability here",
+          "The frequency of this narration across the hadith collections"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "If the inheritance verses are detailed and omit neighbors, the narration cannot be taken as adding a legal share.",
         "references": [
           "Quran 4:11-12"
@@ -635,12 +635,12 @@
       {
         "question": "In the narration, which angel kept advising the Prophet about the neighbor?",
         "options": [
-          "Jibril",
-          "Malik",
+          "Mikail",
           "Israfil",
-          "Mikail"
+          "Malik",
+          "Jibril"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "The narration names Jibril as the one who kept stressing the rights of the neighbor.",
         "references": [
           "Bukhari",
@@ -657,12 +657,12 @@
       {
         "question": "What is the reflective reader's key point?",
         "options": [
-          "That cats are special",
-          "That animals have no rights",
-          "That owing duties to a being does not imply that being's equality with humans",
-          "That punishment is never deserved"
+          "That owing duties to a being does not imply its equality with humans",
+          "That animals have no rights of any kind in any of the narrations",
+          "That punishment is never deserved for any cruelty toward an animal",
+          "That cats are special creatures with a unique moral standing in law"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "The first reader slides from 'we owe animals care' to 'animals are our moral equals'; the second separates the two.",
         "references": [
           "Bukhari",
@@ -672,12 +672,12 @@
       {
         "question": "Which statement is best supported by both narrations together?",
         "options": [
-          "Animals may be treated however one wishes",
-          "Dogs are superior to cats",
-          "Only pets deserve care",
-          "Kindness or cruelty to animals carries real moral weight"
+          "Kindness or cruelty to animals carries real moral weight",
+          "Only household pets, and not other animals, deserve care",
+          "Dogs are far superior to cats in the eyes of the Lawgiver",
+          "Animals may be treated in any manner that a person wishes"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "One narration punishes cruelty, the other rewards kindness, so both support the moral weight of how animals are treated.",
         "references": [
           "Critical Analysis"
@@ -686,12 +686,12 @@
       {
         "question": "In the second narration, what act earned a man forgiveness?",
         "options": [
-          "Feeding a stray cat",
-          "Giving water to a thirsty dog",
-          "Freeing a caged bird",
-          "Carrying an injured camel"
+          "Feeding a stray cat in the street",
+          "Carrying an injured camel to safety",
+          "Giving water to a very thirsty dog",
+          "Freeing a bird from a small cage"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "The narration states that a man was forgiven for giving water to a dog suffering from thirst.",
         "references": [
           "Bukhari",
@@ -708,10 +708,10 @@
       {
         "question": "Which is the critic's strongest logical point?",
         "options": [
-          "The speaker's conclusion goes beyond what the four qualities in the passage state",
-          "The speaker is not a scholar",
-          "The passage is too short",
-          "Time cannot be measured"
+          "The speaker's conclusion goes beyond what the four qualities say",
+          "The speaker is not a formally recognised scholar of the religion",
+          "The passage is far too short to support any real claim about it",
+          "Time cannot be accurately measured in human life at all, really"
         ],
         "correctIndex": 0,
         "explanation": "The passage names faith, good deeds, mutual urging to truth and patience; it does not equate all rest with loss.",
@@ -722,12 +722,12 @@
       {
         "question": "Which would the critic regard as consistent with the passage?",
         "options": [
-          "Sleeping so as to be able to worship and work well the next day",
-          "Avoiding all communal responsibilities",
-          "Seeing every moment of rest as waste",
-          "Spending the day in idle amusement"
+          "Avoiding all communal responsibilities in favor of solitude",
+          "Seeing every single moment of rest as a waste of valuable time",
+          "Spending the whole day in idle amusement and pointless talk",
+          "Sleeping so as to be able to worship and work well the next day"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Rest that supports the ability to do good fits the passage; idleness and neglect of duty do not.",
         "references": [
           "Critical Analysis"
@@ -736,12 +736,12 @@
       {
         "question": "Which of the following is NOT one of the four qualities that exempt people from loss in the passage?",
         "options": [
+          "Believing in the one God",
+          "Doing deeds that are good",
           "Constant uninterrupted labor",
-          "Faith",
-          "Urging one another to truth and patience",
-          "Good deeds"
+          "Urging one another to truth"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "The passage lists faith, good deeds, and mutual urging to truth and to patience; constant labor is not among them.",
         "references": [
           "Quran 103:1-3"
@@ -757,9 +757,9 @@
       {
         "question": "What fallacy does the teacher identify in the graduate's claim?",
         "options": [
-          "Using a circular definition",
-          "Appealing to tradition",
-          "Attacking the character of scholars",
+          "Using a circular definition of what knowledge actually is, too",
+          "Attacking the personal character of the scholars of religion",
+          "Appealing to tradition as the only valid kind of evidence here",
           "Generalizing authority from one field of knowledge to all fields"
         ],
         "correctIndex": 3,
@@ -771,12 +771,12 @@
       {
         "question": "Which situation best fits the teacher's position?",
         "options": [
-          "No expert's view is ever weighted",
-          "A physician's view is weighted highly on all matters",
-          "A physician's view on a medical question is weighted highly, but not on a matter of jurisprudence",
-          "Credentials alone decide every question"
+          "No expert's view is ever given any weight in any discussion held",
+          "A physician's view is weighted on medicine, but not on jurisprudence",
+          "A physician's view is weighted equally on every matter at all times",
+          "Credentials alone decide the answer to every single question asked"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "Authority follows the relevant knowledge, not the general status of the person.",
         "references": [
           "Critical Analysis"
@@ -786,11 +786,11 @@
         "question": "In which Surah is the verse asking whether those who know and those who do not know are equal?",
         "options": [
           "Surah al-Fatiha",
-          "Surah az-Zumar",
           "Surah al-Kahf",
-          "Surah Yasin"
+          "Surah ar-Rahman",
+          "Surah az-Zumar"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "The verse appears in Surah az-Zumar (39:9).",
         "references": [
           "Quran 39:9"
@@ -806,10 +806,10 @@
       {
         "question": "The respondent's argument rests on separating:",
         "options": [
-          "Worship and trade",
-          "Men and women",
-          "Transferable guilt and shared duties",
-          "Reward and punishment"
+          "Reward and punishment in the life of this world and next",
+          "Men and women in the matter of religious obligations here",
+          "Personal guilt that cannot be transferred and shared duties",
+          "Worship that is done openly and trade done in the market"
         ],
         "correctIndex": 2,
         "explanation": "Personal guilt cannot be passed on, but duties such as commanding good can be collective; the verse addresses only the former.",
@@ -821,12 +821,12 @@
       {
         "question": "Which situation would the commentator's reading handle worst?",
         "options": [
-          "A person being rewarded for his own good deed",
-          "A community failing to help a neighbor in need and being held to have neglected a shared duty",
-          "A person being asked about his own intentions",
-          "A person being judged for his own act"
+          "A person being rewarded for a good deed that he himself did",
+          "A person being judged for an act that he himself performed",
+          "A community held responsible for neglecting a needy neighbor",
+          "A person being asked on judgment day about his own intentions"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "If collective responsibility is wholly excluded, the commentator cannot explain shared duties such as helping the needy.",
         "references": [
           "Critical Analysis"
@@ -835,12 +835,12 @@
       {
         "question": "Which kind of responsibility does the respondent say cannot be transferred to another person?",
         "options": [
-          "Personal guilt for a wrong",
-          "The duty to support the needy",
-          "The duty to enjoin good",
-          "Shared community obligations"
+          "The duty to enjoin good together",
+          "A duty to support the needy poor",
+          "Shared obligations of a community",
+          "Personal guilt for a wrong act"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "No bearer of burdens bears another's burden refers to guilt, whereas duties of action may be shared.",
         "references": [
           "Quran 6:164"
@@ -856,12 +856,12 @@
       {
         "question": "Which is the scholar's strongest argument?",
         "options": [
-          "Managers cannot interpret texts",
-          "Physical property is unimportant",
-          "The text uses a general term, and the manager adds a restriction that the text does not state",
-          "Information has no value"
+          "The term is general and the manager adds an unstated restriction",
+          "Managers are generally not qualified to interpret religious texts",
+          "Physical property is unimportant when compared with information",
+          "Information has no real worth in the running of any big business"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "Narrowing a general term without textual grounds is the manager's unsupported step.",
         "references": [
           "Quran 4:58"
@@ -870,10 +870,10 @@
       {
         "question": "Which action would count as a breach of trust under the scholar's reading?",
         "options": [
-          "Returning a borrowed book on time",
-          "Refusing a bribe",
+          "Returning a borrowed book to its owner on the date that was agreed",
+          "Refusing a bribe that was offered by a client in return for a favor",
           "Sharing a colleague's private confidence for personal advantage",
-          "Keeping office hours"
+          "Keeping to the official office hours that are set for all the staff"
         ],
         "correctIndex": 2,
         "explanation": "A confidence entrusted to someone and used for personal gain is a breach under the broader reading.",
@@ -884,12 +884,12 @@
       {
         "question": "Besides rendering trusts to their owners, what does the same verse command?",
         "options": [
-          "Paying a fixed tax to the state",
-          "Migrating for the sake of Allah",
+          "Migrating from one's land for Allah",
           "Judging between people with justice",
-          "Fasting during daylight hours"
+          "Paying a set yearly tax to the state",
+          "Fasting during the hours of daylight"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "Verse 4:58 joins the return of trusts with judging justly between people.",
         "references": [
           "Quran 4:58"
@@ -905,9 +905,9 @@
       {
         "question": "The defender's reply to the critic works mainly by:",
         "options": [
-          "Providing an exact quantity",
-          "Ignoring the verse",
-          "Claiming the critic is wrong about the Quran",
+          "Ignoring the verse and arguing about something wholly unrelated to it",
+          "Claiming that the critic is simply wrong about the Quran's actual text",
+          "Providing the exact quantity of food that is permitted for each person",
           "Showing that lack of a fixed number does not make a standard meaningless"
         ],
         "correctIndex": 3,
@@ -919,12 +919,12 @@
       {
         "question": "Which indicator would the defender consider relevant in judging excess?",
         "options": [
-          "Whether the food is expensive",
+          "Whether the meal happens to be served at night time",
+          "Whether the food that is served has been imported",
           "Whether food is thrown away while others go hungry",
-          "Whether the food is imported",
-          "Whether the meal is served at night"
+          "Whether the food that is served is rather expensive"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Waste alongside need is a direct example of the harm, need and resource criteria the defender mentions.",
         "references": [
           "Critical Analysis"
@@ -933,10 +933,10 @@
       {
         "question": "What reason does the verse give for not being excessive in eating and drinking?",
         "options": [
-          "Excess makes food expensive",
-          "Excess is only forbidden during fasting",
-          "Allah does not love the excessive",
-          "Excess harms only the poor"
+          "Excess harms only the poor members of society",
+          "Excess is only forbidden while a person fasts",
+          "Allah does not love those who are excessive",
+          "Excess raises the price of food in the markets"
         ],
         "correctIndex": 2,
         "explanation": "Verse 7:31 states that Allah does not love those who exceed limits.",
@@ -954,12 +954,12 @@
       {
         "question": "What does the listener's reading emphasize?",
         "options": [
-          "Diversity has a purpose, and standing before God is based on consciousness of Him, not on group identity",
-          "Cultures must be merged",
-          "All practices are automatically correct",
-          "Lineage determines honor"
+          "Cultures must be merged into one single uniform culture over time",
+          "Lineage determines a person's honor before God in the end for all",
+          "All cultural practices are automatically correct and equal in value",
+          "Diversity has a purpose, and honor rests on consciousness of Allah"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "The verse gives diversity a purpose (mutual recognition) and ties honor to piety, which neither erases differences nor endorses all practices.",
         "references": [
           "Quran 49:13"
@@ -968,12 +968,12 @@
       {
         "question": "Which conclusion is NOT supported by the verse as the listener reads it?",
         "options": [
-          "Differences between peoples are meant to promote mutual knowledge",
-          "Every cultural practice is equally sound",
-          "No group is inherently superior by birth",
-          "Piety is the standard of honor"
+          "No group is inherently superior to another simply by birth",
+          "Piety, and not one's lineage, is the true standard of honor",
+          "Differences between peoples are meant to promote knowledge",
+          "Every cultural practice is equally as sound as any other"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "The verse speaks of honor by piety and knowing one another; it does not say every cultural practice is equally sound.",
         "references": [
           "Critical Analysis"
@@ -982,12 +982,12 @@
       {
         "question": "According to the verse, why did Allah make people into nations and tribes?",
         "options": [
-          "So that one group may dominate the rest",
-          "So that wealth would be divided by tribe",
-          "So that they may know one another",
-          "So that cultures would merge into one"
+          "So that cultures would merge together as one",
+          "So that they might come to know one another",
+          "So that one group might come to rule the rest",
+          "So that wealth would be divided among tribes"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "The verse gives the purpose of diversity as mutual recognition, with honor measured by piety.",
         "references": [
           "Quran 49:13"
@@ -1003,9 +1003,9 @@
       {
         "question": "Which assumption must hold for the speaker's argument to succeed?",
         "options": [
-          "That the journey was long",
-          "That the pursuers were numerous",
-          "That the guide was skilled",
+          "That the journey to Madinah was long and quite difficult for them",
+          "That the pursuers of the Prophet were very numerous in the number",
+          "That the guide who was hired was skilled at finding the right way",
           "That trusting Allah and taking precautions are mutually exclusive"
         ],
         "correctIndex": 3,
@@ -1018,12 +1018,12 @@
       {
         "question": "What does the hiring of the guide most directly suggest about the criterion used for choosing him?",
         "options": [
-          "A preference for non-Muslims in all roles",
-          "Indifference to the safety of the journey",
-          "A wish to test the guide's loyalty",
-          "Relevant competence for the task, even in a person of a different belief"
+          "Relevant competence for the task, even in a person of another faith",
+          "A wish to test the guide's loyalty for the entire length of the trip",
+          "Indifference to the safety of the journey and of all of its members",
+          "A preference for non-Muslims in all roles and in every appointment"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "Choosing an expert on the route for a practical task indicates that skill, not religion, was the criterion for that specific job.",
         "references": [
           "Critical Analysis"
@@ -1032,12 +1032,12 @@
       {
         "question": "Who accompanied the Prophet in the cave during the Hijrah?",
         "options": [
-          "Ali ibn Abi Talib",
-          "Uthman ibn Affan",
           "Abu Bakr al-Siddiq",
+          "Uthman ibn Affan",
+          "Ali ibn Abi Talib",
           "Umar ibn al-Khattab"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "Abu Bakr was the Prophet's companion in the cave; Ali stayed behind in Makkah.",
         "references": [
           "Quran 9:40",
@@ -1054,12 +1054,12 @@
       {
         "question": "The second historian's argument mainly depends on:",
         "options": [
-          "Showing the treaty was never signed",
-          "Denying that the terms were unfavorable",
-          "Claiming the companions were mistaken in their feelings",
-          "Distinguishing short-term appearance from long-term consequences"
+          "Showing the treaty was never really signed by both of the parties",
+          "Distinguishing short-term appearance from long-term consequences",
+          "Denying that the terms of the treaty were unfavorable at all, here",
+          "Claiming the companions were mistaken in how they felt back then"
         ],
-        "correctIndex": 3,
+        "correctIndex": 1,
         "explanation": "The terms looked bad at first, but later effects showed the decision's real value; the historian rejects judging by the first impression.",
         "references": [
           "Quran 48:1",
@@ -1069,12 +1069,12 @@
       {
         "question": "Which weakness remains in the second historian's argument?",
         "options": [
-          "It uses the Quran as evidence",
-          "It cannot by itself show the truce caused the later growth, as other factors may have contributed",
-          "It ignores the companions entirely",
-          "It treats the treaty as important"
+          "It uses the Quran as evidence about what a battle meant",
+          "It treats the treaty as important in the history of Islam",
+          "It cannot by itself show the truce caused the later growth",
+          "It ignores the feelings of the companions on that occasion"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Sequence does not prove cause. A strong version of the argument would need to show how the truce produced the growth.",
         "references": [
           "Critical Analysis"
@@ -1083,12 +1083,12 @@
       {
         "question": "Which Surah describes the events around Hudaybiyyah as a clear victory?",
         "options": [
+          "Surah at-Tawbah",
           "Surah al-Fath",
           "Surah an-Nasr",
-          "Surah at-Tawbah",
           "Surah al-Anfal"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Surah al-Fath (48:1) was revealed after Hudaybiyyah and calls it a clear victory.",
         "references": [
           "Quran 48:1",
@@ -1105,10 +1105,10 @@
       {
         "question": "What principle do the jurists use to separate forbidden from permitted speech?",
         "options": [
-          "Whether the person is present",
-          "The purpose and benefit of the speech",
-          "The length of the statement",
-          "Whether the statement is true"
+          "Whether the person is present to hear it said",
+          "The purpose and benefit of the speech itself",
+          "The total length of the statement being made",
+          "Whether or not the statement itself is true"
         ],
         "correctIndex": 1,
         "explanation": "Backbiting aims to degrade; warning, seeking justice or asking for a ruling serves a legitimate need.",
@@ -1120,10 +1120,10 @@
       {
         "question": "Which is the strongest objection to the reader's absolute conclusion?",
         "options": [
-          "It would prevent protecting people from fraud or harm, an outcome the texts do not aim at",
-          "It uses a metaphor",
-          "It mentions a buyer",
-          "It is based on one verse"
+          "It would block protecting people from fraud, which texts never intend",
+          "It relies on one metaphor and treats it as a precise legal statement",
+          "It mentions a buyer and a seller, which is an irrelevant detail here",
+          "It is based on only one verse and ignores all other relevant texts"
         ],
         "correctIndex": 0,
         "explanation": "A reading that forces silence in the face of harm conflicts with the broader aims of protecting people.",
@@ -1134,12 +1134,12 @@
       {
         "question": "Which of these would the jurists regard as a permitted negative statement about an absent person?",
         "options": [
-          "Mocking his appearance among friends",
-          "Spreading his faults for entertainment",
+          "Inflating his mistakes to lower his reputation",
           "Reporting a fraud to someone able to stop it",
-          "Exaggerating his mistakes to lower his reputation"
+          "Spreading his faults around for entertainment",
+          "Mocking his appearance when among his friends"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "Reporting wrongdoing to those who can stop it serves a legitimate need, unlike speech meant to degrade.",
         "references": [
           "Quran 49:12",
@@ -1156,12 +1156,12 @@
       {
         "question": "Where does the skeptic think the writer overreaches?",
         "options": [
-          "In assuming the verse is about economics",
-          "In mentioning trade",
-          "In quoting the verse",
-          "From 'similarity is not enough to equate' to 'similarity is never relevant'"
+          "From 'similarity is not enough' to 'similarity is never relevant'",
+          "In quoting the verse and treating it as a clear legal argument",
+          "In assuming the verse is mainly about economics and not about law",
+          "In mentioning trade at all in a discussion of the topic of riba"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "Rejecting a specific analogy on specific grounds does not rule out all reasoning from features.",
         "references": [
           "Quran 2:275"
@@ -1170,12 +1170,12 @@
       {
         "question": "Which kind of evidence would best test whether the verse shuts out all analytical reasoning about economic features?",
         "options": [
-          "Other texts and early rulings that reason from features such as exploitation or risk",
-          "The popularity of trade at that time",
-          "The date the verse was revealed",
-          "The number of words in the verse"
+          "The exact date on which this verse was revealed to the Prophet",
+          "The number of words that make up the verse in its Arabic text",
+          "The popularity of trade among the people at that time in Arabia",
+          "Other texts and early rulings reasoning from exploitation or risk"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "If other texts and rulings reason from underlying features, the writer's broad claim fails.",
         "references": [
           "Critical Analysis"
@@ -1184,12 +1184,12 @@
       {
         "question": "What objection did people raise about trade in the verse cited in the passage?",
         "options": [
-          "That riba is a type of charity",
+          "That trade is just the same as riba",
           "That trade should be free of all rules",
-          "That trade is just like riba",
-          "That trade is forbidden"
+          "That trade is a forbidden kind of act",
+          "That riba is a type of charity work"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "The verse records the claim that trade is like riba, then states that Allah has permitted trade and forbidden riba.",
         "references": [
           "Quran 2:275"
@@ -1205,12 +1205,12 @@
       {
         "question": "How does the teacher resolve the apparent contradiction?",
         "options": [
-          "By claiming forgiveness is forbidden",
-          "By saying the verse is not about justice",
-          "By saying recompense is unlimited",
-          "By treating equal recompense as the permitted limit and forgiveness as an elective higher choice"
+          "By treating equal recompense as the limit and forgiveness as a higher choice",
+          "By saying that recompense is unlimited and may exceed the wrong done to him",
+          "By claiming that forgiveness is forbidden whenever someone has been wronged",
+          "By saying that the verse is not about justice or about a person's rights"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "The two are on different levels: one sets a right and its limit, the other is a freely chosen exception.",
         "references": [
           "Quran 42:40"
@@ -1219,12 +1219,12 @@
       {
         "question": "Why does the teacher stress that only the one wronged may choose forgiveness?",
         "options": [
+          "To make recompense obligatory in every case of wrongdoing",
           "To prevent third parties from waiving someone else's right",
-          "To make forgiveness rare",
-          "To remove the role of reconciliation",
-          "To make recompense obligatory"
+          "To make forgiveness a rare thing that few people can use",
+          "To remove the role that reconciliation plays in the verse"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "A right belongs to the one who holds it; others cannot give it away on his behalf.",
         "references": [
           "Critical Analysis"
@@ -1233,12 +1233,12 @@
       {
         "question": "According to Quran 42:40, what is promised to the one who pardons and makes reconciliation?",
         "options": [
-          "His reward is with Allah",
-          "He is exempt from all accountability",
-          "He receives equal compensation from the wrongdoer",
-          "He gains authority over the community"
+          "He receives equal payment from the wrongdoer",
+          "His reward is with Allah, as the verse states",
+          "He gains authority over the whole community",
+          "He is exempt from all accountability for good"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "The verse states that the reward of the one who pardons and reconciles is with Allah.",
         "references": [
           "Quran 42:40"
@@ -1254,12 +1254,12 @@
       {
         "question": "Which distinction is central to the critic's response?",
         "options": [
-          "Between speech and writing",
-          "Between China and other lands",
           "Between the goodness of a message and the authenticity of its attribution",
-          "Between travel and study"
+          "Between written speech and spoken speech in the Arabic language today",
+          "Between China and the other distant lands that were known at the time",
+          "Between travel for the sake of study and travel for the sake of trade"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "A saying can express a sound idea and still be wrongly attributed; the two questions are separate.",
         "references": [
           "Hadith Sciences"
@@ -1268,12 +1268,12 @@
       {
         "question": "What follows if the critic is right?",
         "options": [
-          "Seeking knowledge is not valuable",
-          "The saying must be removed from all speech",
-          "The value of seeking knowledge can still be argued from other, reliable sources",
-          "Travel for study is forbidden"
+          "Travel for the sake of study is now forbidden for all believers",
+          "The value of seeking knowledge can still be shown from sound texts",
+          "The saying must be removed from every kind of speech and teaching",
+          "Seeking knowledge is no longer valuable in any real sense at all"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "Rejecting the attribution does not reject the idea, which has other support.",
         "references": [
           "Critical Analysis"
@@ -1282,12 +1282,12 @@
       {
         "question": "Which field of Islamic scholarship studies the chains of transmission used to grade a saying as authentic or weak?",
         "options": [
-          "Balagha (rhetoric)",
-          "Hadith sciences (ulum al-hadith)",
-          "Tajwid",
-          "Faraid (inheritance)"
+          "Ulum al-hadith, the sciences of hadith",
+          "Balagha, the study of Arabic rhetoric",
+          "Faraid, the law of dividing inheritance",
+          "Tajwid, the rules of Quranic recitation"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Hadith scholars grade a report by examining its chain of narrators and text.",
         "references": [
           "Hadith Sciences"
@@ -1303,12 +1303,12 @@
       {
         "question": "What is the flaw in the man's use of the verse?",
         "options": [
-          "He assumes fasting is hard",
-          "He quotes it wrongly",
-          "He ignores travelers",
-          "He takes a general principle as a personal license without regard to the specific provisions that apply it"
+          "He takes a general principle as a license and ignores the provisions",
+          "He ignores that travelers are also exempt from fasting in Ramadan",
+          "He quotes the verse wrongly, so changing the meaning of the whole",
+          "He wrongly assumes that fasting is equally hard for every believer"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "The general principle operates through defined provisions, not through each person's own judgment of difficulty.",
         "references": [
           "Quran 2:185"
@@ -1317,12 +1317,12 @@
       {
         "question": "Which situation is consistent with the scholar's reading?",
         "options": [
-          "A person decides the fast does not apply to him",
-          "A person with a genuine illness postpones the fast and makes up the days",
-          "A person skips the fast because it is hot and never makes it up",
-          "A person fasts only when it is convenient"
+          "A person fasts only on those days when it is convenient for him to do so",
+          "A person skips the fast because of the heat and never makes it up later",
+          "A person decides by himself that the fast does not apply to him at all",
+          "A person with a genuine illness postpones the fast and makes up the days"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "A recognized exemption with a make-up reflects both the ease principle and the defined provisions.",
         "references": [
           "Critical Analysis"
@@ -1331,12 +1331,12 @@
       {
         "question": "Who does the passage say is exempt from fasting during Ramadan, with days to be made up later?",
         "options": [
-          "The ill and the traveler",
-          "Only the wealthy",
-          "Students during exams",
-          "Anyone who finds it difficult"
+          "Students who are sitting exams",
+          "Anyone who finds it difficult",
+          "The sick and those who travel",
+          "Only those who are well-off"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "The verse specifies the sick and the traveler, with an equal number of other days to make up.",
         "references": [
           "Quran 2:185"
@@ -1352,12 +1352,12 @@
       {
         "question": "The reader's interpretation implies the narration values:",
         "options": [
-          "Farming over other occupations",
-          "Predicting the time of the Hour",
-          "Preparing for the end by abandoning work",
-          "Constructive effort independent of whether its benefits will be seen"
+          "Preparing for the end by abandoning one's ordinary work completely",
+          "Constructive effort independent of whether its benefits will be seen",
+          "Predicting the time of the Hour so that all people are warned of it",
+          "Farming above all the other occupations that a person can take up"
         ],
-        "correctIndex": 3,
+        "correctIndex": 1,
         "explanation": "The sapling case is deliberately extreme to show good work remains worthwhile regardless of outcome.",
         "references": [
           "Ahmad"
@@ -1366,12 +1366,12 @@
       {
         "question": "What hidden assumption makes the cynic's objection work?",
         "options": [
-          "That the Hour is far away",
-          "That saplings grow slowly",
-          "That planting requires skill",
-          "That an action has value only if its results can be enjoyed"
+          "That an action has value only if its results can be enjoyed",
+          "That saplings take a very long time to grow into real trees",
+          "That planting trees requires more skill than most people have",
+          "That the Hour is still far away from the cynic's own time"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "The cynic measures value only by enjoyable results; the narration challenges exactly that premise.",
         "references": [
           "Critical Analysis"
@@ -1380,12 +1380,12 @@
       {
         "question": "Which attitude does the sapling narration most directly counter?",
         "options": [
-          "Caring for the environment",
-          "Preparing for the next day",
-          "Abandoning constructive work out of fear that time is running out",
-          "Planting trees in season"
+          "Preparing in good time for the next day's work and all its duties",
+          "Planting trees only in the proper season of the year as farmers do",
+          "Caring about the natural environment by planting many more trees",
+          "Abandoning constructive work out of fear that time is running out"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "The narration encourages continued constructive action even in the face of the end.",
         "references": [
           "Ahmad"
@@ -1401,12 +1401,12 @@
       {
         "question": "Which feature of the story most undermines the claim of weakness?",
         "options": [
-          "The angel was present",
-          "The offer of power was real and the refusal was a choice",
-          "The Prophet was injured",
-          "The town was nearby"
+          "The Prophet was injured at the time of the angel's offer",
+          "The angel who made the offer was present at that very time",
+          "The town of Ta'if was not far away from the city of Makkah",
+          "The offer of power was real and the refusal was a choice"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Restraint counts as weakness only if retaliation was impossible; here it was available and declined.",
         "references": [
           "Bukhari",
@@ -1416,12 +1416,12 @@
       {
         "question": "What does the Prophet's stated reason reveal about his reasoning?",
         "options": [
-          "He doubted the angel",
-          "He wished to leave the town",
-          "He feared the people of Ta'if",
-          "He weighed the future potential of people over their present hostility"
+          "He wished to leave the town and never ever return there again at all",
+          "He feared the people of Ta'if and what they might still do to him next",
+          "He weighed the future potential of people over their present hostility",
+          "He doubted that the angel who made the offer was being truthful to him"
         ],
-        "correctIndex": 3,
+        "correctIndex": 2,
         "explanation": "His hope for their descendants shows a long-term judgment over an immediate reaction.",
         "references": [
           "Critical Analysis"
@@ -1430,12 +1430,12 @@
       {
         "question": "What did the angel offer to do to the people of Ta'if?",
         "options": [
-          "Send a flood upon the town",
-          "Turn the town to stone",
           "Crush the two mountains over the town",
-          "Cut off the town's water supply"
+          "Cut off the water supply of the town",
+          "Turn the whole town into solid stone",
+          "Send a great flood upon the whole town"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "The angel offered to bring the two mountains together over them, and the Prophet declined.",
         "references": [
           "Bukhari",
@@ -1452,12 +1452,12 @@
       {
         "question": "Which statement best describes the logical error in the man's reasoning?",
         "options": [
-          "Confusing fasting with prayer",
-          "Quoting only part of the verse",
-          "Treating the stated aim of a duty as a condition that cancels the duty when already met",
-          "Assuming taqwa cannot be measured"
+          "Assuming that taqwa is an inner quality that cannot be measured by anyone",
+          "Quoting only part of the verse and leaving out the rest of it at all times",
+          "Confusing the duty of fasting with the duty of the prayer in Islamic law",
+          "Treating the stated aim of a duty as a condition that cancels it once met"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "An aim explains why a duty exists; it does not make the duty optional for those who claim to have reached the aim.",
         "references": [
           "Quran 2:183"
@@ -1466,12 +1466,12 @@
       {
         "question": "Which analogy has the same structure as the man's argument?",
         "options": [
-          "I drive to reach work, so I need a car",
-          "I eat to live, so I should eat",
-          "I study to learn, so I should study regularly",
-          "I exercise to stay healthy, I feel healthy, so I never need to exercise again"
+          "I drive to reach my work, so I need to own a reliable car of my own",
+          "I eat to live, so I should eat my meals at regular times every day",
+          "I exercise to be fit, I am now fit, so I never need to exercise again",
+          "I study to learn, so I should keep studying regularly all year long"
         ],
-        "correctIndex": 3,
+        "correctIndex": 2,
         "explanation": "Both claim that the goal being met cancels the practice that sustains it.",
         "references": [
           "Critical Analysis"
@@ -1480,12 +1480,12 @@
       {
         "question": "According to Quran 2:183, what aim is given for fasting?",
         "options": [
-          "That believers may memorize the Quran",
-          "That believers may become wealthy",
+          "That believers may become wealthy and very prosperous",
           "That believers may attain taqwa (God-consciousness)",
-          "That believers may gain social status"
+          "That believers may gain a high social status among men",
+          "That believers may memorize the entire Quran by heart"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "The verse prescribes fasting so that believers may attain taqwa.",
         "references": [
           "Quran 2:183"
@@ -1501,12 +1501,12 @@
       {
         "question": "What is the skeptic's strongest point?",
         "options": [
-          "Prayer is unimportant",
-          "Prayers are never answered",
-          "The narration is too short",
-          "A claim that counts every possible outcome as confirmation cannot be disproved by evidence"
+          "A claim counting every outcome as confirmation cannot be tested",
+          "The narration is far too short to support any such claim at all",
+          "Prayers are not really answered, so nobody should bother to pray",
+          "Prayer is unimportant compared with the other kinds of worship"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "If every outcome fits, the claim is unfalsifiable, which the skeptic treats as a weakness for factual claims.",
         "references": [
           "Quran 2:186",
@@ -1516,12 +1516,12 @@
       {
         "question": "Which reply best addresses the skeptic without ignoring the point?",
         "options": [
-          "Unanswered prayers prove sin",
-          "Prayer always produces visible results",
-          "The claim is a statement about divine wisdom and care, not an empirical prediction of specific results",
-          "Skeptics cannot understand prayer"
+          "Unanswered prayers are proof that the person has certainly sinned",
+          "The claim concerns divine wisdom and care, not predicted outcomes",
+          "Prayer always produces visible results that anyone can see easily",
+          "Skeptics are in no position to understand what prayer is truly for"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "It accepts the claim is not testable in the usual sense and argues that it was never meant as such.",
         "references": [
           "Critical Analysis"
@@ -1530,12 +1530,12 @@
       {
         "question": "Which is NOT one of the three ways a supplication is answered in the narration?",
         "options": [
+          "Storing up a reward for the person's hereafter",
+          "Granting exactly what the person had asked for",
           "Revealing the exact time the answer will arrive",
-          "Storing reward for the hereafter",
-          "Granting what was asked",
-          "Diverting an equivalent harm"
+          "Diverting a harm that is equal to the request"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "The narration lists granting the request, averting a similar harm, or saving reward for the hereafter.",
         "references": [
           "Ahmad",
@@ -1552,12 +1552,12 @@
       {
         "question": "The scholar's key move is to:",
         "options": [
-          "Claim that illness has no cause",
-          "Say that medicine is always effective",
-          "Deny the existence of destiny",
-          "Place human means inside the divine decree instead of against it"
+          "Place human means inside the divine decree instead of against it",
+          "Claim that illness has no cause that anybody could ever discover",
+          "Deny the existence of destiny for any human person in the world",
+          "Say that medicine is always effective against every known disease"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "If remedies are part of the decree, using them cannot contradict belief in it.",
         "references": [
           "Bukhari",
@@ -1567,12 +1567,12 @@
       {
         "question": "What assumption does the man make?",
         "options": [
-          "That medicine is costly",
-          "That diseases exist",
+          "That diseases exist in this world for a reason",
           "That human action and destiny are in opposition",
-          "That doctors err"
+          "That doctors make mistakes in treating patients",
+          "That medicine is costly for most of the people"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "His conclusion only follows if acting to heal contradicts belief in destiny.",
         "references": [
           "Critical Analysis"
@@ -1581,10 +1581,10 @@
       {
         "question": "What does the narration say Allah has sent down with every disease?",
         "options": [
+          "A test for the patient only",
           "A secret known only to angels",
-          "A test only",
-          "A punishment only",
-          "A cure"
+          "A punishment and nothing else",
+          "A cure for that very disease"
         ],
         "correctIndex": 3,
         "explanation": "The narration states that Allah has not sent down a disease except that He sent down a cure for it.",
@@ -1602,12 +1602,12 @@
       {
         "question": "What does the colleague's reading preserve that the manager's reading loses?",
         "options": [
-          "The possibility of a deliberate response to injustice",
-          "The claim that strength is physical",
-          "The importance of wrestling",
-          "The value of anger as such"
+          "The value of anger as such in every situation of life",
+          "The importance of wrestling as a sign of physical power",
+          "The claim that true strength is a purely physical thing",
+          "The possibility of a deliberate response to injustice"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Self-control governs how and when to respond; it does not forbid responding.",
         "references": [
           "Bukhari",
@@ -1617,12 +1617,12 @@
       {
         "question": "Which behavior best matches the narration as the colleague reads it?",
         "options": [
-          "Hiding the anger and resenting silently",
-          "Ignoring the wrong entirely",
           "Pausing, then addressing the wrong calmly and firmly",
-          "Shouting immediately"
+          "Hiding the anger and resenting the person in silence",
+          "Ignoring the wrong entirely so that peace is preserved",
+          "Shouting at the person immediately when the wrong occurs"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "Control followed by a measured response fits both self-restraint and addressing wrongdoing.",
         "references": [
           "Critical Analysis"
@@ -1631,10 +1631,10 @@
       {
         "question": "Who does the narration describe as the truly strong person?",
         "options": [
-          "The one who has the most followers",
-          "The one who defeats others in wrestling",
+          "The one who never feels any anger at all",
+          "The one who attracts the most followers",
           "The one who controls himself when angry",
-          "The one who never feels anger"
+          "The one who defeats others in wrestling"
         ],
         "correctIndex": 2,
         "explanation": "The narration measures strength by self-control in anger, not by physical power.",
@@ -1653,12 +1653,12 @@
       {
         "question": "What type of error does the scholar caution against?",
         "options": [
+          "Quoting narrations at all as a basis for discussing a person's faith",
           "Turning a description of a pattern of conduct into a verdict on belief",
-          "Ignoring promises",
-          "Quoting narrations at all",
-          "Counting too many signs"
+          "Ignoring promises that are made between people in everyday society",
+          "Counting too many signs when describing the hypocrite in a narration"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "A trait to be avoided is not the same as a ruling that a person has left the faith.",
         "references": [
           "Bukhari",
@@ -1668,12 +1668,12 @@
       {
         "question": "Which makes the student's inference especially weak?",
         "options": [
+          "It refers to honesty as an important part of faith",
           "It treats a single act as proof of a settled character",
-          "It names three signs",
-          "It cites a narration",
-          "It refers to honesty"
+          "It names three signs rather than only a single sign",
+          "It cites a narration about the signs of a hypocrite"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "A single lapse does not establish a pattern, which is what the narration describes.",
         "references": [
           "Critical Analysis"
@@ -1682,12 +1682,12 @@
       {
         "question": "Which of these is NOT one of the three signs of a hypocrite listed in the narration?",
         "options": [
-          "Betraying a trust",
           "Neglecting optional fasts",
-          "Breaking a promise",
-          "Lying when he speaks"
+          "Breaking a promise he made",
+          "Lying whenever he speaks",
+          "Betraying a trust given him"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "The narration lists lying, breaking promises and betraying a trust.",
         "references": [
           "Bukhari",
@@ -1704,12 +1704,12 @@
       {
         "question": "What is the critic's main distinction?",
         "options": [
-          "Between a symbolic training in equality and a claim that all inequalities have been removed",
-          "Between Hajj and Umrah",
-          "Between men and women",
-          "Between Arabs and non-Arabs"
+          "Between Arabs and non-Arabs in the early Muslim community of Madinah",
+          "Between the rites of Hajj and the rites of Umrah in worship today",
+          "Between symbolic training in equality and removal of all inequality",
+          "Between men and women in their roles in the community of believers"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "The ritual teaches a principle; it does not by itself abolish social differences.",
         "references": [
           "Ahmad"
@@ -1718,10 +1718,10 @@
       {
         "question": "Which additional observation would most support the commentator's strong claim?",
         "options": [
-          "The size of the crowd",
-          "Photographs of the pilgrimage",
-          "The type of cloth used",
-          "Social and legal structures that actively reduce disparities outside the ritual as well"
+          "Photographs of the pilgrimage that show the great crowds of people",
+          "The size of the crowd that gathers for the Hajj every single year",
+          "The type of cloth that is used for the garments of all the pilgrims",
+          "Social and legal structures reducing disparities outside the ritual"
         ],
         "correctIndex": 3,
         "explanation": "To move from symbolic to real equality, evidence of equality in everyday structures is needed.",
@@ -1732,12 +1732,12 @@
       {
         "question": "According to the Farewell Sermon cited in the passage, what is the only basis of superiority between people?",
         "options": [
+          "Mastery of the Arabic tongue",
           "Taqwa (God-consciousness)",
-          "Wealth",
-          "Lineage",
-          "Language"
+          "Nobility of family lineage",
+          "Possession of great wealth"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "The Prophet stated that no Arab is superior to a non-Arab, nor the reverse, except by taqwa.",
         "references": [
           "Ahmad"
@@ -1753,10 +1753,10 @@
       {
         "question": "On what basis does the scholar separate permitted from forbidden speech?",
         "options": [
-          "Whether the story is long",
-          "Whether the speaker is famous",
+          "Whether the speaker is a well-known or famous person",
+          "Whether the speech is funny enough to make people laugh",
           "Whether the audience is led to believe something false",
-          "Whether the speech is funny"
+          "Whether the story is told at great length or briefly"
         ],
         "correctIndex": 2,
         "explanation": "Lying involves misleading; a story understood as a story does not mislead.",
@@ -1768,12 +1768,12 @@
       {
         "question": "Which case would the narration condemn even on the scholar's reading?",
         "options": [
-          "Performing a play",
-          "Inventing a false story about a real person and presenting it as true to get laughs",
-          "Telling a clearly marked parable",
-          "Writing a fictional novel"
+          "Telling a clearly marked parable that conveys a moral lesson to all",
+          "Writing a fictional novel that readers know to be a work of fiction",
+          "Inventing a false story about a real person and presenting it as fact",
+          "Performing a play that everyone present understands is not factual"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Presenting falsehood as fact misleads, the very thing the narration targets.",
         "references": [
           "Critical Analysis"
@@ -1782,12 +1782,12 @@
       {
         "question": "What does the narration pronounce on the one who speaks falsehood to make people laugh?",
         "options": [
-          "Woe to him",
-          "A reward for cheering others",
-          "Forgiveness for the joke",
-          "No consequence"
+          "Forgiveness for telling the joke",
+          "A declaration of woe upon him",
+          "No consequence for his speech",
+          "A reward for cheering people up"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "The narration says woe to the one who lies to make people laugh.",
         "references": [
           "Abu Dawud",
@@ -1804,12 +1804,12 @@
       {
         "question": "What does the second verse show about the relationship between kindness and obedience?",
         "options": [
-          "Parents lose all rights",
-          "Kindness may be withdrawn",
-          "Kindness remains owed even where obedience is not",
-          "Obedience is owed in all matters"
+          "Parents lose all of their rights over a grown child",
+          "Obedience is owed to parents in all matters of life",
+          "Kindness may be withdrawn if the parents are unkind",
+          "Kindness remains owed even where obedience is not"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "The person refuses the command but keeps good treatment, so the two are separable.",
         "references": [
           "Quran 17:23-24",
@@ -1819,12 +1819,12 @@
       {
         "question": "Which statement is the best summary of the combined teaching?",
         "options": [
-          "Only mothers are owed respect",
-          "Parents are always to be obeyed",
-          "Parents are to be treated with excellence, but their commands do not override obedience to Allah",
-          "Parents are to be ignored if they disagree"
+          "Only mothers are owed respect, while fathers are owed no respect at all",
+          "Parents are to be ignored whenever they disagree with their own children",
+          "Parents are always to be obeyed in every single matter without any limit",
+          "Parents deserve excellent treatment, yet never override obedience to Allah"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "The verses together give a high standard of treatment with a limit on obedience.",
         "references": [
           "Critical Analysis"
@@ -1833,12 +1833,12 @@
       {
         "question": "Which minimal expression of annoyance does the Quran forbid toward parents?",
         "options": [
-          "Living in a separate home",
-          "Saying 'uff' to them",
-          "Asking them for an explanation",
-          "Disagreeing with them respectfully"
+          "Disagreeing with them respectfully",
+          "Asking them for a clear explanation",
+          "Saying even 'uff' to either of them",
+          "Living apart in a house of his own"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "Verse 17:23 forbids even saying 'uff' to parents and commands speaking to them with honor.",
         "references": [
           "Quran 17:23-24"
@@ -1854,12 +1854,12 @@
       {
         "question": "How many separate weaknesses does the critic identify in the speaker's argument?",
         "options": [
+          "None, since the critic accepts the whole of the argument",
           "Two: a questionable source and an overreaching conclusion",
-          "Three: the source, the speaker and the audience",
-          "One: the source only",
-          "None"
+          "One: the weak source and nothing else in the argument",
+          "Three: the source, the speaker and the audience of it"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "The critic points to the doubtful report and to the jump from 'greater' to 'only'.",
         "references": [
           "Hadith Sciences"
@@ -1868,12 +1868,12 @@
       {
         "question": "Why does the critic's last point matter?",
         "options": [
-          "It rejects all striving",
-          "It proves the report is authentic",
-          "Calling one kind of striving greater does not erase the reality of other kinds",
-          "It shows that self-struggle is unimportant"
+          "Calling one kind of striving greater does not erase other kinds",
+          "It proves that the report in question is authentic after all",
+          "It shows that struggle against the self is unimportant for all",
+          "It rejects every form of striving, including that of the self"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "A comparative term ('greater') presupposes that the other thing exists and still counts.",
         "references": [
           "Critical Analysis"
@@ -1882,12 +1882,12 @@
       {
         "question": "In the saying discussed, which struggle is called the 'greater' one?",
         "options": [
-          "The struggle in battle",
-          "The struggle for knowledge",
+          "The struggle on the battlefield",
           "The struggle against the self",
-          "The struggle for wealth"
+          "The struggle to seek knowledge",
+          "The struggle for gaining wealth"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "The saying calls the struggle against one's own self the greater jihad, though its chain is considered weak.",
         "references": [
           "Hadith Sciences"
@@ -1903,12 +1903,12 @@
       {
         "question": "The listener's argument is mostly based on:",
         "options": [
-          "Majority opinion",
-          "Reading the verse together with other relevant verses",
-          "Ignoring the verse",
-          "Personal experience"
+          "Relying on the majority opinion of the scholars of his time",
+          "Relying on the personal experience of wealthy people he knew",
+          "Reading the verse together with other relevant Quranic verses",
+          "Setting the verse aside and trusting only in his own opinion"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "He balances the 'trial' verse against others that treat wealth positively.",
         "references": [
           "Quran 8:28",
@@ -1919,12 +1919,12 @@
       {
         "question": "What does 'trial' suggest if the listener is correct?",
         "options": [
-          "Wealth is a sign of divine anger",
-          "Wealth cannot be earned",
-          "Wealth is forbidden",
-          "Wealth creates a situation that reveals and tests a person's conduct"
+          "Wealth creates a situation that tests and reveals one's conduct",
+          "Wealth is forbidden to the believers who wish to be truly pious",
+          "Wealth cannot be earned by lawful means in an entirely honest way",
+          "Wealth is a sure sign of divine anger toward the one who owns it"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "A test reveals how a person behaves; it does not make the thing tested evil.",
         "references": [
           "Critical Analysis"
@@ -1933,12 +1933,12 @@
       {
         "question": "According to Quran 8:28, what are wealth and children described as?",
         "options": [
-          "A guaranteed reward",
-          "A curse",
-          "A trial",
-          "A proof of piety"
+          "A trial and a test for you",
+          "A proof that you are pious",
+          "A curse that is upon you",
+          "A guaranteed reward for you"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "The verse describes wealth and children as a trial (fitnah), a test of conduct.",
         "references": [
           "Quran 8:28"
@@ -1954,12 +1954,12 @@
       {
         "question": "What is the strongest inference from the Prophet's reaction?",
         "options": [
-          "Literal readings are always preferred",
-          "The prayer time is not important",
-          "Both groups were equally correct in every case",
-          "Reasoned and sincere interpretations of the same text could be tolerated"
+          "Literal readings are always to be preferred over every other reading",
+          "Reasoned, sincere interpretations of the same text could be tolerated",
+          "The prayer time is not so important when there is a mission to be done",
+          "Both groups were equally correct in each and every case of this kind"
         ],
-        "correctIndex": 3,
+        "correctIndex": 1,
         "explanation": "Silence toward both shows tolerance of sincere interpretive differences, without claiming that both were identical in merit.",
         "references": [
           "Bukhari",
@@ -1969,12 +1969,12 @@
       {
         "question": "Which claim goes beyond what the account supports?",
         "options": [
-          "That any interpretation is acceptable regardless of reasoning or sincerity",
-          "That sincere interpretations may differ",
-          "That the Prophet did not rebuke them",
-          "That the companions were guided by the text"
+          "That the Prophet chose not to rebuke either of the two groups of his men",
+          "That any interpretation is acceptable regardless of reason or sincerity",
+          "That sincere and reasoned interpretations may differ from one another",
+          "That the companions were guided by the words of the Prophet's own text"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "The account concerns sincere, reasoned views by people who knew the context; it does not give a license for arbitrary interpretation.",
         "references": [
           "Critical Analysis"
@@ -1983,12 +1983,12 @@
       {
         "question": "Which prayer was the instruction about in the account of Banu Qurayza?",
         "options": [
+          "Asr",
           "Fajr",
-          "Maghrib",
           "Isha",
-          "Asr"
+          "Zuhr"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "The Prophet told them not to pray Asr except at Banu Qurayza.",
         "references": [
           "Bukhari",
@@ -2005,12 +2005,12 @@
       {
         "question": "Which is the strongest criticism of the teacher's conclusion?",
         "options": [
-          "It praises ease",
-          "It relies on a verse about hearts",
-          "It treats a statement about ease of memorization as if it ranked memorization above reflection",
-          "It mentions memorization"
+          "It praises ease as a general feature of the whole of the Quran",
+          "It treats ease of memorization as if it ranked above reflection",
+          "It mentions memorization as a very important part of the study",
+          "It relies on a verse about locks upon the hearts of the people"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "Saying that something is easy to do does not say that it is the highest aim; other verses directly call for reflection.",
         "references": [
           "Quran 54:17",
@@ -2020,9 +2020,9 @@
       {
         "question": "Which educational approach best respects both sets of verses?",
         "options": [
-          "Reflection only without recitation",
-          "Neither, until a person is an expert",
-          "Memorization only",
+          "Neither of the two, until a person becomes an expert in it",
+          "Memorization only, with no study of any of its real meanings",
+          "Reflection only, without reciting a single part of the Quran",
           "Memorization accompanied by study of meaning and reflection"
         ],
         "correctIndex": 3,
@@ -2034,12 +2034,12 @@
       {
         "question": "What does Quran 47:24 criticize, according to the colleague's reading?",
         "options": [
-          "Teaching children",
-          "Reciting aloud",
-          "Memorizing the Quran",
-          "Reading without pondering"
+          "Reciting the Quran aloud",
+          "Reading without pondering",
+          "Memorizing the whole Quran",
+          "Teaching children the Quran"
         ],
-        "correctIndex": 3,
+        "correctIndex": 1,
         "explanation": "The verse asks whether they do not reflect on the Quran or whether there are locks on their hearts.",
         "references": [
           "Quran 47:24"
@@ -2055,10 +2055,10 @@
       {
         "question": "What reasoning error does the scholar identify?",
         "options": [
-          "Misunderstanding the word 'reconcile'",
-          "Assuming people disagree",
+          "Using too many texts to support a single conclusion about lying here",
+          "Assuming that people always disagree with each other about everything",
           "Generalizing from a narrow, specified exception to a universal rule",
-          "Using too many texts"
+          "Misunderstanding what the word 'reconcile' really means in the Arabic"
         ],
         "correctIndex": 2,
         "explanation": "An exception tied to a defined situation does not become a rule for all situations in which a good result is wanted.",
@@ -2070,12 +2070,12 @@
       {
         "question": "Which action is closest to what the narration describes, as the scholar reads it?",
         "options": [
-          "Denying a debt to avoid conflict",
+          "Making false promises in order to end an argument between people",
+          "Denying a debt that one really owes in order to avoid any conflict",
           "Inventing a false accusation against one party to unite the other",
-          "Telling each of two quarreling people the sincere good things the other said about him",
-          "Making false promises to end an argument"
+          "Telling each quarreling person the good things the other said of him"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "Conveying real good between people is what the wording indicates; inventing falsehoods is a different matter.",
         "references": [
           "Critical Analysis"
@@ -2084,10 +2084,10 @@
       {
         "question": "What does the scholar say the narration's wording concerns?",
         "options": [
-          "Hiding the truth from everyone",
-          "Making false promises",
+          "Making false promises to settle disputes",
+          "Inventing false accusations for peace",
           "Emphasizing and passing on what is good",
-          "Inventing accusations for peace"
+          "Hiding the whole truth from everyone"
         ],
         "correctIndex": 2,
         "explanation": "The narration permits conveying good between quarreling people, not general lying.",
@@ -2106,12 +2106,12 @@
       {
         "question": "How does the scholar remove the apparent contradiction?",
         "options": [
-          "By rejecting one of the texts",
-          "By ignoring the context",
-          "By identifying two different meanings of the same term",
-          "By claiming that envy is always good"
+          "By rejecting one of the two texts as being unreliable",
+          "By claiming that envy is always a good thing in all cases",
+          "By ignoring the context in which both texts were said",
+          "By identifying two different meanings of the same term"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "The contradiction depends on a single meaning of the word; with two meanings the texts are consistent.",
         "references": [
           "Bukhari",
@@ -2121,10 +2121,10 @@
       {
         "question": "Which attitude fits the permitted sense of the word?",
         "options": [
-          "Wishing to be as generous with wealth as another person, without wishing him any loss",
-          "Spreading rumors about a colleague",
-          "Wishing that a rival's business fails",
-          "Resenting a neighbor's good fortune"
+          "Wishing to be as generous as another without wishing him loss",
+          "Resenting a neighbor for the good fortune that Allah gave him",
+          "Wishing that a rival's business fails and he loses his wealth",
+          "Spreading rumors about a colleague to damage his reputation"
         ],
         "correctIndex": 0,
         "explanation": "The permitted sense is aspiration to a good quality without harm to its owner.",
@@ -2135,10 +2135,10 @@
       {
         "question": "Which two people does the narration say may be the object of this kind of 'envy'?",
         "options": [
-          "A scholar and a poet",
-          "One given wealth who spends it in truth and one given wisdom who judges by it and teaches it",
-          "A merchant and a traveler",
-          "A ruler and a soldier"
+          "A merchant and a traveler who go together on a long journey",
+          "A wealthy giver who spends rightly and a wise teacher of wisdom",
+          "A scholar and a poet who compete in public gatherings of people",
+          "A ruler and a soldier who serve the community in a time of war"
         ],
         "correctIndex": 1,
         "explanation": "The narration names the generous spender of wealth and the person who applies and teaches wisdom.",
@@ -2157,12 +2157,12 @@
       {
         "question": "What does the student's analysis assume about the purpose of writing?",
         "options": [
-          "It is meant for lenders only",
-          "It is optional in all cases",
-          "It is intended to insult the debtor",
-          "It protects both parties from error and dispute, not only against dishonesty"
+          "It is intended to insult the debtor and to show him a lack of trust",
+          "It is optional in all cases, whatever the amount and term involved",
+          "It protects both parties from error and dispute, not just dishonesty",
+          "It is meant for lenders only, to protect them from losing their money"
         ],
-        "correctIndex": 3,
+        "correctIndex": 2,
         "explanation": "Records help prevent forgetfulness and disagreement, so writing is not necessarily a sign of distrust.",
         "references": [
           "Quran 2:282",
@@ -2172,10 +2172,10 @@
       {
         "question": "Which is the best counter to the man's claim that a written record damages trust?",
         "options": [
-          "Records are expensive",
-          "Handshakes are illegal",
-          "Clear records can preserve relationships by avoiding disputes over memory",
-          "Trust is unimportant"
+          "Handshakes are illegal in any matter involving a debt in Islamic law",
+          "Records are too expensive to make and to keep for the average person",
+          "Clear records can preserve relationships by avoiding memory disputes",
+          "Trust is unimportant whenever the amount of money involved is large"
         ],
         "correctIndex": 2,
         "explanation": "Disagreements over what was agreed often harm relationships more than a written record does.",
@@ -2187,9 +2187,9 @@
         "question": "Which verse is the longest in the Quran, as the passage describes?",
         "options": [
           "Quran 2:282",
-          "Quran 2:255",
+          "Quran 24:35",
           "Quran 2:285",
-          "Quran 24:35"
+          "Quran 2:255"
         ],
         "correctIndex": 0,
         "explanation": "Verse 2:282, the verse of debt, is the longest verse in the Quran.",
@@ -2207,12 +2207,12 @@
       {
         "question": "The second thinker's solution depends on:",
         "options": [
-          "Recognizing that the two statements refer to different groups and different matters",
-          "Claiming that majorities are always right",
-          "Ignoring the grading of the report",
-          "Rejecting both statements"
+          "Claiming that majorities are always right in matters of religion",
+          "Rejecting both statements as being unreliable and unusable here",
+          "Seeing that the two statements concern different groups and matters",
+          "Ignoring the fact that the report was graded variously by scholars"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Different scope removes the contradiction: general population versus the community's agreement on religious matters.",
         "references": [
           "Quran 6:116",
@@ -2223,12 +2223,12 @@
       {
         "question": "Which weakness should a careful reader note about using the second statement?",
         "options": [
-          "It is addressed to scholars only",
-          "It is too short",
-          "It has no meaning",
-          "Its chains have been graded variously, so its strength as evidence needs to be established"
+          "Its chains are graded variously, so its strength must be established",
+          "It has no meaning that can be understood by a careful reader of it",
+          "It is addressed to scholars only and not to the common people at large",
+          "It is too short to be used as evidence in a serious legal question"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "Since scholars differ in grading the chains, one cannot assume the report is as strong as a clear verse.",
         "references": [
           "Hadith Sciences"
@@ -2237,10 +2237,10 @@
       {
         "question": "According to Quran 6:116, what do most people on earth follow?",
         "options": [
-          "Scholarly consensus",
+          "Only clear evidence and proof",
           "Only assumption and conjecture",
-          "Revealed scripture",
-          "Clear evidence"
+          "Only the revealed scripture",
+          "Only the scholarly consensus"
         ],
         "correctIndex": 1,
         "explanation": "The verse states that they follow nothing but assumption and only guess.",
@@ -2258,12 +2258,12 @@
       {
         "question": "What does the reader's interpretation preserve that the manager's loses?",
         "options": [
-          "The idea that mistakes do not matter",
-          "The role of the companions",
-          "The claim that the Bedouin was right",
-          "The fact that correction did happen, but in a wiser way and at a better time"
+          "The role of the companions who rose up quickly to stop him doing it",
+          "The idea that mistakes do not matter if a person is ignorant of rules",
+          "The fact that correction did happen, but wisely and at a better time",
+          "The claim that the Bedouin was right to act as he did in the mosque"
         ],
-        "correctIndex": 3,
+        "correctIndex": 2,
         "explanation": "The story contains correction; the lesson is about method and timing, not abandoning correction.",
         "references": [
           "Bukhari"
@@ -2272,12 +2272,12 @@
       {
         "question": "Which factor does the story give as relevant to how to correct someone?",
         "options": [
-          "Whether the leader is angry",
-          "Whether the person acts out of ignorance and whether interruption would cause more harm",
-          "Whether the person is wealthy",
-          "Whether others are watching"
+          "Whether the person who is doing wrong happens to be wealthy or poor",
+          "Whether other people are watching the person who is doing the wrong",
+          "Whether the leader is feeling angry at the very time of the wrong",
+          "Whether the person is ignorant and whether interrupting causes harm"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "The Bedouin's ignorance and the greater harm of stopping him mid-act shaped the response.",
         "references": [
           "Critical Analysis"
@@ -2286,10 +2286,10 @@
       {
         "question": "After the Bedouin finished, what did the Prophet order to be done?",
         "options": [
-          "The mosque to be closed for a day",
+          "The floor to be dug up and the soil removed",
           "A bucket of water to be poured over the spot",
-          "The floor to be dug up",
-          "The man to be banned from the mosque"
+          "The man to be banned from entering the mosque",
+          "The mosque to be closed for the rest of the day"
         ],
         "correctIndex": 1,
         "explanation": "The Prophet ordered water poured over the place and then gently taught the man.",
@@ -2307,12 +2307,12 @@
       {
         "question": "Which error is present in the first reader's argument?",
         "options": [
-          "Quoting the narration at all",
-          "Assuming that order of mention indicates rank and that 'half' is literal",
-          "Treating cleanliness as a topic",
-          "Ignoring the heart"
+          "Ignoring the heart as a place in which purity is also required",
+          "Treating cleanliness as a topic that belongs to religion at all",
+          "Quoting the narration at all as a source of religious teaching",
+          "Assuming order of mention shows rank and that 'half' is literal"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Both order and number are read in a rigid way that the wording does not require.",
         "references": [
           "Muslim"
@@ -2321,12 +2321,12 @@
       {
         "question": "If purity includes the heart, what would follow?",
         "options": [
-          "Physical cleanliness is unimportant",
-          "Moral conduct and inner sincerity are part of what the narration praises",
-          "Only ritual washing counts",
-          "Faith has two exact parts"
+          "Only ritual washing counts as purity in the sense of the narration",
+          "Faith has two exact parts, and these are of equal numerical size",
+          "Physical cleanliness is unimportant compared with the heart alone",
+          "Moral conduct and sincerity are part of what the narration praises"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "A broader reading brings inner and moral purification within the narration's scope.",
         "references": [
           "Critical Analysis"
@@ -2335,12 +2335,12 @@
       {
         "question": "Which two kinds of purification do scholars include in the narration about purity?",
         "options": [
-          "Prayer and charity",
-          "Silence and seclusion",
+          "Washing the body and fasting throughout the month",
           "Physical cleanliness and purification of the heart",
-          "Washing and fasting"
+          "Silence and seclusion from the rest of the people",
+          "Prayer in the mosque and charity to the needy poor"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "The broader reading includes purifying the body and the heart from sin and arrogance.",
         "references": [
           "Muslim"
@@ -2356,12 +2356,12 @@
       {
         "question": "What does the scholar use to answer the cynic?",
         "options": [
-          "The amount spent",
-          "The status of the family",
-          "The place of spending",
-          "The condition of intention and the limit of real responsibility"
+          "The place where the spending of the man is actually done",
+          "The condition of intention and the limit of responsibility",
+          "The social status of the family who receive all the spending",
+          "The total amount of money that the man spends on his family"
         ],
-        "correctIndex": 3,
+        "correctIndex": 1,
         "explanation": "The narration's phrase about seeking reward, together with the nature of the spending, limits what counts.",
         "references": [
           "Bukhari",
@@ -2371,12 +2371,12 @@
       {
         "question": "Which spending would NOT be covered by the narration as the scholar reads it?",
         "options": [
-          "Lavish spending on show that neglects a family member in need",
-          "Providing food for the household",
-          "Paying for a child's school fees",
-          "Paying medical costs for a parent"
+          "Providing food for the whole household from lawful earnings",
+          "Paying for a child's school fees out of his lawful earnings",
+          "Paying medical costs for a sick parent who badly needs them",
+          "Lavish spending on show that neglects a family member in need"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Showy spending that neglects real needs lacks both the intention and the responsibility the narration involves.",
         "references": [
           "Critical Analysis"
@@ -2385,12 +2385,12 @@
       {
         "question": "What condition does the narration attach to family spending being counted as charity?",
         "options": [
-          "Seeking Allah's reward",
+          "Announcing the spending to other people",
+          "Spending while seeking Allah's reward",
           "Spending a fixed percentage of income",
-          "Announcing the spending",
-          "Spending only on essentials"
+          "Spending only on bare essentials of life"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "The narration says the spending is charity when it is done seeking Allah's reward.",
         "references": [
           "Bukhari",
@@ -2407,10 +2407,10 @@
       {
         "question": "What does the second man's reading identify as the key difference?",
         "options": [
-          "Between belief and disbelief",
-          "Between invitation, which can be refused, and compulsion, which cannot",
-          "Between Satan and angels",
-          "Between past and future"
+          "Between Satan and the angels in their power over human beings",
+          "Between invitation, which may be refused, and forced compulsion",
+          "Between past events and future events on the Day of Reckoning",
+          "Between belief and disbelief in the unseen world on that Day"
         ],
         "correctIndex": 1,
         "explanation": "If Satan can only invite, then the decision to follow remains the person's.",
@@ -2421,12 +2421,12 @@
       {
         "question": "Which statement would be a mistaken conclusion from the passage?",
         "options": [
-          "A person who answers temptation is responsible for the response",
-          "Satan lacks power to force people",
-          "People should not use Satan as an excuse",
-          "Since Satan tempts, a person cannot be held accountable"
+          "Since Satan tempts, a person cannot be held accountable",
+          "A person who answers a temptation is responsible for it",
+          "Satan lacks the power to force people into wrongdoing",
+          "People should not use Satan as an excuse for their sins"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "The passage is about the lack of compulsion, so accountability remains.",
         "references": [
           "Critical Analysis"
@@ -2435,12 +2435,12 @@
       {
         "question": "In which Surah does Satan address his followers on the Day of Judgment, as cited in the passage?",
         "options": [
-          "Surah Yusuf",
+          "Surah Yaseen",
+          "Surah Maryam",
           "Surah Luqman",
-          "Surah Ibrahim",
-          "Surah Maryam"
+          "Surah Ibrahim"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "Satan's speech disowning authority over his followers appears in Surah Ibrahim (14:22).",
         "references": [
           "Quran 14:22"
@@ -2456,12 +2456,12 @@
       {
         "question": "What does the full narration do to the meaning of the first sentence?",
         "options": [
-          "It makes the sentence about tribes",
-          "It redefines 'help' as preventing wrongdoing instead of backing the person unconditionally",
-          "It limits the first sentence to the oppressed",
-          "It cancels the first sentence"
+          "It limits the first sentence to the specific case of the oppressed",
+          "It cancels the first sentence and then replaces it with a new rule",
+          "It redefines help as stopping wrongdoing, not unconditional backing",
+          "It makes the first sentence about tribes and not about individuals"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "The explanation turns an apparently partisan statement into a call to prevent injustice.",
         "references": [
           "Bukhari"
@@ -2470,12 +2470,12 @@
       {
         "question": "What reasoning flaw does the speaker commit?",
         "options": [
-          "Mentioning groups",
-          "Calling people brothers",
-          "Quoting selectively so that the meaning differs from the complete text",
-          "Using a narration"
+          "Using a narration to make a point about helping other people here",
+          "Calling people brothers in a way that is meant to divide them all",
+          "Mentioning groups of people in a discussion about disputes at all",
+          "Quoting selectively so that the meaning differs from the full text"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "Omitting the explanation reverses the narration's point.",
         "references": [
           "Critical Analysis"
@@ -2484,10 +2484,10 @@
       {
         "question": "Which conclusion follows from the full narration about helping the oppressor?",
         "options": [
-          "Only the oppressed deserve help",
+          "Only the oppressed deserve help from other believers at all",
           "Loyalty to a brother includes stopping him from wrongdoing",
-          "Oppressors should be abandoned",
-          "One should always side with one's own group"
+          "Oppressors should be abandoned by all of their brothers",
+          "One should always side with one's own group in any dispute"
         ],
         "correctIndex": 1,
         "explanation": "The Prophet defined helping the oppressor as restraining him from oppression.",
@@ -2505,12 +2505,12 @@
       {
         "question": "What does the traditionalist's reading depend on?",
         "options": [
-          "The idea of revelation",
-          "The tone of the verse",
-          "The word 'fathers'",
-          "The qualifying phrase about ancestors who understood nothing and were not guided"
+          "The phrase about ancestors who understood nothing and were unguided",
+          "The harsh tone of the verse toward those who follow their fathers",
+          "The word 'fathers' used by the verse when it describes the people",
+          "The very idea of revelation as a source of guidance for the people"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "The condemnation is tied to a condition: following those who lack knowledge and guidance.",
         "references": [
           "Quran 2:170"
@@ -2519,12 +2519,12 @@
       {
         "question": "Which weakness remains in the traditionalist's position?",
         "options": [
-          "It values tradition",
-          "It cites the verse",
-          "The verse does not by itself say how to tell whether predecessors were guided",
-          "It mentions fathers"
+          "It values tradition more highly than the revelation itself",
+          "The verse does not say how to tell if predecessors were guided",
+          "It cites the verse without referring to other relevant verses",
+          "It mentions fathers when it describes the people in question"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "The traditionalist still needs a way to judge which traditions are guided; the verse gives a warning, not a method.",
         "references": [
           "Critical Analysis"
@@ -2533,10 +2533,10 @@
       {
         "question": "What did those criticized in the verse say when told to follow what Allah revealed?",
         "options": [
-          "They said they would follow what they found their fathers doing",
-          "They said they would wait for a sign",
-          "They said they would follow the leader",
-          "They said they needed more evidence"
+          "They said they would follow what their fathers had been doing",
+          "They said they would follow the leader of their own tribe only",
+          "They said they would wait for a clear sign from their own Lord",
+          "They said they needed more evidence before they would ever act"
         ],
         "correctIndex": 0,
         "explanation": "The verse records their reply that they would follow the ways of their fathers.",
@@ -2554,12 +2554,12 @@
       {
         "question": "What assumption does the ascetic make?",
         "options": [
+          "That the Prophet slept during a good part of every night",
           "That devotion is measured by the quantity of self-denial",
-          "That fasting is a duty",
-          "That the Prophet slept",
-          "That marriage is permitted"
+          "That marriage is a permitted act for all of the believers",
+          "That fasting is a duty that is obligatory on every day"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "His argument works only if more deprivation means more devotion, which the Prophet's reply challenges.",
         "references": [
           "Bukhari",
@@ -2569,12 +2569,12 @@
       {
         "question": "Which point most strongly supports the scholar's reading?",
         "options": [
-          "He mentioned marriage",
-          "He spoke to three men",
-          "The Prophet cited his own greater consciousness of Allah alongside his balanced practice",
-          "He was asked a question"
+          "He spoke to three men who came to ask about his worship in the house",
+          "He mentioned marriage as one of the matters of his practice in life",
+          "He was asked a question by three men about his private worship at home",
+          "The Prophet cited his greater awareness of Allah and balanced practice"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "Claiming the highest consciousness while living in balance shows that balance does not imply lower devotion.",
         "references": [
           "Critical Analysis"
@@ -2583,12 +2583,12 @@
       {
         "question": "Which practice did the Prophet say he followed, contrary to the third man's resolve?",
         "options": [
-          "He prayed all night without sleeping",
-          "He fasted every single day",
-          "He avoided marriage",
-          "He married women"
+          "He married and had a household",
+          "He avoided marriage altogether",
+          "He prayed through every night",
+          "He fasted on every single day"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "The Prophet said he fasted and broke his fast, prayed and slept, and married women.",
         "references": [
           "Bukhari",
@@ -2605,12 +2605,12 @@
       {
         "question": "On what basis does the scholar reconcile the two narrations?",
         "options": [
-          "The difference between exaggerated, insincere praise and truthful, measured praise",
-          "The place where praise is given",
-          "The age of the person praised",
-          "The number of listeners"
+          "The age of the person who is the object of the praise given",
+          "The difference between insincere praise and truthful praise",
+          "The place where the praise is given to the person praised",
+          "The number of people who happen to be listening to the praise"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "The quality and effect of the praise, not praise as such, is what the first narration warns about.",
         "references": [
           "Muslim",
@@ -2620,10 +2620,10 @@
       {
         "question": "What risk would the first narration address?",
         "options": [
-          "That praise is too quiet",
-          "That the person is surprised",
-          "That the person is embarrassed",
-          "That the praised person becomes arrogant or the praiser seeks personal benefit"
+          "That the person praised is embarrassed in front of other people",
+          "That the praise is delivered too quietly to be heard by others",
+          "That the person praised is surprised by the praise that he hears",
+          "That the praised person grows arrogant or the praiser seeks gain"
         ],
         "correctIndex": 3,
         "explanation": "Flattery can inflate pride and serve the flatterer's interests.",
@@ -2634,12 +2634,12 @@
       {
         "question": "What does the narration instruct concerning those who flatter?",
         "options": [
-          "To throw dust in their faces",
-          "To reward them generously",
-          "To ignore them silently",
-          "To praise them in return"
+          "To ignore them in total silence",
+          "To praise them in return for it",
+          "To reward them very generously",
+          "To throw dust in their faces"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "The narration warns against flattery, and scholars explain it as a firm rebuke of exaggerated praise.",
         "references": [
           "Muslim"
@@ -2655,12 +2655,12 @@
       {
         "question": "What is the strongest point in the teacher's reply?",
         "options": [
-          "Ibrahim affirms belief in the same breath as asking, so asking and believing coexist",
-          "The question was about the dead",
-          "The verse is short",
-          "Ibrahim was a Prophet"
+          "The verse is short and so it cannot be used as proof in any case",
+          "Ibrahim was a Prophet and so could not have had any doubt at all",
+          "Ibrahim affirms belief while asking, so asking and belief coexist",
+          "The question was about the dead and not about the living people"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "His statement that he believes, together with his request, shows that inquiry can strengthen faith.",
         "references": [
           "Quran 2:260"
@@ -2669,12 +2669,12 @@
       {
         "question": "Which distinction does the passage rely on?",
         "options": [
-          "Prophets versus ordinary people",
-          "Belief that exists versus the peace of heart that comes with deeper certainty",
-          "Life versus death",
-          "Questions versus answers"
+          "Prophets versus ordinary people in the matter of asking questions",
+          "Questions versus answers in the way that teachers use them to teach",
+          "Existing belief versus the heart's peace that comes with certainty",
+          "Life versus death in the way that Allah gives new life to the dead"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "The narrative differentiates the presence of belief from the tranquility of certainty.",
         "references": [
           "Critical Analysis"
@@ -2683,12 +2683,12 @@
       {
         "question": "Who asked Allah to show him how He gives life to the dead?",
         "options": [
-          "Musa",
-          "Isa",
-          "Ibrahim",
-          "Yusuf"
+          "Prophet Isa",
+          "Prophet Musa",
+          "Prophet Yusuf",
+          "Prophet Ibrahim"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "The Quran records Ibrahim's request so that his heart might be at rest.",
         "references": [
           "Quran 2:260"
@@ -2704,10 +2704,10 @@
       {
         "question": "What error does the critic point to?",
         "options": [
-          "Praising contentment",
-          "Mentioning wealth",
-          "Quoting a narration",
-          "Using a teaching about one's own contentment to excuse others' neglect of duty"
+          "Mentioning wealth at all when discussing how people ought to live",
+          "Praising contentment as a quality that every believer should have",
+          "Quoting a narration in order to support an argument about the poor",
+          "Using a teaching on contentment to excuse neglect of others' needs"
         ],
         "correctIndex": 3,
         "explanation": "The narration guides the self; it does not release others from duties toward the needy.",
@@ -2719,10 +2719,10 @@
       {
         "question": "Which situation involves a proper application of the narration?",
         "options": [
-          "An employer denies fair wages for the same reason",
-          "A rich person tells the poor to stop asking for help",
-          "A person of modest means finds peace and gratitude without envying others",
-          "A landlord raises rent saying people should be content"
+          "A landlord raises the rent and says that people should be content",
+          "A rich person tells the poor to stop asking for any help they need",
+          "A person of modest means finds peace and is grateful, not envious",
+          "An employer denies fair wages to his workers for that same reason"
         ],
         "correctIndex": 2,
         "explanation": "It is a self-directed virtue, not a tool to excuse injustice.",
@@ -2733,12 +2733,12 @@
       {
         "question": "According to the narration, what is true wealth?",
         "options": [
-          "Richness of the soul",
-          "Abundance of possessions",
-          "A large family",
-          "Owning land"
+          "A large and growing family",
+          "A richness of the soul itself",
+          "Owning large areas of land",
+          "Abundance of many possessions"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "The narration states that true wealth is richness of the soul, not abundance of goods.",
         "references": [
           "Bukhari",
@@ -2755,12 +2755,12 @@
       {
         "question": "What does the scholar treat as the defining feature of nasiha?",
         "options": [
+          "Harshness in the manner of speaking",
           "Seeking the good of the person advised",
-          "Frequency of criticism",
-          "Maximum publicity",
-          "Harshness"
+          "Maximum publicity for the criticism",
+          "How frequently criticism is offered"
         ],
-        "correctIndex": 0,
+        "correctIndex": 1,
         "explanation": "Advice is sincere when its purpose is benefit, which shapes how and when it is given.",
         "references": [
           "Muslim"
@@ -2769,10 +2769,10 @@
       {
         "question": "Which test best separates nasiha from mere fault-finding?",
         "options": [
-          "Whether the speaker is confident",
-          "Whether the audience is large",
-          "Whether the criticism is long",
-          "Whether the approach is likely to improve the situation or only to shame"
+          "Whether the criticism that is offered is a long one or a short one",
+          "Whether the audience for the criticism is a large one or small one",
+          "Whether the speaker is confident about what he says to the person",
+          "Whether the approach is likely to improve matters or only to shame"
         ],
         "correctIndex": 3,
         "explanation": "Fault-finding aims to expose or shame; nasiha aims at improvement.",
@@ -2783,12 +2783,12 @@
       {
         "question": "According to the narration, what is the religion?",
         "options": [
-          "Pilgrimage",
+          "Fasting during Ramadan",
+          "Charity given in secret",
           "Sincere advice (nasiha)",
-          "Fasting",
-          "Charity"
+          "Pilgrimage to the House"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "The narration states that the religion is sincere advice to Allah, His Book, His Messenger, the leaders and the common people.",
         "references": [
           "Muslim"
@@ -2804,12 +2804,12 @@
       {
         "question": "How does the second person separate suspicion from critical inquiry?",
         "options": [
-          "Suspicion is baseless ill-thinking about people, while inquiry seeks evidence before acting",
-          "There is no difference",
-          "Suspicion is always correct",
-          "Inquiry is forbidden"
+          "Inquiry is forbidden just as much as suspicion is forbidden in it",
+          "Suspicion is always correct when it is about a person's character",
+          "There is no real difference between suspicion and critical inquiry",
+          "Suspicion is baseless ill-thinking, whereas inquiry seeks evidence"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "The verse concerns judgments without grounds; verification is a call to examine evidence.",
         "references": [
           "Quran 49:12",
@@ -2819,10 +2819,10 @@
       {
         "question": "Which behavior is closest to what the verse forbids?",
         "options": [
-          "Examining a contract",
-          "Assuming a colleague is dishonest because of a rumor with no support",
-          "Checking a report before spreading it",
-          "Asking for evidence"
+          "Examining a contract before agreeing to sign it for his client",
+          "Assuming a colleague is dishonest from a rumor with no support",
+          "Asking for some evidence before accepting a serious accusation",
+          "Checking a report carefully before spreading it to other people"
         ],
         "correctIndex": 1,
         "explanation": "A negative judgment without support is the kind of suspicion the verse warns against.",
@@ -2833,12 +2833,12 @@
       {
         "question": "What does Quran 49:6 command when a transgressor brings news?",
         "options": [
-          "Act on it immediately",
           "Verify it before acting on it",
-          "Spread it quickly",
-          "Reject it automatically"
+          "Spread it quickly to others",
+          "Reject it without any checking",
+          "Act on it without any delay"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "The verse tells believers to investigate news from a transgressor so they do not harm people out of ignorance.",
         "references": [
           "Quran 49:6"
@@ -2854,12 +2854,12 @@
       {
         "question": "What does the narration suggest about responsibility?",
         "options": [
-          "A person is accountable for what he passes on, not only for what he invents",
-          "Hearing is a sin",
-          "Only the original author is responsible",
-          "Stories should never be told"
+          "Hearing is a sin in itself, even when one never repeats a thing",
+          "Only the original author of a claim is responsible for it later",
+          "Stories should never be told to others for any reason whatsoever",
+          "A person answers for what he passes on, not only what he invents"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "By treating indiscriminate transmission as a form of lying, it extends responsibility to the transmitter.",
         "references": [
           "Muslim"
@@ -2868,12 +2868,12 @@
       {
         "question": "What does the blogger's defense assume?",
         "options": [
-          "That sources are always honest",
-          "That attributing a claim to others removes responsibility for spreading it",
-          "That stories are interesting",
-          "That readers are careful"
+          "That readers are careful enough to check every story they read",
+          "That stories passed on from other people are always interesting",
+          "That attributing a claim to others removes the duty to verify it",
+          "That the sources on which bloggers rely are always honest ones"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "The defense only works if saying 'they said it' frees one from checking what one spreads.",
         "references": [
           "Critical Analysis"
@@ -2882,12 +2882,12 @@
       {
         "question": "Which practice does the narration about 'narrating everything he hears' imply a person should follow?",
         "options": [
-          "Stay silent about all news",
-          "Repeat everything one hears",
-          "Verify before passing information on",
-          "Pass on only what is popular"
+          "Pass on only what is popular now",
+          "Stay silent about all news forever",
+          "Repeat everything that one hears",
+          "Verify before passing information on"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "Transmitting without checking counts as a kind of lying, so verification is expected.",
         "references": [
           "Muslim"
@@ -2903,12 +2903,12 @@
       {
         "question": "What does the reader say the verse is mainly about?",
         "options": [
-          "The size of deeds",
-          "The measuring of atoms",
-          "The timing of the Hour",
-          "The completeness of accountability, in which nothing is overlooked"
+          "The measuring of atoms and their weights in the physical universe",
+          "The completeness of accountability, in which nothing is overlooked",
+          "The size of deeds in comparison with the whole of one's own life",
+          "The timing of the Hour and the signs that come before it arrives"
         ],
-        "correctIndex": 3,
+        "correctIndex": 1,
         "explanation": "The point is that nothing is lost or missed, whether good or bad.",
         "references": [
           "Quran 99:7-8"
@@ -2917,12 +2917,12 @@
       {
         "question": "What is the skeptic's hidden assumption?",
         "options": [
-          "That atoms exist",
-          "That accountability should depend only on the scale of an act",
-          "That deeds can be good",
-          "That life is long"
+          "That life is long enough for a person to correct all deeds",
+          "That atoms exist as the real building blocks of all things",
+          "That deeds can be good or evil in the sight of their Creator",
+          "That accountability should depend only on the scale of an act"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "His objection assumes that only large acts can matter in accountability, which the verse does not accept.",
         "references": [
           "Critical Analysis"
@@ -2931,12 +2931,12 @@
       {
         "question": "In which Surah are the verses about an atom's weight of good and evil?",
         "options": [
-          "Surah al-Asr",
-          "Surah az-Zalzalah",
           "Surah al-Kawthar",
+          "Surah al-Qari'ah",
+          "Surah az-Zalzalah",
           "Surah al-Ikhlas"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "The verses appear in Surah az-Zalzalah (99:7-8).",
         "references": [
           "Quran 99:7-8"
@@ -2952,12 +2952,12 @@
       {
         "question": "What distinction does the scholar draw?",
         "options": [
-          "Between human beings and angels",
-          "Between honoring the Prophet and attributing to him a status beyond servanthood",
-          "Between the Prophet and other prophets",
-          "Between prayer and praise"
+          "Between the Prophet and the other prophets who lived before him",
+          "Between prayer for the Prophet and praise of the Prophet in speech",
+          "Between human beings and the angels who carry the revelation down",
+          "Between honoring him and ascribing him a status beyond servanthood"
         ],
-        "correctIndex": 1,
+        "correctIndex": 3,
         "explanation": "Honor is preserved, but it is bounded so that it does not become exaggeration.",
         "references": [
           "Bukhari",
@@ -2968,9 +2968,9 @@
         "question": "What fallacy does the speaker commit?",
         "options": [
           "Moving from 'honor has a limit' to 'honor is small'",
-          "Citing the Quran",
-          "Mentioning other communities",
-          "Using a narration"
+          "Citing the Quran as a source for the argument here",
+          "Mentioning other communities as a point of contrast",
+          "Using a narration to support a strong conclusion"
         ],
         "correctIndex": 0,
         "explanation": "A limit on the form of honor does not mean the honor itself is little.",
@@ -2981,12 +2981,12 @@
       {
         "question": "What title does the narration say the Prophet asked people to use for him?",
         "options": [
-          "Equal of the angels",
+          "The master of everything in creation",
+          "Someone equal in rank to the angels",
           "Servant of Allah and His Messenger",
-          "Master of all creation",
-          "A king among men"
+          "A king who stands above other men"
         ],
-        "correctIndex": 1,
+        "correctIndex": 2,
         "explanation": "The Prophet said to call him the servant of Allah and His Messenger, avoiding exaggeration.",
         "references": [
           "Bukhari",
@@ -3003,10 +3003,10 @@
       {
         "question": "Which assumption is necessary for the essayist's argument to be valid?",
         "options": [
-          "That intoxication is the sole operative cause ('illah) recognized by classical jurists",
-          "That social discord is the only negative outcome associated with wine in the Quran",
-          "That individual actions performed in private are exempt from divine legislation",
-          "That a legal ruling ceases to apply whenever its broader wisdom (hikmah) is not visibly realized in a specific scenario"
+          "That intoxication is the sole operative cause ('illah) recognized by classical jurists in the matter of the wine ruling",
+          "That individual actions performed in private are exempt from divine legislation in every case of a prohibition at all",
+          "That social discord is the only negative outcome associated with wine in the Quran, so that nothing else matters at all",
+          "That a legal ruling ceases to apply whenever its broader wisdom (hikmah) is not visibly realized in a specific case"
         ],
         "correctIndex": 3,
         "explanation": "The essayist assumes that the applicability of a prohibition depends on the active presence of its stated wisdom (preventing enmity) rather than its formal legal cause (intoxication).",
@@ -3018,12 +3018,12 @@
       {
         "question": "What is the primary methodological reason jurists tie rulings to the 'illah rather than the hikmah?",
         "options": [
-          "The 'illah is an objective, standardized attribute (wasf mundabit), whereas the hikmah is often subjective and variable across contexts",
-          "The hikmah is considered irrelevant to understanding the divine intent behind legislation",
-          "Jurists prioritize linguistic definitions over all rational objectives",
-          "The Quran only mentions operative causes and never mentions underlying wisdoms"
+          "Jurists prioritize linguistic definitions over all rational objectives of the law itself",
+          "The hikmah is considered irrelevant to understanding the divine intent of legislation",
+          "The 'illah is an objective, standardized attribute, while the hikmah is often variable",
+          "The Quran only ever mentions operative causes and never mentions any underlying wisdoms"
         ],
-        "correctIndex": 0,
+        "correctIndex": 2,
         "explanation": "Jurists require the operative cause to be well-defined and consistent (mundabit) so the law can be applied uniformly, whereas the hikmah fluctuates and cannot provide stable boundaries.",
         "references": [
           "Critical Analysis",
@@ -3033,12 +3033,12 @@
       {
         "question": "In the passage, what is the 'illah (operative cause) of the prohibition of wine?",
         "options": [
-          "Intoxication (iskar)",
-          "Its taste",
-          "Social enmity",
-          "Its cost"
+          "The cost of the drink",
+          "Social enmity and hatred",
+          "The taste of the drink",
+          "Intoxication (iskar)"
         ],
-        "correctIndex": 0,
+        "correctIndex": 3,
         "explanation": "Jurists tie the ruling to intoxication, while enmity and hatred are part of the wisdom (hikmah).",
         "references": [
           "Quran 5:90-91",
@@ -3055,12 +3055,12 @@
       {
         "question": "Which principle forms the core basis of the exegetes' refutation?",
         "options": [
-          "Every Quranic verse must be interpreted as establishing a universal penal code without exceptions",
-          "A historical occasion of revelation provides context but does not restrict the linguistic scope of a general command",
-          "The identity of the original wrongdoer determines the scope of the rule",
-          "Historical occasions of revelation should be dismissed as unverified historical reports"
+          "An occasion of revelation gives context but does not limit the scope of a general command",
+          "Occasions of revelation should be dismissed as historical reports that are unverified",
+          "The identity of the original wrongdoer is what determines the whole scope of the rule",
+          "Every Quranic verse must be read as a universal penal code that admits of no exceptions"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "The hermeneutical rule states that while the occasion of revelation explains why a text was revealed, the general language ('al-sariq wa-l-sariqah') establishes a normative rule extending to all who fit the description.",
         "references": [
           "Quran 5:38",
@@ -3070,12 +3070,12 @@
       {
         "question": "What would logically follow if the interlocutor's hermeneutic were adopted universally across the Quran?",
         "options": [
-          "The distinction between general ('amm) and specific (khass) texts would become permanent law",
-          "The Quran would become universally applicable to all legal jurisdictions",
-          "Most legal and ethical rulings in the Quran would be restricted entirely to the historical figures whose actions prompted the revelation",
-          "Occasions of revelation would become the sole authoritative source of Islamic law"
+          "Most rulings in the Quran would be restricted to figures whose actions prompted them",
+          "The distinction between general and specific texts would become permanent law for us",
+          "Occasions of revelation would become the one sole authoritative source of Islamic law",
+          "The Quran would become universally applicable to all legal jurisdictions on the earth"
         ],
-        "correctIndex": 2,
+        "correctIndex": 0,
         "explanation": "If every text prompted by a historical event were restricted to that event, the vast majority of Quranic legislation would lose general normative authority for subsequent generations.",
         "references": [
           "Critical Analysis"
@@ -3084,12 +3084,12 @@
       {
         "question": "What does the term sabab al-nuzul refer to?",
         "options": [
-          "The order of the Surahs",
-          "The recitation style of a verse",
-          "The abrogation of a verse",
-          "The occasion or circumstance of a revelation"
+          "The order in which the Surahs are arranged",
+          "The occasion or circumstance of a revelation",
+          "The melodic style in which a verse is recited",
+          "The abrogation of one verse by a later one"
         ],
-        "correctIndex": 3,
+        "correctIndex": 1,
         "explanation": "Sabab al-nuzul is the event that prompted a revelation, and it explains context without limiting a general text.",
         "references": [
           "Usul al-Tafsir"
@@ -3105,10 +3105,10 @@
       {
         "question": "Which category error does the polemicist commit in interpreting the command?",
         "options": [
-          "Treating a metaphorical text as a literal command",
-          "Confusing an individual obligation (fard 'ayn) with a communal obligation (fard kifayah)",
-          "Substituting the original linguistic meaning (haqiqah lughawiyyah) for the normative legal meaning established by revelation (haqiqah shar'iyyah)",
-          "Assuming that prayer requires physical movement rather than mental focus"
+          "Assuming that prayer requires physical movement and not merely inner mental focus alone",
+          "Treating a metaphorical text as though it were a literal command that should be applied",
+          "Substituting the original linguistic meaning for the legal meaning set down by revelation",
+          "Confusing an individual obligation (fard 'ayn) with a communal obligation (fard kifayah)"
         ],
         "correctIndex": 2,
         "explanation": "The polemicist ignores the established legal hermeneutic that revelatory vocabulary acquires precise legal definitions that supersede general etymological origins.",
@@ -3120,12 +3120,12 @@
       {
         "question": "Under what condition would a jurist interpret a revelatory term according to its basic linguistic meaning rather than its technical legal meaning?",
         "options": [
-          "Whenever modern lexicons contradict classical dictionaries",
-          "When explicit contextual evidence (qarinah) indicates that the technical legal definition was not intended in that specific passage",
-          "When the verse was revealed in the early Makkan period prior to the migration",
-          "Whenever the linguistic meaning is easier for the general public to practice"
+          "When explicit contextual evidence (qarinah) shows the technical meaning was not intended",
+          "Whenever the linguistic meaning is easier for the general public to practice and follow",
+          "When the verse was revealed in the early Makkan period prior to the migration to Madinah",
+          "Whenever modern lexicons contradict the classical dictionaries on the meaning of a word"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "A term is retained in its technical legal sense unless a contextual indicator (qarinah maniah) shows that the literal linguistic sense was specifically intended.",
         "references": [
           "Critical Analysis",
@@ -3135,12 +3135,12 @@
       {
         "question": "What was the original linguistic meaning of the word 'salah' in Arabic?",
         "options": [
-          "Charity",
           "Supplication or invocation (du'a)",
-          "Fasting",
-          "Pilgrimage"
+          "The fast from dawn until sunset",
+          "The giving of charity to the poor",
+          "The pilgrimage to the Sacred House"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "Linguistically salah meant supplication, and revelation gave it a technical meaning as the ritual prayer.",
         "references": [
           "Usul al-Fiqh"
@@ -3156,12 +3156,12 @@
       {
         "question": "What is the primary epistemic function of the sensory evidence (hearing a sound or smelling an odor) mentioned in the hadith?",
         "options": [
-          "To define the only two valid ways ritual purity can ever be invalidated",
-          "To establish that human perception is infallible in matters of law",
+          "To establish that human perception is infallible in all matters of religious law",
           "To provide verifiable certainty that overturns the prior established state of purity",
-          "To suggest that unseen spiritual corruption cannot affect physical worship"
+          "To define the only two valid ways in which ritual purity can ever be invalidated",
+          "To suggest that unseen spiritual corruption cannot affect physical acts of worship"
         ],
-        "correctIndex": 2,
+        "correctIndex": 1,
         "explanation": "The sensory details serve as benchmarks for conclusive verification, illustrating that an established certainty (purity) can only be displaced by equal certainty, not speculation.",
         "references": [
           "Bukhari",
@@ -3172,12 +3172,12 @@
       {
         "question": "Which underlying assumption causes the worshiper's behavior to conflict with the legal maxim?",
         "options": [
-          "Relying on the hadith's literal wording rather than custom",
           "Treating the mere emergence of doubt as equivalent in weight to decisive proof",
-          "Believing that ritual purity is an unnecessary component of valid prayer",
-          "Assuming that prayer can be repeated indefinitely without consequence"
+          "Assuming that prayer can be repeated indefinitely without any real consequence",
+          "Believing that ritual purity is an unnecessary component of any valid prayer",
+          "Relying on the literal wording of the hadith rather than on established custom"
         ],
-        "correctIndex": 1,
+        "correctIndex": 0,
         "explanation": "The worshiper acts as though an unverified subjective doubt possesses the legal power to dissolve an objectively established baseline state of ritual purity.",
         "references": [
           "Critical Analysis"
@@ -3186,12 +3186,12 @@
       {
         "question": "Which legal maxim is rooted in the principle of istishab?",
         "options": [
-          "Custom is a basis for rulings",
-          "Actions are by intentions",
-          "Hardship brings ease",
-          "Certainty is not removed by doubt"
+          "Custom is a basis for the rulings",
+          "Hardship brings relief and ease",
+          "Certainty is not removed by doubt",
+          "Actions are judged by intentions"
         ],
-        "correctIndex": 3,
+        "correctIndex": 2,
         "explanation": "Istishab presumes a known state continues until conclusive evidence shows otherwise.",
         "references": [
           "Al-Qawa'id al-Fiqhiyyah"
@@ -3207,12 +3207,12 @@
       {
         "question": "What structural difference distinguishes takhsis (specification) from naskh (abrogation)?",
         "options": [
-          "Takhsis requires contradictory chronologies, whereas naskh operates independent of time",
+          "Takhsis requires contradictory chronologies, whereas naskh operates independently of time",
+          "Takhsis applies only to prophetic hadith, while naskh applies exclusively to the Quran",
           "Takhsis permanently invalidates ethical principles in favor of specific legal penalties",
-          "Takhsis limits the application of a general text to a subset, whereas naskh completely terminates the legal validity of the prior text",
-          "Takhsis applies exclusively to prophetic hadith, while naskh applies exclusively to the Quran"
+          "Takhsis limits a general text to a subset, whereas naskh ends an earlier text's validity"
         ],
-        "correctIndex": 2,
+        "correctIndex": 3,
         "explanation": "Takhsis qualifies or restricts the scope of a general text so that both texts remain valid in their appropriate domains, whereas true naskh completely lifts and repeals an earlier legal ruling.",
         "references": [
           "Quran 60:8",
@@ -3223,12 +3223,12 @@
       {
         "question": "Which methodological error does the ideologue commit by declaring immediate abrogation?",
         "options": [
-          "Denying the linguistic validity of universal textual expressions",
-          "Assuming that Surah al-Tawbah was revealed prior to Surah al-Mumtahanah",
-          "Equating normative ethics with judicial rulings",
-          "Resorting to total repeal of a text without demonstrating an irreconcilable contradiction between non-overlapping contexts"
+          "Declaring total repeal of a text without showing any irreconcilable conflict",
+          "Denying the linguistic validity of universal textual expressions in the Quran",
+          "Equating normative ethics with judicial rulings in the study of Quranic text",
+          "Assuming that Surah al-Tawbah was revealed long before Surah al-Mumtahanah"
         ],
-        "correctIndex": 3,
+        "correctIndex": 0,
         "explanation": "Classical hermeneutics dictates that reconciliation (jam') and specification (takhsis) must always be prioritized over abrogation (naskh), which is only accepted when two authentic rulings directly and irreconcilably conflict in the exact same context.",
         "references": [
           "Critical Analysis"
@@ -3237,10 +3237,10 @@
       {
         "question": "According to Quran 60:8, who may believers treat with kindness and justice?",
         "options": [
-          "Those who have not fought them over religion nor expelled them from their homes",
-          "Anyone who has attacked them",
-          "Only their relatives",
-          "Only fellow believers"
+          "Those who have not fought them over religion nor expelled them",
+          "Anyone who has attacked them and driven them from their homes",
+          "Only those who are fellow believers of the very same religion",
+          "Only those who are their relatives by blood or by marriage alone"
         ],
         "correctIndex": 0,
         "explanation": "The verse permits benevolence and equity toward non-Muslims who are not hostile to the believers.",

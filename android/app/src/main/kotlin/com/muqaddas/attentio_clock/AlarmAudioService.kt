@@ -9,12 +9,17 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.database.ContentObserver
 import android.media.AudioAttributes
+import android.media.AudioManager
 import android.media.MediaPlayer
 import android.net.Uri
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.IBinder
 import android.os.PowerManager
+import android.provider.Settings
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import java.io.File
@@ -36,6 +41,11 @@ class AlarmAudioService : Service() {
         private const val CHANNEL_ID = "attentio_native_alarm"
         private const val CHANNEL_NAME = "AttentioClock Alarm Audio"
         private const val NOTIFICATION_ID = 739999
+
+        // True while an alarm is ringing. MainActivity uses this to ignore
+        // the hardware volume buttons so the alarm cannot be turned down.
+        @Volatile
+        var isRinging = false
     }
 
     private var mediaPlayer: MediaPlayer? = null
@@ -48,6 +58,21 @@ class AlarmAudioService : Service() {
     private var currentCustomSoundPath: String? = null
 
     private var isMuted = false
+
+    // ---- Alarm volume lock ----
+    private var audioManager: AudioManager? = null
+    private var originalAlarmVolume = -1
+    private var volumeLockActive = false
+    private val volumeHandler = Handler(Looper.getMainLooper())
+    private var volumeObserver: ContentObserver? = null
+
+    private val volumeCheck = object : Runnable {
+        override fun run() {
+            if (!volumeLockActive) return
+            enforceMaxAlarmVolume()
+            volumeHandler.postDelayed(this, 400)
+        }
+    }
 
     override fun onCreate() {
         super.onCreate()
@@ -116,6 +141,7 @@ class AlarmAudioService : Service() {
             }
 
             acquireWakeLock()
+            startVolumeLock()
             playAlarmSound()
 
         } catch (error: Exception) {
@@ -312,6 +338,7 @@ class AlarmAudioService : Service() {
     }
 
     private fun stopAlarm() {
+        stopVolumeLock()
         releaseMediaPlayer()
         releaseWakeLock()
 
@@ -337,6 +364,89 @@ class AlarmAudioService : Service() {
         }
 
         stopSelf()
+    }
+
+    // Sets the ALARM volume to maximum and keeps it there while ringing.
+    private fun startVolumeLock() {
+        try {
+            val manager = audioManager
+                ?: (getSystemService(Context.AUDIO_SERVICE) as AudioManager)
+                    .also { audioManager = it }
+
+            if (originalAlarmVolume < 0) {
+                originalAlarmVolume =
+                    manager.getStreamVolume(AudioManager.STREAM_ALARM)
+            }
+
+            volumeLockActive = true
+            isRinging = true
+            enforceMaxAlarmVolume()
+
+            if (volumeObserver == null) {
+                val observer = object : ContentObserver(volumeHandler) {
+                    override fun onChange(selfChange: Boolean) {
+                        enforceMaxAlarmVolume()
+                    }
+                }
+
+                contentResolver.registerContentObserver(
+                    Settings.System.CONTENT_URI,
+                    true,
+                    observer
+                )
+                volumeObserver = observer
+            }
+
+            // Backup check, because some phones do not notify observers.
+            volumeHandler.removeCallbacks(volumeCheck)
+            volumeHandler.postDelayed(volumeCheck, 400)
+
+            Log.d(TAG, "Alarm volume locked at maximum")
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not lock alarm volume", error)
+        }
+    }
+
+    private fun enforceMaxAlarmVolume() {
+        if (!volumeLockActive) return
+
+        try {
+            val manager = audioManager ?: return
+            val max = manager.getStreamMaxVolume(AudioManager.STREAM_ALARM)
+
+            if (manager.getStreamVolume(AudioManager.STREAM_ALARM) < max) {
+                manager.setStreamVolume(AudioManager.STREAM_ALARM, max, 0)
+            }
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not raise alarm volume", error)
+        }
+    }
+
+    // Unlocks the volume and gives the user their own alarm volume back.
+    private fun stopVolumeLock() {
+        volumeLockActive = false
+        isRinging = false
+
+        volumeHandler.removeCallbacks(volumeCheck)
+
+        try {
+            volumeObserver?.let { contentResolver.unregisterContentObserver(it) }
+        } catch (_: Exception) {
+        }
+        volumeObserver = null
+
+        try {
+            if (originalAlarmVolume >= 0) {
+                audioManager?.setStreamVolume(
+                    AudioManager.STREAM_ALARM,
+                    originalAlarmVolume,
+                    0
+                )
+            }
+        } catch (_: Exception) {
+        }
+
+        originalAlarmVolume = -1
     }
 
     private fun releaseMediaPlayer() {
@@ -448,7 +558,42 @@ class AlarmAudioService : Service() {
             .build()
     }
 
+    // The user swiped the app away from recent apps while the alarm rings:
+    // make the sound loud again and bring the ringing screen back.
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        super.onTaskRemoved(rootIntent)
+
+        if (!isRinging) return
+
+        Log.w(TAG, "App was closed while the alarm was ringing")
+        AlarmDiag.log(this, "App closed while ringing: alarm restored")
+
+        try {
+            resumeAlarm()
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not resume alarm after task removal", error)
+        }
+
+        try {
+            val reopen = Intent(this, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                        Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                        Intent.FLAG_ACTIVITY_SINGLE_TOP
+                putExtra("nativeAlarmId", currentAlarmId)
+                putExtra("nativeSoundId", currentSoundId)
+                putExtra("nativeCustomSoundPath", currentCustomSoundPath)
+                putExtra("nativeOccurrenceKey", currentOccurrenceKey)
+                putExtra("nativeTriggerAtMillis", currentTriggerAtMillis)
+            }
+
+            startActivity(reopen)
+        } catch (error: Exception) {
+            Log.e(TAG, "Could not reopen ringing screen", error)
+        }
+    }
+
     override fun onDestroy() {
+        stopVolumeLock()
         releaseMediaPlayer()
         releaseWakeLock()
         super.onDestroy()

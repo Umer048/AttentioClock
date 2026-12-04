@@ -34,7 +34,8 @@ class QuizScreen extends StatefulWidget {
   State<QuizScreen> createState() => _QuizScreenState();
 }
 
-class _QuizScreenState extends State<QuizScreen> {
+class _QuizScreenState extends State<QuizScreen>
+    with WidgetsBindingObserver {
   static const int _questionsPerPassage = 3;
   static const int _questionTimeLimit = 60;
 
@@ -62,6 +63,8 @@ class _QuizScreenState extends State<QuizScreen> {
   @override
   void initState() {
     super.initState();
+
+    WidgetsBinding.instance.addObserver(this);
 
     _activePassage = widget.passage;
 
@@ -307,14 +310,37 @@ class _QuizScreenState extends State<QuizScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
     super.dispose();
   }
 
+  // If the user leaves the app (Home, recent apps, screen off) the alarm
+  // rings again at once. When they come back it is muted again.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (_isFinishing || _isLoadingNextPassage) return;
+
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.hidden) {
+      AudioService.instance.resumeVolume().catchError((_) {});
+    } else if (state == AppLifecycleState.resumed) {
+      AudioService.instance.muteAudio().catchError((_) {});
+    }
+  }
+
   // BUILD UI
 
+  // The back button / back gesture is blocked while the alarm is active.
   @override
   Widget build(BuildContext context) {
+    return PopScope(
+      canPop: false,
+      child: _buildScaffold(context),
+    );
+  }
+
+  Widget _buildScaffold(BuildContext context) {
     final questions = _questions;
 
     if (questions.length < _questionsPerPassage) {

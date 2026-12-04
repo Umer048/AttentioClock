@@ -10,6 +10,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
+import android.view.KeyEvent
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -38,6 +39,19 @@ class MainActivity : FlutterActivity() {
         applyAlarmWindowFlags()
 
         super.onCreate(savedInstanceState)
+    }
+
+    // While an alarm is ringing, the volume buttons do nothing.
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (AlarmAudioService.isRinging &&
+            (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN ||
+                    keyCode == KeyEvent.KEYCODE_VOLUME_UP ||
+                    keyCode == KeyEvent.KEYCODE_VOLUME_MUTE)
+        ) {
+            return true
+        }
+
+        return super.onKeyDown(keyCode, event)
     }
 
     override fun onNewIntent(intent: Intent) {
