@@ -261,7 +261,7 @@ AttentioClock was tested on an **Android emulator** and on a **real Xiaomi phone
 
 ---
 
-## 🗺️ Roadmap
+## 🗺️ Future Improvements
 
 - [ ] iOS version
 - [ ] More categories and your own passages
